@@ -43,6 +43,12 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=PROJECT_ROOT / "config" / "taxonomy_mapping.csv",
     )
+    parser.add_argument(
+        "--filters",
+        type=Path,
+        default=PROJECT_ROOT / "config" / "filters.toml",
+        help="Professor's scraper filters (revenue, USA, time window) for column Z",
+    )
     parser.add_argument("--output-dir", type=Path, default=DATA_DIR / "processed")
     parser.add_argument(
         "--review-file",
@@ -68,7 +74,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.mode == "weekly":
-        result = run_weekly(args.sources, args.db, args.taxonomy, args.output_dir)
+        result = run_weekly(
+            args.sources, args.db, args.taxonomy, args.output_dir, filters_path=args.filters
+        )
         _print(result)
         # Exports were still written; a non-zero code tells schedulers something failed.
         return 1 if result["failed"] else 0
@@ -84,7 +92,7 @@ def main(argv: list[str] | None = None) -> int:
         _print(import_review_decisions(args.db, args.input, args.taxonomy))
         return 0
 
-    paths = export_all(args.db, args.output_dir, args.taxonomy)
+    paths = export_all(args.db, args.output_dir, args.taxonomy, args.filters)
     _print({"exported": [str(path) for path in paths]})
     return 0
 

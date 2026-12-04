@@ -14,6 +14,7 @@ import pkgutil
 from importlib import import_module
 
 from .base import (
+    ENRICHMENT_STEPS,
     STAGE_ENRICHMENT,
     STAGE_INCIDENT_LIST,
     Collector,

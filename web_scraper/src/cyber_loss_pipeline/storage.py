@@ -16,7 +16,8 @@ from .normalization import (
     stable_identifier,
 )
 from .feature_schema import COMPANY_FEATURE_KEYS
-from .taxonomy import Taxonomy, TaxonomyMatch
+from .filters import FilterRules
+from .taxonomy import UNALLOCATED, Taxonomy, TaxonomyMatch
 
 
 SCHEMA = """
@@ -41,6 +42,8 @@ CREATE TABLE IF NOT EXISTS incident_sources (
     source_url TEXT NOT NULL,
     published_date TEXT,
     individuals_affected INTEGER,
+    attack_type TEXT,
+    data_types_exposed TEXT,
     content_hash TEXT NOT NULL,
     raw_json TEXT NOT NULL,
     first_observed_at TEXT NOT NULL,
@@ -77,6 +80,7 @@ CREATE TABLE IF NOT EXISTS loss_observations (
     model_ready INTEGER NOT NULL DEFAULT 0,
     evidence_text TEXT,
     evidence_locator TEXT,
+    regulation TEXT,
     review_status TEXT NOT NULL,
     observed_at TEXT NOT NULL
 );
@@ -130,6 +134,33 @@ CREATE TABLE IF NOT EXISTS review_decisions (
 """
 
 
+def latest_company_features(connection: sqlite3.Connection) -> dict[str, dict[str, object]]:
+    """Latest feature snapshot per company_key (merged JSON + fixed columns)."""
+    result: dict[str, dict[str, object]] = {}
+    for row in connection.execute(
+        """
+        SELECT * FROM (
+            SELECT company_features.*,
+                   ROW_NUMBER() OVER (
+                       PARTITION BY company_key
+                       ORDER BY as_of_date DESC, retrieved_at DESC
+                   ) AS row_number
+            FROM company_features
+        ) WHERE row_number = 1
+        """
+    ):
+        values = json.loads(row["features_json"] or "{}")
+        for key in (
+            "company_cik", "ticker", "industry", "industry_code", "revenue",
+            "revenue_currency", "revenue_period", "employees",
+        ):
+            if values.get(key) in (None, ""):
+                values[key] = row[key]
+        values["features_source_url"] = row["source_url"]
+        result[row["company_key"]] = values
+    return result
+
+
 def utc_now() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
@@ -169,6 +200,11 @@ class Store:
                 "current_snapshot": "INTEGER NOT NULL DEFAULT 1",
                 "classification_confidence": "TEXT",
                 "model_ready": "INTEGER NOT NULL DEFAULT 0",
+                "regulation": "TEXT",
+            },
+            "incident_sources": {
+                "attack_type": "TEXT",
+                "data_types_exposed": "TEXT",
             },
             "company_features": {
                 "features_json": "TEXT NOT NULL DEFAULT '{}'",
@@ -194,11 +230,17 @@ class Store:
                 ),
             )
 
-    def list_incident_companies(self) -> list[dict[str, object]]:
+    def latest_company_features(self) -> dict[str, dict[str, object]]:
+        """Latest feature snapshot per company_key (merged JSON + fixed columns)."""
+        return latest_company_features(self.connection)
+
+    def list_incident_companies(self, filters: FilterRules | None = None) -> list[dict[str, object]]:
         """Companies on the incident list (Stage A output), one row per company.
 
         Stage C (enrichment) collectors use this so they only look up companies
-        that actually had an incident.
+        that actually had an incident. Each row also carries ``filter_status``
+        (Yes / No / Unknown) from the Professor's company-level filters
+        (revenue, USA, industry), so C2/C3 can skip companies that clearly fail.
         """
         rows = self.connection.execute(
             """
@@ -218,7 +260,16 @@ class Store:
             ORDER BY company_name
             """
         ).fetchall()
-        return [dict(row) for row in rows]
+        rules = filters or FilterRules()
+        features = self.latest_company_features()
+        companies = []
+        for row in rows:
+            company = dict(row)
+            result = rules.evaluate(features.get(company["company_key"]), check_date=False)
+            company["filter_status"] = result.status
+            company["filter_detail"] = result.detail
+            companies.append(company)
+        return companies
 
     def upsert(self, record: SourceRecord, taxonomy: Taxonomy) -> str:
         observed_at = utc_now()
@@ -276,13 +327,15 @@ class Store:
                 """
                 INSERT INTO incident_sources (
                     source_id, incident_id, source_name, source_record_id, source_url,
-                    published_date, individuals_affected, content_hash, raw_json,
-                    first_observed_at, last_observed_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    published_date, individuals_affected, attack_type, data_types_exposed,
+                    content_hash, raw_json, first_observed_at, last_observed_at
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(source_id) DO UPDATE SET
                     source_url = excluded.source_url,
                     published_date = excluded.published_date,
                     individuals_affected = excluded.individuals_affected,
+                    attack_type = excluded.attack_type,
+                    data_types_exposed = excluded.data_types_exposed,
                     content_hash = excluded.content_hash,
                     raw_json = excluded.raw_json,
                     last_observed_at = excluded.last_observed_at
@@ -295,6 +348,8 @@ class Store:
                     record.source_url,
                     published_date,
                     record.individuals_affected,
+                    record.attack_type,
+                    record.data_types_exposed,
                     record_hash,
                     raw_json,
                     observed_at,
@@ -418,10 +473,20 @@ class Store:
         published_date: str | None,
     ) -> None:
         match = self._resolve_taxonomy(candidate, taxonomy)
+        regulation = candidate.regulation or _default_regulation(match)
+        template_column = taxonomy.template_column(match.category, match.subcategory)
+        if template_column == "R" and not regulation:
+            # Template column S must name the regulation behind every fine.
+            match = TaxonomyMatch(
+                UNALLOCATED,
+                None,
+                "needs_review",
+                "Fine or penalty without a named regulation (column S); add it in review",
+                None,
+                match.matched_terms,
+            )
         review_status = candidate.review_status
-        if match.status == "approved_alias" and review_status == "needs_review":
-            review_status = "auto_classified"
-        elif match.status == "canonical" and review_status == "needs_review":
+        if match.status in {"approved_alias", "canonical", "keyword"} and review_status == "needs_review":
             review_status = "auto_classified"
         elif match.status == "needs_review":
             review_status = "needs_review"
@@ -436,7 +501,7 @@ class Store:
         period_end = normalize_iso_date(candidate.period_end)
         model_ready = (
             review_status in {"confirmed", "auto_classified"}
-            and match.category not in (None, "Unallocated Cyber Loss")
+            and match.category not in (None, UNALLOCATED)
             and candidate.amount is not None
             and candidate.operator == "="
         )
@@ -503,8 +568,8 @@ class Store:
                 reported_term, category, subcategory, observation_date, period_start,
                 period_end, operator, amount_type, cumulative, current_snapshot,
                 classification_confidence, model_ready, evidence_text, evidence_locator,
-                review_status, observed_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                regulation, review_status, observed_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 observation_id,
@@ -526,11 +591,14 @@ class Store:
                 or (
                     "High"
                     if match.status in {"canonical", "approved_alias"}
+                    else "Medium"
+                    if match.status == "keyword"
                     else "Low"
                 ),
                 int(model_ready),
                 candidate.evidence_text,
                 candidate.evidence_locator,
+                regulation,
                 review_status,
                 observed_at,
             ),
@@ -550,7 +618,7 @@ class Store:
     def _resolve_taxonomy(candidate: LossCandidate, taxonomy: Taxonomy) -> TaxonomyMatch:
         if candidate.classification_confidence == "Low":
             return TaxonomyMatch(
-                "Unallocated Cyber Loss",
+                UNALLOCATED,
                 None,
                 "needs_review",
                 "Low-confidence extraction requires human review",
@@ -559,10 +627,14 @@ class Store:
             return TaxonomyMatch(candidate.category, candidate.subcategory, "canonical")
         match = taxonomy.match(candidate.reported_term)
         if match.status == "needs_review":
-            return TaxonomyMatch(
-                "Unallocated Cyber Loss",
-                None,
-                "needs_review",
-                match.notes,
-            )
+            return TaxonomyMatch(UNALLOCATED, None, "needs_review", match.notes, None, match.matched_terms)
         return match
+
+
+def _default_regulation(match: TaxonomyMatch) -> str | None:
+    """Regulation implied by the category itself (e.g. PCI DSS, HIPAA, NYDFS Part 500)."""
+    if match.category == "PCI DSS":
+        return "PCI DSS"
+    if match.category == "Privacy Liability" and match.subcategory:
+        return match.subcategory
+    return None

@@ -6,6 +6,7 @@ from collections import Counter
 from pathlib import Path
 
 from .collectors import (
+    ENRICHMENT_STEPS,
     STAGE_ENRICHMENT,
     STAGE_INCIDENT_LIST,
     JsonlCollector,
@@ -14,6 +15,7 @@ from .collectors import (
     get_collector_class,
 )
 from .export import export_all
+from .filters import FilterRules
 from .storage import Store
 from .taxonomy import Taxonomy
 
@@ -36,8 +38,13 @@ def run_live(
     database_path: str | Path,
     taxonomy_path: str | Path,
     environment: dict[str, str] | None = None,
+    filters_path: str | Path | None = None,
 ) -> dict[str, object]:
     """Run enabled sources: Stage A (incident lists) first, then Stage C (enrichment).
+
+    Stage C runs in steps C1 -> C2 -> C3. Before each step the company list is
+    re-read from SQLite with a filter label (Yes / No / Unknown), so C2 and C3
+    see the revenue and address that C1 just found.
 
     A source that fails is recorded under ``failed`` and the remaining sources
     still run. A source that is enabled but not configured is recorded under
@@ -46,6 +53,7 @@ def run_live(
     """
     sources_config = tomllib.loads(Path(sources_path).read_text(encoding="utf-8"))
     taxonomy = Taxonomy.from_csv(taxonomy_path)
+    filters = FilterRules.from_toml(filters_path)
     context = RunContext(environment=dict(os.environ if environment is None else environment))
 
     enabled = [source for source in sources_config.get("sources", []) if source.get("enabled", False)]
@@ -61,11 +69,16 @@ def run_live(
     failed: dict[str, str] = {}
 
     with Store(database_path) as store:
-        for stage in (STAGE_INCIDENT_LIST, STAGE_ENRICHMENT):
+        steps = [(STAGE_INCIDENT_LIST, None)] + [
+            (STAGE_ENRICHMENT, step) for step in ENRICHMENT_STEPS
+        ]
+        for stage, step in steps:
             if stage == STAGE_ENRICHMENT:
-                context.incident_companies = store.list_incident_companies()
+                context.incident_companies = store.list_incident_companies(filters)
             for source, collector_class in planned:
                 if collector_class.stage != stage:
+                    continue
+                if step is not None and collector_class.enrichment_step != step:
                     continue
                 key = source["key"]
                 try:
@@ -97,10 +110,11 @@ def run_weekly(
     taxonomy_path: str | Path,
     output_dir: str | Path,
     environment: dict[str, str] | None = None,
+    filters_path: str | Path | None = None,
 ) -> dict[str, object]:
     """Collect, then always export, even if some sources failed."""
-    collection = run_live(sources_path, database_path, taxonomy_path, environment)
-    exported = export_all(database_path, output_dir, taxonomy_path)
+    collection = run_live(sources_path, database_path, taxonomy_path, environment, filters_path)
+    exported = export_all(database_path, output_dir, taxonomy_path, filters_path)
     return {
         **collection,
         "exported": [str(path) for path in exported],

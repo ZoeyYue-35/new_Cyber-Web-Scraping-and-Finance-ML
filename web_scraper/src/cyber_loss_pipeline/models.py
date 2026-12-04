@@ -22,6 +22,8 @@ class LossCandidate:
     amount_type: str | None = None
     cumulative: bool = False
     classification_confidence: str | None = None
+    #: Regulation / regulator behind a fine, e.g. "HIPAA (HHS OCR)" (template column S).
+    regulation: str | None = None
 
     @classmethod
     def from_mapping(cls, value: Mapping[str, Any]) -> "LossCandidate":
@@ -48,6 +50,7 @@ class LossCandidate:
             classification_confidence=_optional_text(
                 value.get("classification_confidence")
             ),
+            regulation=_optional_text(value.get("regulation")),
         )
 
 
@@ -63,6 +66,10 @@ class SourceRecord:
     event: str | None = None
     incident_key: str | None = None
     individuals_affected: int | None = None
+    #: e.g. "Ransomware", "Phishing", "Third-party / vendor breach" (template column X).
+    attack_type: str | None = None
+    #: Types of data exposed, e.g. "PII, PHI" (template column L).
+    data_types_exposed: str | None = None
     losses: tuple[LossCandidate, ...] = field(default_factory=tuple)
     company_features: Mapping[str, Any] = field(default_factory=dict, compare=False)
     raw: Mapping[str, Any] = field(default_factory=dict, compare=False)
@@ -92,6 +99,8 @@ class SourceRecord:
             event=_optional_text(value.get("event")),
             incident_key=_optional_text(value.get("incident_key")),
             individuals_affected=individuals_affected,
+            attack_type=_optional_text(value.get("attack_type")),
+            data_types_exposed=_optional_text(value.get("data_types_exposed")),
             losses=tuple(LossCandidate.from_mapping(item) for item in loss_values),
             company_features=dict(value.get("company_features") or {}),
             raw=dict(value),
