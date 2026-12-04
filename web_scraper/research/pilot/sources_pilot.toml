@@ -1,0 +1,28 @@
+# Pilot run: real California AG notices + hand-checked research for 5 companies.
+# Run from web_scraper/:
+#   python -m cyber_loss_pipeline --mode weekly --sources research/pilot/sources_pilot.toml \
+#       --db research/pilot/output/pilot.sqlite --output-dir research/pilot/output
+
+[[sources]]
+key = "state_attorneys_general"
+name = "California AG breach list (78 notices of 2026-11-02..12-03 + 2 older notices)"
+landing_url = "https://oag.ca.gov/privacy/databreach/list"
+enabled = true
+collector = "california_ag_csv"
+data_url = "research/pilot/california_ag_pilot.csv"
+
+[[sources]]
+key = "research_firmographics"
+name = "Pilot C1: revenue, address, NAICS and notice details checked by hand"
+enabled = true
+collector = "research_notes_c1"
+path = "research/pilot/c1_firmographics.jsonl"
+
+[[sources]]
+key = "research_losses"
+name = "Pilot C2: settlement and fine amounts checked by hand"
+enabled = true
+collector = "research_notes_c2"
+path = "research/pilot/c2_losses.jsonl"
+# Pilot only: keep amounts for companies that fail the filter, to show the cost mapping.
+skip_filtered = false

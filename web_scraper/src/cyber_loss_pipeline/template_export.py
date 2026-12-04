@@ -39,6 +39,7 @@ from .filters import YES, FilterRules, usa_status
 from .industries import sector_for_naics
 from .storage import latest_company_features
 from .taxonomy import Taxonomy
+from .walkthrough import write_walkthrough
 
 TEMPLATE_COLUMNS = (
     ("A", "Company Name"),
@@ -99,6 +100,7 @@ def export_incident_template(
     qualifying = workbook.active
     qualifying.title = "Scrape Template"
     _write_rows(qualifying, [row for row in rows if row["Z"] == YES])
+    write_walkthrough(workbook.create_sheet("Walkthrough", 1), connection, rows, taxonomy, filters)
     _write_rows(workbook.create_sheet("All Incidents"), rows)
     _write_cost_mapping(workbook.create_sheet("Cost Mapping"), taxonomy)
     _write_how_to_read(workbook.create_sheet("How to Read"), filters)
@@ -145,17 +147,7 @@ def build_template_rows(
         incident_id = loss["incident_id"]
         column = taxonomy.template_column(loss["category"], loss["subcategory"])
         currency = (loss["currency"] or "USD").upper()
-        reason = None
-        if loss["amount"] is None:
-            reason = "no amount"
-        elif loss["review_status"] not in {"auto_classified", "confirmed"} or column is None:
-            reason = "needs review" + (f": {loss['review_reason']}" if loss["review_reason"] else "")
-        elif loss["operator"] != "=":
-            reason = f"bound ({loss['operator']}), not an exact amount"
-        elif currency != "USD":
-            reason = f"in {currency}, not USD"
-        elif column == "R" and not loss["regulation"]:
-            reason = "fine without regulation"
+        reason = not_counted_reason(loss, column)
         if reason is not None:
             if loss["amount"] is not None and currency == "USD":
                 not_counted[incident_id] += Decimal(loss["amount"])
@@ -216,7 +208,33 @@ def build_template_rows(
         for letter in COST_LETTERS:
             row[letter] = costs[incident_id].get(letter)
         rows.append(row)
+    # Yes first, then No, then Unknown; inside each, the most complete rows first.
+    status_order = {YES: 0, "No": 1, "Unknown": 2}
+    letters = [letter for letter, _ in TEMPLATE_COLUMNS if letter not in {"V", "Z"}]
+    rows.sort(
+        key=lambda row: (
+            status_order.get(row["Z"], 3),
+            -sum(row.get(letter) not in (None, "") for letter in letters),
+            str(row["A"]).casefold(),
+        )
+    )
     return rows
+
+
+def not_counted_reason(loss, column: str | None) -> str | None:
+    """Why an amount is not added to a cost column (None = it is counted)."""
+    currency = (loss["currency"] or "USD").upper()
+    if loss["amount"] is None:
+        return "no amount"
+    if loss["review_status"] not in {"auto_classified", "confirmed"} or column is None:
+        return "needs review" + (f": {loss['review_reason']}" if loss["review_reason"] else "")
+    if loss["operator"] != "=":
+        return f"bound ({loss['operator']}), not an exact amount"
+    if currency != "USD":
+        return f"in {currency}, not USD"
+    if column == "R" and not loss["regulation"]:
+        return "fine without regulation"
+    return None
 
 
 def normalize_data_types(*values: object) -> str | None:
@@ -258,8 +276,11 @@ def _write_rows(worksheet, rows: list[dict[str, object]]) -> None:
     for letter in COUNT_LETTERS:
         for cell in worksheet[letter][1:]:
             cell.number_format = "#,##0"
-    for cell in worksheet["Y"][1:]:
-        cell.alignment = Alignment(wrap_text=True, vertical="top")
+    for letter, width in (("Y", 75), ("X", 40), ("D", 40), ("L", 22), ("AB", 40), ("AD", 60)):
+        worksheet.column_dimensions[letter].width = width
+    for row in worksheet.iter_rows(min_row=2):
+        for cell in row:
+            cell.alignment = Alignment(wrap_text=cell.column_letter in {"Y", "AD", "X"}, vertical="top")
 
 
 def _write_cost_mapping(worksheet, taxonomy: Taxonomy) -> None:
