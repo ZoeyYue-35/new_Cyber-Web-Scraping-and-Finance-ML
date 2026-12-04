@@ -99,6 +99,8 @@ def run_live(
                 }
                 if hasattr(collector, "skipped_rows"):
                     source_result["skipped_rows"] = collector.skipped_rows
+                if getattr(collector, "skipped_reasons", None):
+                    source_result["skipped_reasons"] = list(collector.skipped_reasons)
                 source_counts[key] = source_result
 
     return {"sources": source_counts, "skipped": skipped, "failed": failed}

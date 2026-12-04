@@ -4,6 +4,7 @@ import csv
 import io
 import re
 from collections.abc import Iterator
+from pathlib import Path
 from urllib.request import Request
 
 from ..models import SourceRecord
@@ -20,7 +21,14 @@ class CaliforniaAGCollector(Collector):
 
     @classmethod
     def from_config(cls, source, context) -> "CaliforniaAGCollector":
-        return cls(source["data_url"], source["landing_url"])
+        data_url = source["data_url"]
+        if "://" not in data_url:
+            # A local copy of the CSV (e.g. a saved sample), relative to web_scraper/.
+            path = Path(data_url)
+            if not path.is_absolute():
+                path = Path(__file__).resolve().parents[3] / path
+            data_url = path.as_uri()
+        return cls(data_url, source["landing_url"])
 
     def __init__(self, data_url: str, landing_url: str, timeout: int = 90) -> None:
         self.data_url = data_url

@@ -65,6 +65,8 @@ class SourceRecord:
     incident_type: str | None = None
     event: str | None = None
     incident_key: str | None = None
+    #: Stage C only: attach this record to an existing incident instead of creating one.
+    incident_id: str | None = None
     individuals_affected: int | None = None
     #: e.g. "Ransomware", "Phishing", "Third-party / vendor breach" (template column X).
     attack_type: str | None = None
@@ -98,6 +100,7 @@ class SourceRecord:
             incident_type=_optional_text(value.get("incident_type")),
             event=_optional_text(value.get("event")),
             incident_key=_optional_text(value.get("incident_key")),
+            incident_id=_optional_text(value.get("incident_id")),
             individuals_affected=individuals_affected,
             attack_type=_optional_text(value.get("attack_type")),
             data_types_exposed=_optional_text(value.get("data_types_exposed")),

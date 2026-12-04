@@ -135,18 +135,17 @@ CREATE TABLE IF NOT EXISTS review_decisions (
 
 
 def latest_company_features(connection: sqlite3.Connection) -> dict[str, dict[str, object]]:
-    """Latest feature snapshot per company_key (merged JSON + fixed columns)."""
+    """Company features per company_key, newest value per field.
+
+    Snapshots are read newest first (as_of_date, then retrieval time); a field
+    keeps the newest non-blank value. So revenue from a Form 990 and an address
+    from a registry, found in different sources, end up on the same company.
+    """
     result: dict[str, dict[str, object]] = {}
     for row in connection.execute(
         """
-        SELECT * FROM (
-            SELECT company_features.*,
-                   ROW_NUMBER() OVER (
-                       PARTITION BY company_key
-                       ORDER BY as_of_date DESC, retrieved_at DESC
-                   ) AS row_number
-            FROM company_features
-        ) WHERE row_number = 1
+        SELECT * FROM company_features
+        ORDER BY company_key, as_of_date DESC, retrieved_at DESC
         """
     ):
         values = json.loads(row["features_json"] or "{}")
@@ -156,8 +155,15 @@ def latest_company_features(connection: sqlite3.Connection) -> dict[str, dict[st
         ):
             if values.get(key) in (None, ""):
                 values[key] = row[key]
-        values["features_source_url"] = row["source_url"]
-        result[row["company_key"]] = values
+        merged = result.setdefault(row["company_key"], {"features_source_urls": []})
+        added = False
+        for key, value in values.items():
+            if value in (None, "") or merged.get(key) not in (None, ""):
+                continue
+            merged[key] = value
+            added = True
+        if added:
+            merged["features_source_urls"].append(row["source_url"])
     return result
 
 
@@ -262,9 +268,17 @@ class Store:
         ).fetchall()
         rules = filters or FilterRules()
         features = self.latest_company_features()
+        incidents_by_company: dict[str, list[dict[str, object]]] = {}
+        for incident in self.connection.execute(
+            "SELECT incident_id, company_key, incident_date FROM incidents ORDER BY incident_date"
+        ):
+            incidents_by_company.setdefault(incident["company_key"], []).append(
+                {"incident_id": incident["incident_id"], "incident_date": incident["incident_date"]}
+            )
         companies = []
         for row in rows:
             company = dict(row)
+            company["incidents"] = incidents_by_company.get(company["company_key"], [])
             result = rules.evaluate(features.get(company["company_key"]), check_date=False)
             company["filter_status"] = result.status
             company["filter_detail"] = result.detail
@@ -273,12 +287,22 @@ class Store:
 
     def upsert(self, record: SourceRecord, taxonomy: Taxonomy) -> str:
         observed_at = utc_now()
-        incident_id = stable_identifier(
+        attached = None
+        if record.incident_id:
+            # Stage C record (firmographics, losses, notice details) for an
+            # incident that Stage A already created: reuse its id and company.
+            attached = self.connection.execute(
+                "SELECT incident_id, company_key FROM incidents WHERE incident_id = ?",
+                (record.incident_id,),
+            ).fetchone()
+            if attached is None:
+                raise ValueError(f"incident_id {record.incident_id!r} is not on the incident list")
+        incident_id = attached["incident_id"] if attached else stable_identifier(
             record.source_name, record.incident_key or record.source_record_id
         )
         source_id = stable_identifier("source", record.source_name, record.source_record_id)
         company_cik = record.company_features.get("company_cik")
-        company_key = stable_identifier(
+        company_key = attached["company_key"] if attached else stable_identifier(
             "cik" if company_cik else "company",
             str(company_cik or normalize_company_name(record.company_name)),
         )
@@ -298,31 +322,10 @@ class Store:
         published_date = normalize_iso_date(record.published_date)
 
         with self.connection:
-            self.connection.execute(
-                """
-                INSERT INTO incidents (
-                    incident_id, company_name, company_key, event, incident_date,
-                    incident_type, created_at, updated_at
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-                ON CONFLICT(incident_id) DO UPDATE SET
-                    company_name = excluded.company_name,
-                    company_key = excluded.company_key,
-                    event = excluded.event,
-                    incident_date = excluded.incident_date,
-                    incident_type = excluded.incident_type,
-                    updated_at = excluded.updated_at
-                """,
-                (
-                    incident_id,
-                    company_name,
-                    company_key,
-                    record.event,
-                    incident_date,
-                    record.incident_type,
-                    observed_at,
-                    observed_at,
-                ),
-            )
+            if attached is None:
+                self._upsert_incident(
+                    incident_id, company_name, company_key, record, incident_date, observed_at
+                )
             self.connection.execute(
                 """
                 INSERT INTO incident_sources (
@@ -396,6 +399,41 @@ class Store:
                 ),
             )
         return sync_status
+
+    def _upsert_incident(
+        self,
+        incident_id: str,
+        company_name: str,
+        company_key: str,
+        record: SourceRecord,
+        incident_date: str | None,
+        observed_at: str,
+    ) -> None:
+        self.connection.execute(
+            """
+            INSERT INTO incidents (
+                incident_id, company_name, company_key, event, incident_date,
+                incident_type, created_at, updated_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            ON CONFLICT(incident_id) DO UPDATE SET
+                company_name = excluded.company_name,
+                company_key = excluded.company_key,
+                event = excluded.event,
+                incident_date = excluded.incident_date,
+                incident_type = excluded.incident_type,
+                updated_at = excluded.updated_at
+            """,
+            (
+                incident_id,
+                company_name,
+                company_key,
+                record.event,
+                incident_date,
+                record.incident_type,
+                observed_at,
+                observed_at,
+            ),
+        )
 
     def _upsert_company_features(
         self,

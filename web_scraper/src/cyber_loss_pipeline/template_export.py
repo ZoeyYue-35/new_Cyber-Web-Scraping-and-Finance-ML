@@ -216,6 +216,16 @@ def build_template_rows(
         for letter in COST_LETTERS:
             row[letter] = costs[incident_id].get(letter)
         rows.append(row)
+    # Yes first, then No, then Unknown; inside each, the most complete rows first.
+    status_order = {YES: 0, "No": 1, "Unknown": 2}
+    letters = [letter for letter, _ in TEMPLATE_COLUMNS if letter not in {"V", "Z"}]
+    rows.sort(
+        key=lambda row: (
+            status_order.get(row["Z"], 3),
+            -sum(row.get(letter) not in (None, "") for letter in letters),
+            str(row["A"]).casefold(),
+        )
+    )
     return rows
 
 
@@ -258,8 +268,11 @@ def _write_rows(worksheet, rows: list[dict[str, object]]) -> None:
     for letter in COUNT_LETTERS:
         for cell in worksheet[letter][1:]:
             cell.number_format = "#,##0"
-    for cell in worksheet["Y"][1:]:
-        cell.alignment = Alignment(wrap_text=True, vertical="top")
+    for letter, width in (("Y", 75), ("X", 40), ("D", 40), ("L", 22), ("AB", 40), ("AD", 60)):
+        worksheet.column_dimensions[letter].width = width
+    for row in worksheet.iter_rows(min_row=2):
+        for cell in row:
+            cell.alignment = Alignment(wrap_text=cell.column_letter in {"Y", "AD", "X"}, vertical="top")
 
 
 def _write_cost_mapping(worksheet, taxonomy: Taxonomy) -> None:
