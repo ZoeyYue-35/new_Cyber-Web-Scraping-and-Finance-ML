@@ -71,6 +71,9 @@ class ResearchNotesTests(unittest.TestCase):
         self.assertEqual(row["K"], 4000)
         self.assertEqual(row["L"], "PII, PHI")
         self.assertEqual(row["X"], "Ransomware")
+        walkthrough = [r for r in workbook["Walkthrough"].iter_rows(values_only=True)]
+        self.assertTrue(any(r[0] and str(r[0]).startswith("Example 1: Mid Clinic") for r in walkthrough))
+        self.assertTrue(any(r[3] == "Column N: counted" for r in walkthrough))
         everything = workbook["All Incidents"]
         big = next(r for r in everything.iter_rows(min_row=2, values_only=True) if r[0] == "Big Health")
         self.assertEqual(big[13], 1300000)  # N. Legal Costs

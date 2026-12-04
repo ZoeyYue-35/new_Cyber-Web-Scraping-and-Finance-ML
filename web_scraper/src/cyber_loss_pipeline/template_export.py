@@ -39,6 +39,7 @@ from .filters import YES, FilterRules, usa_status
 from .industries import sector_for_naics
 from .storage import latest_company_features
 from .taxonomy import Taxonomy
+from .walkthrough import write_walkthrough
 
 TEMPLATE_COLUMNS = (
     ("A", "Company Name"),
@@ -99,6 +100,7 @@ def export_incident_template(
     qualifying = workbook.active
     qualifying.title = "Scrape Template"
     _write_rows(qualifying, [row for row in rows if row["Z"] == YES])
+    write_walkthrough(workbook.create_sheet("Walkthrough", 1), connection, rows, taxonomy, filters)
     _write_rows(workbook.create_sheet("All Incidents"), rows)
     _write_cost_mapping(workbook.create_sheet("Cost Mapping"), taxonomy)
     _write_how_to_read(workbook.create_sheet("How to Read"), filters)
@@ -145,17 +147,7 @@ def build_template_rows(
         incident_id = loss["incident_id"]
         column = taxonomy.template_column(loss["category"], loss["subcategory"])
         currency = (loss["currency"] or "USD").upper()
-        reason = None
-        if loss["amount"] is None:
-            reason = "no amount"
-        elif loss["review_status"] not in {"auto_classified", "confirmed"} or column is None:
-            reason = "needs review" + (f": {loss['review_reason']}" if loss["review_reason"] else "")
-        elif loss["operator"] != "=":
-            reason = f"bound ({loss['operator']}), not an exact amount"
-        elif currency != "USD":
-            reason = f"in {currency}, not USD"
-        elif column == "R" and not loss["regulation"]:
-            reason = "fine without regulation"
+        reason = not_counted_reason(loss, column)
         if reason is not None:
             if loss["amount"] is not None and currency == "USD":
                 not_counted[incident_id] += Decimal(loss["amount"])
@@ -227,6 +219,22 @@ def build_template_rows(
         )
     )
     return rows
+
+
+def not_counted_reason(loss, column: str | None) -> str | None:
+    """Why an amount is not added to a cost column (None = it is counted)."""
+    currency = (loss["currency"] or "USD").upper()
+    if loss["amount"] is None:
+        return "no amount"
+    if loss["review_status"] not in {"auto_classified", "confirmed"} or column is None:
+        return "needs review" + (f": {loss['review_reason']}" if loss["review_reason"] else "")
+    if loss["operator"] != "=":
+        return f"bound ({loss['operator']}), not an exact amount"
+    if currency != "USD":
+        return f"in {currency}, not USD"
+    if column == "R" and not loss["regulation"]:
+        return "fine without regulation"
+    return None
 
 
 def normalize_data_types(*values: object) -> str | None:
