@@ -4,6 +4,7 @@ COMPANY_FEATURE_COLUMNS = (
     ("CIK", "company_cik"),
     ("Ticker", "ticker"),
     ("Location", "location"),
+    ("Registered Address", "registered_address"),
     ("Country", "country"),
     ("State / Province", "state_or_province"),
     ("Industry", "industry"),
@@ -19,6 +20,8 @@ COMPANY_FEATURE_COLUMNS = (
     ("Breached in Past 6 Months", "breached_past_6_months"),
     ("Cyber Incidents in Past 6 Months", "incidents_past_6_months"),
     ("Most Recent Incident Cause", "most_recent_incident_cause"),
+    ("Total Data Records Stored", "records_stored_total"),
+    ("Types of Records Stored", "records_stored_types"),
     ("PCI Records", "pci_records"),
     ("PHI Records", "phi_records"),
     ("PII Records", "pii_records"),
@@ -77,4 +80,5 @@ NUMERIC_FEATURE_KEYS = {
     "pci_records",
     "phi_records",
     "pii_records",
+    "records_stored_total",
 }

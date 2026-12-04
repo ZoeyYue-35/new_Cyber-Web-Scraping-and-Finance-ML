@@ -1,0 +1,26 @@
+# Scraper filters from Prof. Arora (email of Nov 23, 2026 + Guide sheet of
+# Cyber_Loss_Research_Industries.xlsx). They decide column Z
+# ("Meets Scraper Filters?") of the Scrape Template.
+#
+# Filters LABEL incidents (Yes / No / Unknown); they never delete data.
+# After changing this file, run:  python -m cyber_loss_pipeline --mode export
+
+[revenue]
+# Annual revenue in USD for the incident year (or nearest year available).
+min_usd = 10000000
+max_usd = 100000000
+
+[location]
+# Registered address must be in the USA.
+require_usa = true
+
+[time_window]
+# NOT confirmed by the Professor yet ("last 3 years"?). Leave blank to apply no
+# date filter. Format yyyy-mm-dd, e.g. incident_date_from = "2023-12-01".
+incident_date_from = ""
+incident_date_to = ""
+
+[industry]
+# All 20 NAICS sectors are in scope. If the team drops Public Administration
+# (budgets, not revenue), set exclude_naics_prefixes = ["92"].
+exclude_naics_prefixes = []

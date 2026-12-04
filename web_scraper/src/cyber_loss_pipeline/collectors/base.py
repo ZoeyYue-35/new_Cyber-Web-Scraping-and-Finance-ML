@@ -14,6 +14,12 @@ STAGE_INCIDENT_LIST = "incident_list"
 STAGE_ENRICHMENT = "enrichment"
 STAGES = (STAGE_INCIDENT_LIST, STAGE_ENRICHMENT)
 
+# Order inside Stage C. C1 (firmographics: revenue, address, NAICS) runs first,
+# because the Professor's filters (revenue $10M-$100M, USA) can only be checked
+# once C1 has filled those fields. C2 (loss amounts) and C3 (security controls)
+# then see each company's filter_status and can skip the ones that fail.
+ENRICHMENT_STEPS = ("C1", "C2", "C3")
+
 
 class SkipSource(Exception):
     """Raised by ``from_config`` when a source is enabled but not runnable yet.
@@ -34,10 +40,24 @@ class RunContext:
     environment: Mapping[str, str] = field(default_factory=dict)
     incident_companies: list[dict[str, Any]] = field(default_factory=list)
 
+    def companies_to_enrich(self) -> list[dict[str, Any]]:
+        """Incident companies minus those that clearly fail the filters.
+
+        ``filter_status`` is Yes / No / Unknown (see filters.py). Unknown stays
+        in, because a missing revenue is not a reason to drop a company.
+        """
+        return [
+            company
+            for company in self.incident_companies
+            if company.get("filter_status") != "No"
+        ]
+
 
 class Collector(ABC):
     #: Which stage this collector belongs to. Override in subclasses.
     stage: str = STAGE_INCIDENT_LIST
+    #: For Stage C collectors only: "C1" (firmographics), "C2" (losses) or "C3" (controls).
+    enrichment_step: str = "C2"
 
     @classmethod
     def from_config(cls, source: Mapping[str, Any], context: RunContext) -> "Collector":
@@ -59,6 +79,8 @@ def register(name: str) -> Callable[[type[Collector]], type[Collector]]:
     def decorator(cls: type[Collector]) -> type[Collector]:
         if cls.stage not in STAGES:
             raise ValueError(f"{cls.__name__}.stage must be one of {STAGES}")
+        if cls.stage == STAGE_ENRICHMENT and cls.enrichment_step not in ENRICHMENT_STEPS:
+            raise ValueError(f"{cls.__name__}.enrichment_step must be one of {ENRICHMENT_STEPS}")
         if name in _REGISTRY and _REGISTRY[name] is not cls:
             raise ValueError(f"Collector name {name!r} is already registered")
         _REGISTRY[name] = cls
