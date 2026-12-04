@@ -64,7 +64,9 @@ class CaliforniaAGCollector(Collector):
                     "incident_key": stable_identifier(
                         "california_ag", company, incident_date or reported_date or ""
                     ),
-                    "source_url": self.data_url,
+                    # The searchable list page is what a reviewer can open (column Y);
+                    # the CSV download link is kept in raw.data_url.
+                    "source_url": self.landing_url,
                     "company_name": company,
                     "event": "Data breach notice",
                     "incident_type": "Data breach notice",
@@ -76,6 +78,7 @@ class CaliforniaAGCollector(Collector):
                         "breach_dates": breach_dates,
                         "reported_date": reported_date,
                         "landing_url": self.landing_url,
+                        "data_url": self.data_url,
                     },
                 }
             )
