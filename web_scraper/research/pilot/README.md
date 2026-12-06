@@ -11,6 +11,8 @@ found, before writing more scrapers.
 - `c1_firmographics.jsonl`: revenue, address, NAICS and notice details for 5
   companies, checked by hand. Every line has its source URL.
 - `c2_losses.jsonl`: loss amounts found for those companies.
+- `source_coverage.md`: which of the Professor's source categories were checked
+  for these 5 companies (Dec 6) and what each one gave.
 
 **Run** (from `web_scraper/`)
 
