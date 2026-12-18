@@ -21,3 +21,14 @@ Result: 357 companies; revenue found for 122, 112 outside the US, 23 out of scop
 0 Yes, 230 No, 104 Unknown. The table is sorted so the Unknown rows come first.
 
 Note: one revenue per company, for its latest breach year.
+
+## VCDB pass (source #5)
+
+`vcdb_hits.json`: the 104 Unknown companies matched by name against the VERIS
+Community Database (github.com/vz-risk/VCDB, `data/joined/vcdb.json.zip`).
+47 matched; only 3 records carry revenue (Emory Healthcare 2012 $770.5M,
+TD Bank 2012 $6.89B, Scribd 2013 $1.1M, which looks low). VCDB's employee-count
+band is added to the Sheet as a size hint only; it does not change column Z.
+
+The professor's Guide sheet lists the revenue sources to use: company website,
+state business registries, IRS Form 990 (nonprofits), credit / business-data providers.
