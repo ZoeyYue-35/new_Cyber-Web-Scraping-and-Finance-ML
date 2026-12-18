@@ -167,6 +167,35 @@ def latest_company_features(connection: sqlite3.Connection) -> dict[str, dict[st
     return result
 
 
+INCIDENT_YEAR_KEYS = ("revenue", "revenue_currency", "revenue_period", "revenue_tag", "as_of_date", "employees")
+
+
+def incident_company_features(connection: sqlite3.Connection) -> dict[str, dict[str, object]]:
+    """Per-incident overrides: revenue (and its period) chosen for the incident's year.
+
+    Only snapshots saved with ``for_incident_id`` count. A company with several
+    incidents (AT&T 2008, 2010, 2024) then gets the revenue of each breach year in
+    column G and in the filter, not just the newest year.
+    """
+    result: dict[str, dict[str, object]] = {}
+    for row in connection.execute(
+        "SELECT features_json, revenue, revenue_period, employees FROM company_features "
+        "ORDER BY as_of_date DESC, retrieved_at DESC"
+    ):
+        values = json.loads(row["features_json"] or "{}")
+        incident_id = values.get("for_incident_id")
+        if not incident_id:
+            continue
+        merged = result.setdefault(str(incident_id), {})
+        for key in INCIDENT_YEAR_KEYS:
+            value = values.get(key)
+            if value in (None, "") and key in ("revenue", "revenue_period", "employees"):
+                value = row[key]
+            if value not in (None, "") and merged.get(key) in (None, ""):
+                merged[key] = value
+    return result
+
+
 def utc_now() -> str:
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
 
@@ -461,6 +490,10 @@ class Store:
             for key in COMPANY_FEATURE_KEYS
             if key in features
         }
+        if features.get("for_incident_id"):
+            # Revenue etc. picked for one incident's year (e.g. SEC 10-K of the
+            # breach year). Kept so the export can use it for that incident.
+            model_features["for_incident_id"] = str(features["for_incident_id"])
         values = {key: features.get(key) for key in relevant}
         if not any(value not in (None, "") for value in model_features.values()):
             return

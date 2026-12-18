@@ -1,0 +1,29 @@
+# Starting point #9: Wikipedia "List of data breaches", then SEC company facts (C1).
+# This file runs fully offline from the copies saved on 2026-12-18:
+#   - wikipedia_list_of_data_breaches_rev1391151211.html  (the page, revision 1391151211)
+#   - sec_cache.json  (SEC tickers + submissions/companyfacts for 44 matched companies)
+#
+# Run from web_scraper/:
+#   python -m cyber_loss_pipeline --mode weekly --sources research/wikipedia/sources_wikipedia.toml \
+#       --db research/wikipedia/output/wikipedia.sqlite --output-dir research/wikipedia/output
+#
+# For a live run (today's Wikipedia page + live SEC data), use config/sources.toml instead
+# and set SEC_USER_AGENT="Your Name your.email@columbia.edu".
+
+[[sources]]
+key = "wikipedia_breaches"
+name = "Wikipedia: List of data breaches (revision 1391151211, saved 2026-12-18)"
+landing_url = "https://en.wikipedia.org/wiki/List_of_data_breaches"
+enabled = true
+collector = "wikipedia_breaches"
+data_url = "research/wikipedia/wikipedia_list_of_data_breaches_rev1391151211.html"
+include_government = false
+
+[[sources]]
+key = "firmographic_enrichment"
+name = "SEC EDGAR company facts (saved 2026-12-18)"
+landing_url = "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+enabled = true
+collector = "sec_company_facts"
+aliases_path = "research/wikipedia/sec_name_aliases.csv"
+cache_path = "research/wikipedia/sec_cache.json"

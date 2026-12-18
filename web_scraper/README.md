@@ -6,7 +6,12 @@ database is the source of truth; exports can be regenerated at any time.
 
 ## What the pipeline does
 
-- Fetches the California Attorney General's public breach-list CSV.
+- Starts from Wikipedia's "List of data breaches" (starting point #9): entity, year,
+  records exposed, organization type, attack method and a news link per incident.
+  Then looks up revenue, address and industry for the breach year in SEC company
+  facts (public companies). See `research/wikipedia/README.md` for the run and results.
+- Can also fetch the California Attorney General's public breach-list CSV (now off by
+  default: it only lists names and dates).
 - Fetches SEC submissions and Company Facts for explicitly configured CIKs, then
   screens recent 8-K, 10-Q, and 10-K filings for cyber-related financial evidence.
 - Preserves raw source records and versions in SQLite, and avoids duplicate
@@ -46,7 +51,16 @@ python -m unittest discover -s tests -v
 
 ## Weekly live run
 
-Set at least one SEC CIK in `config/sources.toml` to enable SEC collection:
+```bash
+export SEC_USER_AGENT="Your Name your.email@columbia.edu"   # SEC asks for a contact
+python -m cyber_loss_pipeline --mode weekly                  # result: data/processed/incident_template.xlsx
+```
+
+Without `SEC_USER_AGENT` the SEC steps are skipped (the run still finishes).
+To try it without internet, run the saved Wikipedia copy instead (see
+`research/wikipedia/README.md`).
+
+For the 8-K/10-K text screen (`sec_edgar`), set at least one SEC CIK in `config/sources.toml` to enable SEC collection:
 
 ```toml
 [[sources]]
@@ -242,9 +256,10 @@ silently treated as model variables.
 
 ## Source registry status
 
-The California AG CSV and the SEC CIK-based collector are enabled. HHS OCR, Privacy
-Rights Clearinghouse, VCDB, ransomware feeds, European DPAs, CISA, and Wikipedia
-remain disabled because their schemas, access terms, redistribution permissions,
+Wikipedia (`wikipedia_breaches`), SEC company facts for the incident companies
+(`sec_company_facts`, needs `SEC_USER_AGENT`) and the SEC CIK-based collector are
+enabled; the California AG CSV is implemented but off. HHS OCR, Privacy Rights
+Clearinghouse, VCDB, ransomware feeds, European DPAs and CISA remain disabled because their schemas, access terms, redistribution permissions,
 or tested adapters are not yet cleared. An enabled source without a collector is an
 error rather than silently falling back to an empty result.
 
