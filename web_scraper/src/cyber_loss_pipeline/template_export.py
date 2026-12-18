@@ -37,7 +37,7 @@ from openpyxl.utils import get_column_letter
 
 from .filters import YES, FilterRules, usa_status
 from .industries import sector_for_naics
-from .storage import latest_company_features
+from .storage import incident_company_features, latest_company_features
 from .taxonomy import Taxonomy
 from .walkthrough import write_walkthrough
 
@@ -115,6 +115,7 @@ def build_template_rows(
 ) -> list[dict[str, object]]:
     connection.row_factory = sqlite3.Row
     features_by_company = latest_company_features(connection)
+    features_by_incident = incident_company_features(connection)
 
     sources: dict[str, list[sqlite3.Row]] = defaultdict(list)
     for row in connection.execute(
@@ -171,7 +172,10 @@ def build_template_rows(
         """
     ):
         incident_id = incident["incident_id"]
-        features = features_by_company.get(incident["company_key"], {})
+        features = {
+            **features_by_company.get(incident["company_key"], {}),
+            **features_by_incident.get(incident_id, {}),
+        }
         incident_sources = sources.get(incident_id, [])
         result = filters.evaluate(features, incident["incident_date"])
 

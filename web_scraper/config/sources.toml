@@ -33,7 +33,9 @@ name = "California Attorney General Data Breach List"
 landing_url = "https://www.oag.ca.gov/privacy/databreach/list"
 role = "incident_metadata_and_notice_documents"
 implementation_status = "implemented"
-enabled = true
+# Not a starting point any more (Prof. Arora, Dec 2026): it only lists names and dates.
+# Kept for cross-checks; enable it to add California notices.
+enabled = false
 collector = "california_ag_csv"
 data_url = "https://www.oag.ca.gov/privacy/databreach/list-export"
 
@@ -69,18 +71,28 @@ role = "threat_context"
 implementation_status = "planned"
 enabled = false
 
+# Starting point #9 (Zoey): each row has entity, year, records, organization
+# type, attack method and news references.
 [[sources]]
 key = "wikipedia_breaches"
 name = "Wikipedia List of Data Breaches"
 landing_url = "https://en.wikipedia.org/wiki/List_of_data_breaches"
 role = "discovery_and_cross_check"
-implementation_status = "planned"
-enabled = false
+implementation_status = "implemented"
+enabled = true
+collector = "wikipedia_breaches"
+include_government = false
 
+# C1 for US public companies: revenue (10-K), address, SIC industry.
+# Needs SEC_USER_AGENT="Your Name your.email@columbia.edu" in the environment;
+# skipped (not failed) without it.
 [[sources]]
 key = "firmographic_enrichment"
 name = "SEC and Other Firmographic Enrichment"
 landing_url = "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
 role = "company_metadata"
-implementation_status = "planned"
-enabled = false
+implementation_status = "implemented (SEC part)"
+enabled = true
+collector = "sec_company_facts"
+aliases_path = "research/wikipedia/sec_name_aliases.csv"
+

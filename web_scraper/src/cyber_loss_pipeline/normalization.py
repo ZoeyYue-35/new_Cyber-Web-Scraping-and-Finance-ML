@@ -17,6 +17,10 @@ def normalize_iso_date(value: str | None) -> str | None:
     if not value:
         return None
     text = value.strip()
+    # Some sources (e.g. Wikipedia's breach list) give only a year or a year-month.
+    # Keep that reduced ISO 8601 precision instead of inventing a day.
+    if re.fullmatch(r"(19|20)\d{2}(-(0[1-9]|1[0-2]))?", text):
+        return text
     for parser in (
         lambda item: date.fromisoformat(item),
         lambda item: datetime.strptime(item, "%m/%d/%Y").date(),

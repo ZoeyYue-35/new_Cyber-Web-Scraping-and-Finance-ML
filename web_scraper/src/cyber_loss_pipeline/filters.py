@@ -17,6 +17,8 @@ Stage C2/C3 collectors can skip companies whose status is ``No`` via
 """
 from __future__ import annotations
 
+import re
+
 import tomllib
 from dataclasses import dataclass, field
 from decimal import Decimal, InvalidOperation
@@ -95,12 +97,27 @@ class FilterRules:
             missing.append("revenue unknown")
         elif currency != "USD":
             missing.append(f"revenue in {currency}, needs USD conversion")
-        elif self.revenue_min_usd <= revenue <= self.revenue_max_usd:
-            passes.append("revenue in range")
         else:
-            fails.append(
-                f"revenue {revenue:,.0f} outside {self.revenue_min_usd:,.0f}-{self.revenue_max_usd:,.0f}"
-            )
+            in_range = self.revenue_min_usd <= revenue <= self.revenue_max_usd
+            outside = f"revenue {revenue:,.0f} outside {self.revenue_min_usd:,.0f}-{self.revenue_max_usd:,.0f}"
+            gap = _year_gap(features.get("revenue_period"), incident_date)
+            if gap is None or abs(gap) <= 1:
+                (passes if in_range else fails).append("revenue in range" if in_range else outside)
+            else:
+                # Revenue is from a year far from the breach (e.g. a 2013 breach, but
+                # the first 10-K covers FY2015). Only trust it when the answer could
+                # not plausibly flip: already 10x over the cap years later is still
+                # "No"; anything else needs the breach-year revenue.
+                period = str(features.get("revenue_period") or "").split(" ")[0]
+                if gap > 0 and revenue > self.revenue_max_usd * 10:
+                    fails.append(f"{outside} ({period}, {gap} years after the breach; 10x over the cap)")
+                elif gap < 0 and revenue > self.revenue_max_usd:
+                    fails.append(f"{outside} ({period}, {-gap} years before the breach)")
+                else:
+                    missing.append(
+                        f"revenue {revenue:,.0f} is for {period}, {abs(gap)} years "
+                        f"{'after' if gap > 0 else 'before'} the breach; need breach-year revenue"
+                    )
 
         if self.require_usa:
             country = usa_status(features.get("country"), features.get("state_or_province"))
@@ -131,6 +148,15 @@ class FilterRules:
         if missing:
             return FilterResult(UNKNOWN, "; ".join(missing))
         return FilterResult(YES, "; ".join(passes))
+
+
+def _year_gap(revenue_period: Any, incident_date: Any) -> int | None:
+    """Fiscal year of the revenue minus the incident year ("FY2015 (...)", "2013" -> 2)."""
+    period = re.search(r"FY\s?((?:19|20)\d{2})", str(revenue_period or ""))
+    incident = re.match(r"((?:19|20)\d{2})", str(incident_date or ""))
+    if not period or not incident:
+        return None
+    return int(period.group(1)) - int(incident.group(1))
 
 
 def usa_status(country: Any, state: Any = None) -> bool | None:
