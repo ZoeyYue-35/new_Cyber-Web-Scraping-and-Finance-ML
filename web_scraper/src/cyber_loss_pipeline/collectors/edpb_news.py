@@ -41,6 +41,7 @@ sources.toml::
     # news_types = [2, 3]        # 2 = National News, 3 = One-Stop-Shop News
     # only_fines = true          # keep items whose title says "fine(s/d)"
     # delay_seconds = 4
+    # retries = 5                # tries per page before skipping it
     # data_url = "research/edpb/edpb_news_saved.html"   # a saved copy
 """
 from __future__ import annotations
@@ -64,6 +65,11 @@ NEWS_TYPES = {2: "National News", 3: "One-Stop-Shop News"}
 USER_AGENT = "cyber-loss-pipeline/0.1 (Columbia University research project; python-urllib)"
 WEB_SCRAPER_ROOT = Path(__file__).resolve().parents[3]
 MAX_PAGES = 60
+MAX_FAILED_PAGES_IN_A_ROW = 6
+
+
+class PageUnavailable(RuntimeError):
+    """A list page kept answering with the site's error page."""
 
 COUNTRY_NAMES = {
     "at": "Austrian", "be": "Belgian", "bg": "Bulgarian", "hr": "Croatian", "cy": "Cypriot",
@@ -74,10 +80,15 @@ COUNTRY_NAMES = {
     "si": "Slovenian", "es": "Spanish", "se": "Swedish", "no": "Norwegian", "is": "Icelandic",
     "li": "Liechtenstein",
 }
-_FINE_WORD = re.compile(r"\bfin(?:e|es|ed|ing)\b", re.IGNORECASE)
+_FINE_WORD = re.compile(r"\bfin(?:e|es|ed|ing)\b|\bsanction(?:s|ed)?\b", re.IGNORECASE)
 _AMOUNT = re.compile(
     r"(EUR|€|NOK|SEK|DKK|PLN|ISK|CZK|HUF|RON|BGN|CHF|GBP)\s*"
     r"(\d[\d\s.,]*\d|\d)\s*(million|billion|thousand)?",
+    re.IGNORECASE,
+)
+# Amount written before the currency: "4 935 €", "2 700 EUR".
+_AMOUNT_AFTER = re.compile(
+    r"(\d[\d\s.,]*\d|\d)\s*(million|billion|thousand)?\s*(€|EUR|euros?)(?![A-Za-z])",
     re.IGNORECASE,
 )
 _SCALE = {"thousand": 1_000, "million": 1_000_000, "billion": 1_000_000_000}
@@ -87,9 +98,10 @@ _GENERIC_FIRST = {
     "companies", "controller", "individual", "municipality", "hospital", "school",
 }
 _NAME_STOP = re.compile(
-    r"\s+(?:EUR|€|NOK|SEK|DKK|PLN|ISK|CZK|HUF|RON|BGN|CHF|GBP)\b|\s+(?:for|over|following|after|"
-    r"due to|in|because|regarding|concerning|with|and imposes|and orders)\b|[,:;]",
-    re.IGNORECASE,
+    r"(?i:\s+(?:EUR|€|NOK|SEK|DKK|PLN|ISK|CZK|HUF|RON|BGN|CHF|GBP)\b)"
+    r"|(?i:\s+(?:for|over|following|after|due to|in|because|regarding|concerning|with|and imposes|"
+    r"and orders|that|who|which|approximately|about|around|nearly|almost)\b)"
+    r"|\.\s+(?=[A-Z])|[,:;]"
 )
 
 
@@ -110,6 +122,7 @@ class EdpbNewsCollector(Collector):
             news_types=tuple(int(t) for t in source.get("news_types", (2, 3))),
             only_fines=bool(source.get("only_fines", True)),
             delay_seconds=float(source.get("delay_seconds", 4)),
+            retries=int(source.get("retries", 5)),
         )
 
     @classmethod
@@ -128,12 +141,14 @@ class EdpbNewsCollector(Collector):
         return "titles:" + digest.hexdigest()[:24]
 
     def __init__(self, data_url: str | None = None, news_types=(2, 3), only_fines: bool = True,
-                 delay_seconds: float = 4, sleep=time.sleep) -> None:
+                 delay_seconds: float = 4, retries: int = 5, sleep=time.sleep) -> None:
         self.data_url = data_url
         self.news_types = tuple(news_types)
         self.only_fines = only_fines
         self.delay_seconds = delay_seconds
+        self.retries = max(1, retries)
         self._sleep = sleep
+        self.failed_pages: list[str] = []
         self.skipped_rows = 0
         self.skipped_reasons: list[str] = []
 
@@ -141,6 +156,7 @@ class EdpbNewsCollector(Collector):
     def collect(self) -> Iterator[SourceRecord]:
         self.skipped_rows = 0
         self.skipped_reasons = []
+        self.failed_pages = []
         seen: set[str] = set()
         for item in self._items():
             key = item["href"] or item["title"]
@@ -160,10 +176,23 @@ class EdpbNewsCollector(Collector):
             return
         for news_type in self.news_types:
             seen: set[str] = set()
+            failed_in_a_row = 0
             for page in range(MAX_PAGES):
                 if page:
                     self._sleep(self.delay_seconds)
-                cards = parse_cards(self._fetch_page(news_type, page))
+                try:
+                    html = self._fetch_page(news_type, page)
+                except PageUnavailable as exc:
+                    # Some list pages answer only with the site's error page (seen on
+                    # 2026-12-19 for National News pages 3-6). Skip them and go on.
+                    self._skip(str(exc))
+                    self.failed_pages.append(f"type {news_type} page {page}")
+                    failed_in_a_row += 1
+                    if failed_in_a_row >= MAX_FAILED_PAGES_IN_A_ROW:
+                        break
+                    continue
+                failed_in_a_row = 0
+                cards = parse_cards(html)
                 new = [card for card in cards if (card["href"] or card["title"]) not in seen]
                 # Past the last page the site repeats the last page instead of
                 # returning an empty one, so stop when a page brings nothing new.
@@ -174,13 +203,14 @@ class EdpbNewsCollector(Collector):
 
     def _fetch_page(self, news_type: int, page: int) -> str:
         url = LIST_URL.format(type=news_type, page=page)
-        for attempt in range(7):
+        for attempt in range(self.retries):
             html = fetch_bytes(Request(url, headers={"User-Agent": USER_AGENT})).decode("utf-8")
             if "Server inaccessibility" not in html:
                 return html
-            # The block can last a few minutes: wait 8, 16, 32 ... up to 180 seconds.
-            self._sleep(min(self.delay_seconds * 2 ** (attempt + 1), 180))
-        raise RuntimeError(f"EDPB kept answering 'Server inaccessibility' for {url}")
+            if attempt + 1 < self.retries:
+                # Throttling can last a few minutes: wait 8, 16, 32 ... up to 180 seconds.
+                self._sleep(min(self.delay_seconds * 2 ** (attempt + 1), 180))
+        raise PageUnavailable(f"EDPB answered 'Server inaccessibility' {self.retries} times for {url}")
 
     def _record(self, item: dict) -> SourceRecord | None:
         title = item["title"]
@@ -261,27 +291,46 @@ def parse_cards(html: str) -> list[dict]:
     return items
 
 
-def company_from_title(title: str) -> tuple[str | None, bool]:
-    """Who was fined, from a title such as "Italian DPA fines Meta EUR 805 million for ...".
+_AUTHORITY = r"(?:DPA|SA|CNIL|Authority|Commission|Garante|AEPD|Datatilsynet|IMY)"
+_FINE_OF = r"(?:of\s+[^A-Za-z]*(?:(?:million|billion)\s*)?(?:(?:€|EUR|euros?)[^A-Za-z]*)?)?"
+_WHO_PATTERNS = (
+    re.compile(r"\bfines\s+(.+)", re.IGNORECASE),
+    re.compile(_AUTHORITY + r"\s+(?:has\s+)?(?:fined|sanctions|sanctioned)\s+(.+)"),
+    re.compile(_AUTHORITY + r"\s+(?:has\s+)?impos(?:es|ed)\b[^.]{0,60}?\bfine\b[^.]{0,40}?\s(?:on|against)\s+(.+)"),
+    re.compile(r"\bfine\s+" + _FINE_OF + r"(?:against|on)\s+(.+)", re.IGNORECASE),
+    re.compile(r"\bfine\s+" + _FINE_OF + r"(?:for|to)\s+(?!failure|failing|not\b|breach|the\b|infring|violat|unlawful)(.+)", re.IGNORECASE),
+    re.compile(r"^(.+?)\s+receives\b.*\bfine\b", re.IGNORECASE),
+    re.compile(r"^(.+?)\s+(?:was\s+|is\s+|were\s+|has been\s+)?fined\b", re.IGNORECASE),
+)
 
-    Returns (name, named): ``named`` is False for descriptions like "a company".
+
+def company_from_title(title: str) -> tuple[str | None, bool]:
+    """Who was fined, from a press-release title. Returns (name, named).
+
+    Handles "X DPA fines Meta EUR 805 million ...", "Data breach: France Travail
+    fined EUR 5 000 000", "the CNIL fined EXTIA EUR 300 000", "Polish SA:
+    administrative fine of 2 700 € against Specer sp. z o.o. ...". ``named`` is
+    False for descriptions such as "a company" or "courier company".
     """
-    text = title.split(":", 1)[1].strip() if re.match(r"^[^:]{0,60}\bSA\s*:", title) else title
-    active = re.search(r"\bfines\s+(.+)", text, re.IGNORECASE)
-    if active:
-        name = _NAME_STOP.split(active.group(1), maxsplit=1)[0]
-    else:
-        passive = re.match(r"(.+?)\s+(?:was\s+|is\s+|were\s+)?fined\b", text, re.IGNORECASE)
-        if not passive:
-            return None, False
-        name = passive.group(1)
-    name = name.strip(" .'\"“”")
+    text = title
+    lead = re.match(r"^([^:]{3,70}):\s+(.+)$", text)
+    if lead:  # "Data breach: ...", "Polish SA: ..."
+        text = lead.group(2)
+    name = None
+    for pattern in _WHO_PATTERNS:
+        match = pattern.search(text)
+        if match:
+            name = _NAME_STOP.split(match.group(1), maxsplit=1)[0]
+            break
+    if name is None:
+        return None, False
+    name = re.sub(r"\s+a combined$", "", name.strip(" .'\"“”"))
+    name = re.sub(r"^(?:the\s+)", "", name) if re.match(r"the\s+[A-Z]", name) else name
     if not name:
         return None, False
-    name = re.sub(r"\s+a combined$", "", name)
     first = name.split()[0].lower()
     named = bool(re.match(r"[A-Z0-9]", name)) and first not in _GENERIC_FIRST
-    if not named:
+    if not named and name[0].islower():
         # "food delivery platform Glovo" -> "Glovo"
         tail = re.search(r"(?<=\s)([A-Z][\w&.'’-]*(?:\s+[A-Z0-9][\w&.'’-]*)*)$", name)
         if tail:
@@ -291,14 +340,19 @@ def company_from_title(title: str) -> tuple[str | None, bool]:
 
 def parse_fine(title: str) -> tuple[float | None, str | None, str | None]:
     """First amount in the title: ("EUR 805 million") -> (805000000.0, "EUR", "EUR 805 million")."""
-    match = _AMOUNT.search(title)
-    if not match:
+    candidates = [m for m in (_AMOUNT.search(title), _AMOUNT_AFTER.search(title)) if m]
+    if not candidates:
         return None, None, None
-    currency = "EUR" if match.group(1) == "€" else match.group(1).upper()
-    digits = match.group(2).replace(" ", "").replace("\u00a0", "")
-    scale = _SCALE.get((match.group(3) or "").lower(), 1)
+    match = min(candidates, key=lambda m: m.start())
+    if match.re is _AMOUNT:
+        symbol, digits, scale_word = match.group(1), match.group(2), match.group(3)
+    else:
+        digits, scale_word, symbol = match.group(1), match.group(2), match.group(3)
+    currency = "EUR" if symbol == "€" or symbol.lower().startswith("euro") else symbol.upper()
+    digits = digits.replace(" ", "").replace("\u00a0", "")
+    scale = _SCALE.get((scale_word or "").lower(), 1)
     if scale > 1:
-        number = float(digits.replace(",", "."))  # "1,2 million" / "1.2 million"
+        number = float(digits.replace(",", "."))  # "1,7 million" / "1.7 million"
     else:
         number = float(re.sub(r"[.,](?=\d{3}\b)", "", digits).replace(",", "."))
     return number * scale, currency, match.group(0).strip()

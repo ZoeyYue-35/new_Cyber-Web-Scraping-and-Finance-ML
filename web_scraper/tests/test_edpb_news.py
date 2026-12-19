@@ -115,6 +115,21 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(len(calls), 3)  # page 0 twice (throttled, then OK), then page 1 (a repeat)
         self.assertTrue(calls[2].endswith("page=1"))
 
+    def test_broken_page_is_skipped(self):
+        """A page that only returns the error page is skipped; later pages are still read."""
+        other = PAGE.replace("/news/", "/news/older-").replace("Meta", "Uber").replace("MTCH", "Google")
+        pages = {0: PAGE, 1: "<title>Server inaccessibility</title>", 2: other, 3: other}
+
+        def fake_fetch(request, **kwargs):
+            page = int(request.full_url.rsplit("page=", 1)[1])
+            return pages[page].encode("utf-8")
+
+        collector = EdpbNewsCollector(news_types=(2,), delay_seconds=0, retries=2, sleep=lambda s: None)
+        with mock.patch("cyber_loss_pipeline.collectors.edpb_news.fetch_bytes", fake_fetch):
+            names = [r.company_name for r in collector.collect()]
+        self.assertEqual(names, ["Meta", "MTCH", "courier company", "Uber", "Google", "courier company"])
+        self.assertEqual(collector.failed_pages, ["type 2 page 1"])
+
     def test_weekly_skip_when_unchanged(self):
         root = Path(self.tmp.name)
         sources = root / "sources.toml"
