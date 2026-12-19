@@ -51,6 +51,19 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("--output-dir", type=Path, default=DATA_DIR / "processed")
     parser.add_argument(
+        "--state",
+        type=Path,
+        help=(
+            "weekly mode: JSON file with last run's source versions. When given, the run "
+            "stops early if no source changed, and only enriches new or changed incidents"
+        ),
+    )
+    parser.add_argument(
+        "--full",
+        action="store_true",
+        help="weekly mode with --state: ignore saved versions and enrich every incident",
+    )
+    parser.add_argument(
         "--review-file",
         type=Path,
         default=DATA_DIR / "review" / "review_queue_to_decide.csv",
@@ -75,11 +88,12 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.mode == "weekly":
         result = run_weekly(
-            args.sources, args.db, args.taxonomy, args.output_dir, filters_path=args.filters
+            args.sources, args.db, args.taxonomy, args.output_dir, filters_path=args.filters,
+            state_path=args.state, full=args.full,
         )
         _print(result)
         # Exports were still written; a non-zero code tells schedulers something failed.
-        return 1 if result["failed"] else 0
+        return 1 if result.get("failed") else 0
 
     if args.mode == "review-export":
         path, count = export_review_sheet(args.db, args.review_file)

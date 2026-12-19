@@ -203,6 +203,7 @@ def utc_now() -> str:
 class Store:
     def __init__(self, path: str | Path) -> None:
         self.path = Path(path)
+        self.last_incident_id: str | None = None
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.connection = sqlite3.connect(self.path)
         self.connection.row_factory = sqlite3.Row
@@ -345,6 +346,8 @@ class Store:
         sync_status = "new" if existing is None else (
             "unchanged" if existing["content_hash"] == record_hash else "updated"
         )
+        # The weekly incremental run reads this to enrich only new/changed incidents.
+        self.last_incident_id = incident_id
 
         company_name = normalize_company_name(record.company_name)
         incident_date = normalize_iso_date(record.incident_date)

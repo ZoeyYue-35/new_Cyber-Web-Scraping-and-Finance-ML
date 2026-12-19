@@ -1,0 +1,390 @@
+incident_id,company_name,company_key,event,incident_date,incident_type,created_at,updated_at
+001a3ba20f764f8ec7f8f443,Latitude Financial,1845f8423eac61b76308f963,Latitude Financial data breach (2023),2023,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+003a21b0db555ecddc819a4f,Aura,6686b6614bc59ea5e67f71c7,Aura data breach (2026),2026,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+005ef0e5508b8704647a2536,Roku,ceab92afcc43a5c0e35c9a8d,Roku data breach (2024),2024,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+00ebb87d186ea187a5e69061,Snapchat,5ab6cde81f0ddf7c763235e7,Snapchat data breach (2013),2013,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+01ea3de9e593fff7f1765878,"AvMed, Inc",294362eb9255adce8cb33524,"AvMed, Inc. data breach (2009)",2009,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+02dcd48f3b12289726c77512,MGM Resorts,05749f02f24fdf2437a2bd3e,MGM Resorts data breach (2019),2019,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+0433b09b12a56d30d769b990,CVS,ad8902d8ce2049e93b2d7397,CVS data breach (2015),2015,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+0444d9022e472aa3a49484ad,MacRumors.com,4fe10b198f9bc9f098d50c1e,MacRumors.com data breach (2014),2014,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+05cc1b72286845978878ce37,KM.RU,b973f2524802e7ba6f12b436,KM.RU data breach (2016),2016,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+05e12a238a5c06d51ecf964e,Verifications.io (first leak),fa87af667e860bcf91d7ba23,Verifications.io (first leak) data breach (2019),2019,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+05e51735e05cedfcda191f95,ElasticSearch,bbf919d3a4a6461195f392bd,ElasticSearch data breach (2019),2019,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+06e56dd1fd1bb619e892eb74,Mozilla,41db0c1a73556991da196d27,Mozilla data breach (2014),2014,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+06e5e725536aac4f54b2da23,Apple iCloud,809c683c57cac89a0641141c,Apple iCloud data breach (2014),2014,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+08b071e8b0b018b0c8a0a1b2,Now:Pensions,19837a23c6123de0072802bb,Now:Pensions data breach (2020),2020,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+09196eafe88d854291b770cf,Facebook,f79e84e6d55e0d51cc21d922,Facebook data breach (2010),2010,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+093e0072cf8b925433cc35f6,Bethesda Game Studios,add951b072fc68703aaca84c,Bethesda Game Studios data breach (2011),2011,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+0a486e393caba0a7b785c113,"Iranian banks (three: Saderat , Eghtesad Novin , and Saman )",e900b6b17bbe3f0d25dbf1cb,"Iranian banks (three: Saderat , Eghtesad Novin , and Saman ) data breach (2012)",2012,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+0b04e44f80d1110b365ba109,Air India,e99cb4f22f8d2c6852bc3d56,Air India data breach (2021),2021,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+0c40d88924a7a8937349ac35,Twitch,7708e8306107581b20d7b5a6,Twitch data breach (2021),2021,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+0cf922a772d73f8c105d70fb,Golfzon,d6a92a602bb79996ffe4d35c,Golfzon data breach (2023),2023,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+0d5dc3765f9649eaec2999b7,Morgan Stanley Smith Barney,4eae5425ae2aab8d0c52989d,Morgan Stanley Smith Barney data breach (2011),2011,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+1039e449853977ddd9a96faa,Massive American business hack,9115781eacab9fdb91275138,Massive American business hack data breach (2012),2012,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+10872eb3929a7bd6a5bae78b,Memorial Healthcare System,3dbc2c3669bfce6901061f27,Memorial Healthcare System data breach (2011),2011,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+1134f77392c2c8a455ea3649,Citigroup,da090ddfee6c48c0b7e4fca7,Citigroup data breach (2011),2011,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+13c650c211a3a028a7791c08,Blizzard Entertainment,e3fb55b3a294ad084e3cd383,Blizzard Entertainment data breach (2012),2012,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+13cb2e3e388f6fd2a2bff7ac,Facebook,f79e84e6d55e0d51cc21d922,Facebook data breach (2019),2019,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+157d7ea625afd073375ca585,Facebook,f79e84e6d55e0d51cc21d922,Facebook data breach (2019),2019,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+187454d1de229849cd28531b,Change Healthcare,000c6edf35ad312a8ecdfe18,Change Healthcare data breach (2024),2024,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+1881dfd0b45e99d979d7f2a3,Verizon Communications,064ca2568a77c851a02e80c5,Verizon Communications data breach (2016),2016,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+18ac4a07a31765aad0e91a1d,Mandarin Oriental Hotels,bff41237f4e13ec9d78a2573,Mandarin Oriental Hotels data breach (2014),2014,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+19024a46b4dfc9adb2d16207,Target Corporation,f148da9256bb47be55c45463,Target Corporation data breach (2013),2013,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+19f06291e90e15e9b73b9d41,Friend Finder Network,6844017507aa959978523f66,Friend Finder Network data breach (2016),2016,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+1ab0356fca4ebf237d4febf6,Hannaford Brothers Supermarket Chain,0a0c1a50a0762287a6d45aac,Hannaford Brothers Supermarket Chain data breach (2008),2008,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+1d9911fe2c23be2cd895c9eb,Pandora Papers,d46897907dd644d3a2660bc6,Pandora Papers data breach (2021),2021,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+1e119718b483870766095bba,Mossack Fonseca,320d02af5524505a935ccabe,Mossack Fonseca data breach (2016),2016,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+1e7be00ea4c0f9dfab4a165f,Zynga,7982aa8777d9961f87007d6f,Zynga data breach (2019),2019,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+1f38ba64fb39290effd53056,Rosen Hotels,c54e6ef6b7bf51da0834f807,Rosen Hotels data breach (2016),2016,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+1f5b7c1c379ffe8f005711fe,Shadow PC,9abda730b09a0f592c1443f1,Shadow PC data breach (2023),2023,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+1f654b0e0a8430a7abe281c6,Compass Bank,bbc997d560f57f875bbdb6f4,Compass Bank data breach (2007),2007,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+1ff7ae9bce22dcd77be62239,Sega,af1a9572a5b28860eecaeb52,Sega data breach (2011),2011,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+207d219e4ddaf224cf3e90bc,Roll20,042b3c1c293f8d55688f0600,Roll20 data breach (2024),2024,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+20f5902e5d6f9435b4508977,Anthem Inc,f63b36bd5d56ea63c16b7a4d,Anthem Inc. data breach (2015),2015,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+215f4ac41b810f3070ae9104,YouTube,d7ede446dcb62306001e1a34,YouTube data breach (2020),2020,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+234706822ee66d5f2513788d,Gyft,41df0ed7dc4b38f0944ef165,Gyft data breach (2016),2016,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+243cb1d398c7bfb3d76f3410,Staples,a3b2562ed77a0d0beaf4b4ba,Staples data breach (2014),2014,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+2475a8b1164f53b6ebf217e7,WordPress,9a022c34c2b284e37bbe59d5,WordPress data breach (2018),2018,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+2607bbff70178e2d51a690d9,HWL Ebsworth,66f32bd8bb7dfb93e5cedfd5,HWL Ebsworth data breach (2023),2023,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+2690bbb937b0ae83363ad7c2,DSW Inc,c4ca3bdbf5125b3bb4868257,DSW Inc. data breach (2005),2005,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+26f5f6a1bcd4f5c1e6971495,Drupal,235992d19d9b290894f50e85,Drupal data breach (2013),2013,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+2741eec6ab621d7c265ae08b,Bell Canada,af38368a66231a9c8d2e9379,Bell Canada data breach (2017),2017,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+28d45ab52b9c57f00532c950,Duolingo,e0ee4bd507603ffd9b8bb02e,Duolingo data breach (2023),2023,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+2908876bbe1ef7916cdc7670,LexisNexis,aaae5891f72e1d46045823a0,LexisNexis data breach (2014),2014,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+2918a77341ff2106245c54f0,Health Net — IBM,0959843de1b378fb508a6a79,Health Net — IBM data breach (2011),2011,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+293f2022924cd0a74053c3d4,Marriott International,eb739b569a6f9a2033cd7419,Marriott International data breach (2018),2018,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+2a3831194057b49f57e634b1,"Apple, Inc. /BlueToad",cdc6b517542964df5ae27b9f,"Apple, Inc. /BlueToad data breach (2021)",2021,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+2a9ea92d5451466822d520c7,CGI Group,6fd10743b24ba57a49c6d19b,CGI Group data breach (2007),2007,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+2afba3cc3b96ec30ccaa9ad8,Exactis,00573ab711e7e567c89deb79,Exactis data breach (2018),2018,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+2d101f2c2cc5a064a0e1dd5c,Marriott International,eb739b569a6f9a2033cd7419,Marriott International data breach (2020),2020,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+2d7be9f5a918566494b64841,JP Morgan Chase,a6313d8ae1fad622a605b3f2,JP Morgan Chase data breach (2014),2014,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+2d9f323af8029959a37f8904,Adobe Systems Incorporated,67ab9185bdcfe8288fdd689c,Adobe Systems Incorporated data breach (2013),2013,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+2e6204ab31b1315c6ed1b853,Trump Hotels,b5f06c38705a17c14dc1c5bc,Trump Hotels data breach (2014),2014,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+2f083ced1e1ab7f587c942f4,Facebook,f79e84e6d55e0d51cc21d922,Facebook data breach (2013),2013,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+2fdebda0d9970100c7eac2dd,Tokopedia,b1c1e1af5ffb4d11c4f06ff1,Tokopedia data breach (2020),2020,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+306e9146a01e6630089714a1,LastPass,d3d31c32469bc2104c4fbace,LastPass data breach (2015),2015,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+319274f44268119b16ebc692,Benesse,67d2613d82a272f51c9957ba,Benesse data breach (2014),2014,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+31e19fd826d1c1e3fb29e136,DC Health Link,4473cf45a4c4c7922b2d24c2,DC Health Link data breach (2023),2023,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+31ecc8d018e78da8bbc99eab,"Landry's, Inc",a12c17d5f9ef0397ceb716fe,"Landry's, Inc. data breach (2015)",2015,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+34326acf704502ecf368b143,CheckPeople,c9c7a60b426496729322c39b,CheckPeople data breach (2020),2020,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+348a022c03dffa960e86ca51,EasyJet,4e329fc27943ac79cf00e8b3,EasyJet data breach (2019),2019,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+34d0dc66bd2e151dc01daf65,Fidelity National Financial,980e5e69c94df8f1039a40b0,Fidelity National Financial data breach (2023),2023,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+34fdc16096942617d78a93cd,Iberdrola,dc6b31f059683be1901c1893,Iberdrola data breach (2022),2022,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+35b961b2f5a2bc8873082d7d,Writerspace.com,176d7a6d0b5e96e19a4dcf2b,Writerspace.com data breach (2011),2011,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+361420c6349d4edd43b45a18,"Seacoast Radiology, PA",2eba76bbc86ba7035e5cc4f8,"Seacoast Radiology, PA data breach (2010)",2010,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+362fb63eac90bf81dbec705b,MyFitnessPal,026005b8e79034ab562e397c,MyFitnessPal data breach (2018),2018,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+367707804ece71ee00857559,Japanet Takata,d657dd97025f333cb98cd266,Japanet Takata data breach (2004),2004,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+36b036fb2faecd9fdf5f133b,RBS Worldpay,c2b1bacbe39582e82cada9bd,RBS Worldpay data breach (2008),2008,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+37d2dff606cd27bf88fa4e20,Dell,2d621cbbe0a6eb571ea88d84,Dell data breach (2024),2024,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+38a904f0c516fb71840d36a2,Supervalu,ffda66752bd06ecca850a8b5,Supervalu data breach (2014),2014,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+396a0c010c95037fcc617687,First American Corporation,738040b5163fd401ed25c480,First American Corporation data breach (2019),2019,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+3ade8d04f91dc791f69f05a1,Global Payments,442a36686b3d8296854c1389,Global Payments data breach (2012),2012,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+3aed58fc756005be8c64b52c,Dropbox,14ca6aa64efd7c1a37dde5c5,Dropbox data breach (2012),2012,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+3bc938a81ce348480a83a15b,Uber,ae1364469cd958bc3d2649d5,Uber data breach (2022),2022,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+3c088b6d38308a1c77aebecf,Ashley Madison,a3cf2776d5fc5c321e369883,Ashley Madison data breach (2015),2015,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+3c262490e290337e9217336b,TD Ameritrade,856a6fb9f54a062fe4a6fd9b,TD Ameritrade data breach (2005),2005,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+3c2680f60e7afbd4ce5db040,Apple,fce50009a10f380c760cd4bc,Apple data breach (2013),2013,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+3c53a238cb75ca7ea00c6e0f,Central Coast Credit Union,f39b99b7401dfb236499c275,Central Coast Credit Union data breach (2016),2016,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+3ca360d00b18b3be999aa71f,Line Yahoo,032455a2828d76d01ca5d90d,Line Yahoo data breach (2023),2023,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+3cf7e4e9fe2d2fdebdf02e83,Cutout.Pro,bd520d8c0edbef492cdc8f59,Cutout.Pro data breach (2024),2024,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+3d10f80fdde858e9ed0e82cd,OVH,c6ee8204ea2fe5acf6ca8f01,OVH data breach (2013),2013,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+3dfd8590514cf0d9b7306808,Betfair,ffecf20941e85c34f9962d85,Betfair data breach (2010),2010,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+3e3a3a69ab62099eca6e2812,Auction.co.kr,b9db1392c30dff996a15a156,Auction.co.kr data breach (2008),2008,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+3e5adfc1876b0a3e8ea4572b,Domino's Pizza (France),00a90c411c213b6fc85e6925,Domino's Pizza (France) data breach (2014),2014,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+3ed7d6a854121e6abde3c3c4,Yahoo,64e94de916e92980050f467d,Yahoo data breach (2014),2014,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+3f39e60c4089dd249f7b9745,"Triple-S Salud, Inc",417a0678931552b660723830,"Triple-S Salud, Inc. data breach (2010)",2010,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+40e01d9edb7e6119700b6c1e,Dedalus Biologie (a division of Dedalus Global ),4caa2fe1c34bbc04564c8bd6,Dedalus Biologie (a division of Dedalus Global ) data breach (2021),2021,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+429b8994748528b7f69e5047,AT&T,d0595252aadf27d66075363a,AT&T data breach (2021),2021,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+43544825f6217fb85befd933,Mobile TeleSystems (MTS),79c80e6ae20a2b8fd66540fa,Mobile TeleSystems (MTS) data breach (2019),2019,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+43bab85b4dfbcf00d6884cba,Amazon Japan G.K,0ff50a0540fcb4588e412e3a,Amazon Japan G.K. data breach (2019),2019,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+43cb4cea8ec6b8151d984126,CheckFree Corporation,e6148f265b674768023e95af,CheckFree Corporation data breach (2009),2009,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+43ec7d2cf974530f0f7a3401,Starwood including Westin Hotels & Resorts and Sheraton Hotels and Resorts,61252b25ccd63e510cbea1b1,Starwood including Westin Hotels & Resorts and Sheraton Hotels and Resorts data breach (2015),2015,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+452f2b85c7b0674e693d3c2a,Accenture,f1cb389e7b53d941d010d6ff,Accenture data breach (2007),2007,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+458efaa117034f79307e347c,Diskunion,eb03cb5b457db9ace185b3b4,Diskunion data breach (2022),2022,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+46dc8a80bb6d4bebd7324883,Sony Online Entertainment,7ba7c53a50ecbf022cf48117,Sony Online Entertainment data breach (2011),2011,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+470b6ac6678fbc45323af2d5,Citigroup,da090ddfee6c48c0b7e4fca7,Citigroup data breach (2005),2005,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+47e0b86ea8d4bdebc671db8a,View Media,b97855c0913e4358edd319b7,View Media data breach (2020),2020,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+48460e3f92d72f1a07e8afca,Tangerine Telecom,52c2166ead5547692e76ff75,Tangerine Telecom data breach (2024),2024,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+485485fa6d8f955318de56f6,LifeLabs,d55d8ae60ff01459fe0fd387,LifeLabs data breach (2019),2019,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+4896bc1511444cf77842dc08,Kadokawa Corporation,b495be05f2a397f76dc020d1,Kadokawa Corporation data breach (2024),2024,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+48bcc56c0f138bad2a91e5a4,"LinkedIn , eHarmony , Last.fm",e1e267d7ff633c819090a65e,"LinkedIn , eHarmony , Last.fm data breach (2012)",2012,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+4b1766efa1c7213ef9952b56,Ticketmaster,2b75000bdbb90fca62b8e6b7,Ticketmaster data breach (2018),2018,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+4b5294d8ce0d1a1abf0130a4,500px,035e4657152bf807515cc5b0,500px data breach (2020),2020,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+4c6500c6033b186cdeea56ae,Nexon Korea Corp,04fc1a3a48149ce7c5f36598,Nexon Korea Corp data breach (2011),2011,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+4d31151c87e15ca058a22945,Truecaller,cc94d141356ddedbf1dc767c,Truecaller data breach (2019),2019,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+4d7fd351ff8368490d547221,D. A. Davidson & Co,9dfebd153c0258225a63baf7,D. A. Davidson & Co. data breach (2007),2007,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+4dd0d267690001ce259e8a98,Saks Fifth Avenue / Lord & Taylor,96b23a48fd8918bbcff578ec,Saks Fifth Avenue / Lord & Taylor data breach (2018),2018,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+4deefc5eda316be5992aaf20,NTT Business Solutions,135389ce027b5ded6a9f7176,NTT Business Solutions data breach (2023),2023,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+4e29e601211e01a58438b8a9,Sutter Medical Center,f59ed27f95ad41f923becd13,Sutter Medical Center data breach (2011),2011,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+4e8cef8cb74a50ea9227a251,"South Shore Hospital, Massachusetts",cee64b8f86eabdc21daf575e,"South Shore Hospital, Massachusetts data breach (2010)",2010,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+4f359ecaf181e08e50d05c1d,U-Haul,207c3f0c7f0b95e483f2d401,U-Haul data breach (2023),2023,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+4f65fab93e9aa582da79b048,Rambler.ru,296563aa8914dabac9f48224,Rambler.ru data breach (2012),2012,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+4fb5bb03f3b7cf91c4a5baf4,Manipulated Caiman,f0f7e1bf07e8dfcc2c399953,Manipulated Caiman data breach (2023),2023,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+506ef4fcb46044c1d8db0ed2,Apple Health Medicaid,8281c511f3e555e39cb7ff4c,Apple Health Medicaid data breach (2021),2021,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+51a4fab6c9b277c0e90e57f3,MongoDB,8738e6a8d256f31f738ca9e4,MongoDB data breach (2019),2019,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+54293f43f3b60dd974027ece,Starbucks,79631c3d86340634142fe69b,Starbucks data breach (2008),2008,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+54b5e2ebc7f4107494d8068d,Adobe Inc,bdb312d9ea08e0024fdbc22b,Adobe Inc. data breach (2019),2019,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+551f97508a22407dc64e7654,Scottrade,c0db69c7cbce932999beec77,Scottrade data breach (2015),2015,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+556b6f84956951165eb8630c,Google Plus,c12be383e0fb3e2a325d353e,Google Plus data breach (2018),2018,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+55b50a315914d752280ef29b,Quest Diagnostics,38791a10260151e305490492,Quest Diagnostics data breach (2019),2019,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+55b8c1f515215982ce3b3f2f,Community Health Systems,1c48784fbede7efd8cd68e65,Community Health Systems data breach (2014),2014,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+55c9bf44e0435da74bd48b71,Microsoft,d3d357ce03cade196f7d47fd,Microsoft data breach (2019),2019,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+5658819ca02c690bd17c809c,International Committee of the Red Cross,c14d594f6e4cf56939a870e4,International Committee of the Red Cross data breach (2022),2022,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+565a9821e4e8ad3b6911d759,Network Solutions,299d411dd1637033c4a0afe7,Network Solutions data breach (2009),2009,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+56683a58ed674d37db6f058e,"T-Mobile , Deutsche Telekom",c6a3942b256fd00cdd424b7b,"T-Mobile , Deutsche Telekom data breach (2006)",2006,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+566a90a0bf9a709f3b5a31be,HCA Healthcare,885f4abbc477138d91c71d14,HCA Healthcare data breach (2023),2023,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+566e894f9f494235841ab870,Ubuntu,4bc749d177242431e293d79a,Ubuntu data breach (2013),2013,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+56c2a49a03f10aa0a1990e3a,Vodafone,b40d62bc090dcca663ef408e,Vodafone data breach (2013),2013,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+56e92e69c03062405890ef60,TK / TJ Maxx,c249218234e1f625674c33c5,TK / TJ Maxx data breach (2007),2007,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+576da60bc03866d28c60e9ca,PANDORA,8ec61745b3dc52e854eb1632,PANDORA data breach (2025),2025,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+57b6faa8d1f62f7e6a8af294,RockYou!,6e58aa04ab5a2bdfa81a2b2f,RockYou! data breach (2009),2009,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+587160a7b9816640419c87b2,Roll20,042b3c1c293f8d55688f0600,Roll20 data breach (2018),2018,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+597743e29dc828ae572c0dff,The Bank of New York Mellon,4278eadba84f0f689cf743fd,The Bank of New York Mellon data breach (2008),2008,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+59b391b02f4fad83630324af,Hilton Hotels,8b70f067adb48410732b9197,Hilton Hotels data breach (2014),2014,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+5b174e8bb0c4aa76af2288e8,Orbitz,2041b8d7f342acb2366104a3,Orbitz data breach (2018),2018,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+5b3ec9b94b93cef5cfa6ac51,Xat.com,5c93f2976b534601cfd81350,Xat.com data breach (2015),2015,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+5bffebca3e3f384000238170,Animal Jam,44cb4337ed1684425007a35a,Animal Jam data breach (2020),2020,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+5c498b56474eb35cc078e694,23andMe,365efa1a48aba41af17c21c8,23andMe data breach (2023),2023,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+5cde8efd5449c136575e95f6,Excellus BlueCross BlueShield,28f883c33e4f7f91f6b1b094,Excellus BlueCross BlueShield data breach (2015),2015,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+5d3e34e42ceb5661b11c1430,50 companies and government institutions,1722949dde831eb7583fabe1,50 companies and government institutions data breach (2022),2022,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+5d454cd1be34fbfecfb03f20,TD Bank,72ed2eeed3907eaa85979e67,TD Bank data breach (2012),2012,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+5d9c9ba80056267db7d5cb7b,Quora,16dc064a2d202176ddcf385b,Quora data breach (2018),2018,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+5e3265254ecf52f66c1f34c4,KitchenPal (iCuisto),cb2a432bd701da4b73531f31,KitchenPal (iCuisto) data breach (2023),2023,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+600c30536e01b880cca548b9,Central Hudson Gas & Electric,100ce0457e843abad5db4505,Central Hudson Gas & Electric data breach (2013),2013,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+600c9fc42447d09d573ad016,Nemours Foundation,ff93e6b1c7d7c58358da76e3,Nemours Foundation data breach (2011),2011,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+60f032f7bba5d5c18caef665,Taobao,5457527fa1e211309442bb4b,Taobao data breach (2016),2016,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+611c05d1da6b3b364c62ee4d,Walmart,50a00e75196f5f869c20daf8,Walmart data breach (2015),2015,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+61cc2f9119702cc4f431d1b1,Yahoo,64e94de916e92980050f467d,Yahoo data breach (2013),2013,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+622eb7e587c736228abf20cb,China Software Developer Network,8f32819f3a9e7346f3d5544c,China Software Developer Network data breach (2011),2011,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+62a8cb605b5fb58b097efddc,Gamigo,9ee74d14d1a72e3170ad0995,Gamigo data breach (2012),2012,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+62c625a87203b5619b7cfc2c,Countrywide Financial Corp,809a956a3d5992af33349dde,Countrywide Financial Corp data breach (2008),2008,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+639ed894b6b20064c5c3ffb3,TaxSlayer.com,4e02564fea9c435a2a015484,TaxSlayer.com data breach (2016),2016,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+63ce1969c07e8fb2c8e7e68f,BlueCross BlueShield of Tennessee,133c355cfb7e3d3dbc2554cb,BlueCross BlueShield of Tennessee data breach (2009),2009,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+6454479f86f8b299994a51ae,Disney,2dbc5b3115803cfd0870f4df,Disney data breach (2024),2024,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+6532de4d4a85b3343101e166,Health Net,80e0f6860427cc21be9ab60d,Health Net data breach (2009),2009,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+669a57562852087c251e2f00,Discord,2b7367129c5ff67858461434,Discord data breach (2025),2025,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+67359becc8d7561cd6fa0754,T-Mobile,ff7917581e2669d9b3fadcde,T-Mobile data breach (2023),2023,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+673a6a8ed0c397fe74828a75,Sony Pictures,cf35de6929367f52c4793a2d,Sony Pictures data breach (2011),2011,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+676bf1a12063418c0da4b187,EssilorLuxottica,4b8b804ca5bb386121e0cf83,EssilorLuxottica data breach (2021),2021,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+678f50d6e1781e2f9ccc484f,Inuvik hospital,66f25c34725d6c7a9333ba12,Inuvik hospital data breach (2016),2016,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+67bb2eafa5e8b86fe5036bd3,Facebook,f79e84e6d55e0d51cc21d922,Facebook data breach (2019),2019,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+67df8530d68910b77b107979,Trello,4a96f1f23e60af79fad53e86,Trello data breach (2024),2024,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+67ec710641e02416ebd4da19,FireEye,d51b5f3a7107c96f24c659d2,FireEye data breach (2020),2020,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+6880193bc1e97c6ddc41aeaa,Citigroup,da090ddfee6c48c0b7e4fca7,Citigroup data breach (2013),2013,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+68c7b608fa3e3ff0c2a013ee,National Public Data,1b6cae221dc8b2256945c134,National Public Data data breach (2024),2024,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+6aaeae6ce206049af584e958,Spartanburg Regional Healthcare System,429c79dc45e2553136e6a9f2,Spartanburg Regional Healthcare System data breach (2011),2011,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+6ab4ae9a3c47987a8936d8fb,ADT,1e392f3023e405aac4118605,ADT data breach (2026),2026,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+6dda49e1dced687aada97a31,Persol Carrier,a9603c7a5de5f9c7c0e180e7,Persol Carrier data breach (2024),2024,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+6ed272eeda6acabf3283f39f,GE Money,a2e6beae6c72097e7be1bcf3,GE Money data breach (2008),2008,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+6f1e66e2b8a2c96ad4f06139,Lincoln Medical & Mental Health Center,248fa792afceb445b25d9a25,Lincoln Medical & Mental Health Center data breach (2010),2010,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+6f5692e07fd465cecd8d82c2,TerraCom & YourTel,dd91392c5ee384cfb31d9b54,TerraCom & YourTel data breach (2013),2013,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+6f92d27d55b0c2705bcc5917,AT&T,d0595252aadf27d66075363a,AT&T data breach (2010),2010,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+6fbdd93cd29b41ca1f481db1,MyHeritage,12a464bfabefb7fe878872e8,MyHeritage data breach (2018),2018,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+70090b222725d60f040498eb,Tic Hosting Solutions (known as Torchbyte),405ae49cbb69676b22d5a0b5,Tic Hosting Solutions (known as Torchbyte) data breach (2023),2023,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+700a97664569d7d12208e829,DonorView,37ebaa2459979a3e0e99bc5e,DonorView data breach (2023),2023,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+7050ffbf9bd48f9c8672802f,Weebly,7611e6d60bc8a2092191246f,Weebly data breach (2016),2016,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+70b221224d9e2a060aa69df4,AT&T,d0595252aadf27d66075363a,AT&T data breach (2024),2024,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+73a78be7a2a1871ebde0854a,Cox Communications,bd9f1b9f0516123b1c185ca6,Cox Communications data breach (2016),2016,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+742cccef27408f6d4fe511bb,Reddit,106f106987eaac4dd75eeb9e,Reddit data breach (2018),2018,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+74547cb4a4a2cee5445e6ee9,Microsoft Exchange servers,1b2b20dac815002527a2295f,Microsoft Exchange servers data breach (2021),2021,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+75b7ed88320c66a482251939,Mitsubishi Tokyo UFJ Bank,c23a85209f239cd330efa588,Mitsubishi Tokyo UFJ Bank data breach (2006),2006,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+75f64a0c83406e31aebe7989,Spoutible,b1597d42e84c1419aa838408,Spoutible data breach (2024),2024,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+76b24ab58dc033afb0a89623,Ticketmaster,2b75000bdbb90fca62b8e6b7,Ticketmaster data breach (2024),2024,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+7777fa6ad93b73de07738278,JP Morgan Chase,a6313d8ae1fad622a605b3f2,JP Morgan Chase data breach (2007),2007,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+783b6ea1dbfd87e2b3ead211,Chess.com,b89d4c1fb92225d22640c59b,Chess.com data breach (2023),2023,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+78992def46870b2837ae52f8,"Crescent Health Inc. , Walgreens",c5a4a66057e12d86fb073d00,"Crescent Health Inc. , Walgreens data breach (2013)",2013,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+79a45137b15766b85107647f,Equifax,16e667b46b3d05ef85dc9615,Equifax data breach (2017),2017,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+79c4a43e750023b11f6ea094,Facebook Marketplace,66b1ef9f61aec26fc2abb583,Facebook Marketplace data breach (2023),2023,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+7a64367c181d2651f17aeec0,UPS,6292d9bf02722959781e894c,UPS data breach (2014),2014,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+7a7ce4db70989f8a15da0c88,SlickWraps,cab017000bcfba8a2d2deff4,SlickWraps data breach (2020),2020,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+7a9ae864ffc90ad374dbd4de,KDDI,f30af11baa41520ab1f7206e,KDDI data breach (2006),2006,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+7b1e9e1903fd5ee4897d3015,Hyatt Hotels,87fe7c4b50ffb0b2c0f6f1c2,Hyatt Hotels data breach (2015),2015,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+7c9c20cc57de783dee3e5eb6,Formspring,6ad847a4da069804d034bffe,Formspring data breach (2012),2012,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+7ce3029db290c21107cee1a8,DoorDash,9fe11ee942429ff5266fb435,DoorDash data breach (2019),2019,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+7cfdaf7ce5665abab5058f1c,T-Mobile,ff7917581e2669d9b3fadcde,T-Mobile data breach (2021),2021,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+7d12688f56be044640d99fb8,"CardSystems Solutions Inc. (MasterCard, Visa, Discover Financial Services and American Express)",fe926ad93a597de60c9f5f0e,"CardSystems Solutions Inc. (MasterCard, Visa, Discover Financial Services and American Express) data breach (2005)",2005,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+7d2af4ef6e6cc3f83499e4d0,Elance,e925e27ab51962808d935ed4,Elance data breach (2009),2009,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+7d6474a4317e4738adcf92aa,Heartland Payment Systems,e2fe35997cfe753eb8ccb00a,Heartland Payment Systems data breach (2009),2009,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+7e68309d219c819c5f5aae41,SolarWinds,f90f10306ec4552eb92b7d81,SolarWinds data breach (2020),2020,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+7f09e362170b355a7e5ee732,AOL,9af3437019200a01dd89cb4e,AOL data breach (2014),2014,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+80f1561d1ee6036d045fb5a4,Insomniac Games,d4c38ed1db4ec04796ceddc7,Insomniac Games data breach (2023),2023,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+81fe20036f4b9f3dd14f7ffe,Optus,cb6e0d6894a802f300fbb689,Optus data breach (2022),2022,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+8295cb2fad95c3a164758a37,Scribd,f2fba37bbc65623c35ac7692,Scribd data breach (2013),2013,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+82ff5ba1d020976e78eb94c2,AerServ (subsidiary of InMobi ),dc112c43fbd0bf8da95a8b67,AerServ (subsidiary of InMobi ) data breach (2018),2018,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+830d212dc3f8c527a2ff56dd,Nintendo ( Club Nintendo ),70039384fd007d84c20d67fd,Nintendo ( Club Nintendo ) data breach (2013),2013,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+8434a160e972f9b9cd565114,Michaels,efd40f48bcc3ea2e50fce444,Michaels data breach (2014),2014,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+851207478b03a27422f29997,Typeform,94d4c74130a61b9ee82578b0,Typeform data breach (2018),2018,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+8594f6d468c3db81b5b68cf7,NASDAQ,3a1ca1eb05009d576d2a5d87,NASDAQ data breach (2014),2014,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+868159d32917360a580af902,Wawa (company),cffcdba80dbb733101f8dcec,Wawa (company) data breach (2020),2020,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+86a35295f9d017a6cf9384ea,LastPass 2022 data breach,4de0f9b3c44639156aa9380f,LastPass 2022 data breach data breach (2022),2022,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+8721ccb63547f4ca04b4187e,Slack,c542eac25f4069c2fd45b0af,Slack data breach (2015),2015,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+88860f5ca07f4f48047e41cc,Infosys McCamish Systems,fa09a5ac2b7fce33b105b820,Infosys McCamish Systems data breach (2023),2023,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+88b06783f870eb52d1d4fe13,Bell Canada,af38368a66231a9c8d2e9379,Bell Canada data breach (2024),2024,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+88c60ec132b2a15e9f106d34,Zappos,c2d211045af861e55c562573,Zappos data breach (2012),2012,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+8a510d34dc60e0169cda12b0,Korea Credit Bureau,ccf8ffc89a1fbed25e799900,Korea Credit Bureau data breach (2014),2014,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+8b9859264639763a1a86885a,Barnes & Noble,e0f4759db67fcb60e211d20a,Barnes & Noble data breach (2012),2012,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+8c00d12863a5581548d0c856,AT&T,d0595252aadf27d66075363a,AT&T data breach (2008),2008,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+8c06bbb234e54bdc76b8b9a8,Eisenhower Medical Center,ab264a6073ce02f089815a76,Eisenhower Medical Center data breach (2011),2011,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+8cdd1b55e8adc94e93bd4551,Popsugar,d4edaf9a7433e7b67746c315,Popsugar data breach (2018),2018,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+8db04ecdd4d855619cf76612,Justdial,40e3b4eae20ab9386f5aa692,Justdial data breach (2019),2019,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+8e718986bb0a8367a21ede99,Twilio,a61615156770cf7d10401eea,Twilio data breach (2024),2024,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+8edf9ae791952a8ef6aaa7f2,Sony Pictures,cf35de6929367f52c4793a2d,Sony Pictures data breach (2014),2014,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+8f857d062acd79663802ae82,Koodo Mobile,3840a891222dd70b526f999b,Koodo Mobile data breach (2020),2020,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+8ff751fce8c1391c7650b1ce,British Airways,951e1036291d0627772442c2,British Airways data breach (2015),2015,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+9043ddbdcef56362e53b80eb,Bank of America,8fcf97ef3ea4133975f48635,Bank of America data breach (2005),2005,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+906d4fc366a01a8746ffe8ec,Airtel,477bc5a65f6467abc8491b76,Airtel data breach (2019),2019,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+9130cdcf223bec6a4fa1101c,Cathay Pacific Airways,18c164be65020c8c98bb53b2,Cathay Pacific Airways data breach (2018),2018,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+913e89aafa5e55b7aa09b1bc,Hewlett Packard,a891b5996c72ea1355f5b71c,Hewlett Packard data breach (2006),2006,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+933525084eb01ab3f092b11d,Advocate Medical Group,b8ddf11eeb1083ca965e76ed,Advocate Medical Group data breach (2017),2017,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+934a8dab6155d1247405c96d,Grozio Chirurgija,5d27b5744de88f42c05c2c90,Grozio Chirurgija data breach (2017),2017,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+94c7c22c8c83848447b5198c,Reddit,106f106987eaac4dd75eeb9e,Reddit data breach (2021),2021,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+95da3a7d35107c26a3961581,KT Corporation,49fbab10e2eecb7c15db0606,KT Corporation data breach (2012),2012,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+95fdc3b450aa6ba1c46e245b,Callaway Golf Company,d01e4853baa51cf656c8b3eb,Callaway Golf Company data breach (2023),2023,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+96a621c71d46ff2da513e446,AOL,9af3437019200a01dd89cb4e,AOL data breach (2006),2006,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+97922afda65250c429878eb6,Honda Canada,8ee4570795fdb818ba84a68d,Honda Canada data breach (2011),2011,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+984a8e327e228af3ef8223ac,TikTok,358b39d23048bfe2fca551e7,TikTok data breach (2020),2020,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+98c76954df489fd46ee37824,Dun & Bradstreet,097ffa6728ff32e56ecf367d,Dun & Bradstreet data breach (2013),2013,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+990c66ab3c15b256686fc09f,Gawker,c31cea12121a8d43bd4082bb,Gawker data breach (2010),2010,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+9a09ea7b90eeeed5118084bc,Razer,1d68abd7e279ff9bcc41affc,Razer data breach (2020),2020,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+9a9ff798a9bc48d7b61f6276,Wellnow Urgent Care,f064450ac28aedff11c4f1dd,Wellnow Urgent Care data breach (2023),2023,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+9b096ffa9ca615090dd612e2,Stratfor,ac2d8fdfbc92354b8c477ece,Stratfor data breach (2011),2011,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+9b0b3966b8d34120b3a9a931,ADT Inc,d52f2ce97d24a725c12acdf5,ADT Inc. data breach (2024),2024,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+9c0ac61c4371e3e22d807dad,StockX,fa66f7de5c2e40d46d309c40,StockX data breach (2019),2019,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+9ded1cadbcc4682e49a9cbb3,Experian,a86596b2c59b74c73eba7eb5,Experian data breach (2020),2020,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+9e201ca1964256815c83e637,SingHealth,3b84d538afe86cd24c310b72,SingHealth data breach (2018),2018,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+9fb1c77676378d5eaa420530,Tumblr,7a020ab49dac8448de52ebec,Tumblr data breach (2013),2013,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+9fe3e796f9a87d7115be9ebf,VTech,5624e6417017d82f1d7e67aa,VTech data breach (2015),2015,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+a0d4de4aa7b6d2a77f6004e2,Wendy's,366323a58be2b33e91b9f4ff,Wendy's data breach (2015),2015,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+a2b427c686603a8c610e0bc7,Home Depot,4cb8a3fbb61dbca53468be04,Home Depot data breach (2014),2014,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+a2d1fdaa70267ca4ba44363d,Bailey's Inc,e1fc81f2d540896b842e77fb,Bailey's Inc. data breach (2015),2015,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+a2ec3745e89debfae8d23202,"Earl Enterprises ( Buca di Beppo , Earl of Sandwich , Planet Hollywood , Chicken Guy, Mixology, Tequila Taqueria)",666038f13b2503cd6ffabbcf,"Earl Enterprises ( Buca di Beppo , Earl of Sandwich , Planet Hollywood , Chicken Guy, Mixology, Tequila Taqueria) data breach (2018)",2018,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+a31ff05f7f79be3cb13058db,AOL,9af3437019200a01dd89cb4e,AOL data breach (2004),2004,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+a33e5b7ee269b3de9c40ea01,Nintendo ( Nintendo Account ),4fcc5ababb9f3f0c7555d8ce,Nintendo ( Nintendo Account ) data breach (2020),2020,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+a5f521e02ddc9acb811de0a8,Uber,ae1364469cd958bc3d2649d5,Uber data breach (2017),2017,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+a6dd9427a2ae19278cfebe6e,Fidelity National Information Services,e45afdf95b2cfbd8c70ef786,Fidelity National Information Services data breach (2007),2007,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+a70946c62a048682ba9302d7,Bell Canada,af38368a66231a9c8d2e9379,Bell Canada data breach (2018),2018,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+a77513464264a2d1a5395be4,New York City Health & Hospitals Corp,5b1d8d65b0c70efe880f03e6,New York City Health & Hospitals Corp. data breach (2010),2010,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+a81cbad947225be7f49f97c8,Instagram,92d8d6a3148022566548dfac,Instagram data breach (2020),2020,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+a89eabcd081413989260e656,WhatsApp,bf10910c05feadb67e8c69f8,WhatsApp data breach (2025),2025,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+a914c728e2bea9293dd5391d,eBay,623be0a8744f01125cef8c9a,eBay data breach (2014),2014,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+aa5e7546a38d756c079f76ad,"Emergency Healthcare Physicians, Ltd",21361dea3939a1a784c7b2b3,"Emergency Healthcare Physicians, Ltd. data breach (2010)",2010,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+ab7950d61646c910e1829b20,Paradise Papers,032dc7041da45e676fc98944,Paradise Papers data breach (2017),2017,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+abd11027993b8a79779f309f,Epic Games Fortnite,915a820e95407e896f3e415f,Epic Games Fortnite data breach (2018),2018,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+ac663107e19bb273066d454e,Washington Post,cfbbb8625515dea27ffabea7,Washington Post data breach (2011),2011,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+ac8b011970917fad9263e74c,CareFirst BlueCross Blue Shield - Maryland,8e1ce4060681ac2b8b3730f0,CareFirst BlueCross Blue Shield - Maryland data breach (2015),2015,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+aeccf83760285a98679727a2,Ernst & Young,25fff5bf8e7a4eb1f708d4e8,Ernst & Young data breach (2006),2006,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+b2287df747fc6c6bacc071fb,Woodruff Arts Center,f2c7630af7bed2da1bcd13fd,Woodruff Arts Center data breach (2019),2019,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+b3289f80f57b02be1d8f238d,Premera,cfde9e4b8ccbedb646e1c202,Premera data breach (2015),2015,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+b358fd67ddfb6d96a6c8a6b6,NHS,d3345980c6299bea9ef567f7,NHS data breach (2011),2011,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+b44d39641e16718382f70d74,BMO and Simplii,cd34ec424c10d160ec0a1fe8,BMO and Simplii data breach (2018),2018,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+b526024c6e1c891b3244a2fa,Automatic Data Processing,d31eebd97b371bfe2d56bf54,Automatic Data Processing data breach (2006),2006,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+b615889202c9f1eb79310d76,IKEA,0e9f2c8a6d92ea1792738d71,IKEA data breach (2022),2022,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+b636ffabfe9abed11544b720,Twilio,a61615156770cf7d10401eea,Twilio data breach (2022),2022,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+b695c9984655e278c5c55ddf,Facebook,f79e84e6d55e0d51cc21d922,Facebook data breach (2018),2018,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+b73591dc6246e72d27711ab1,Funimation,24ada6a8ae30b2461945528c,Funimation data breach (2016),2016,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+b76d0f00abf698c2622e7eaa,Canva,3a25b3240697324269f38277,Canva data breach (2019),2019,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+b7c313da2617adb2307ff2f9,Desjardins,27f4a27a270536125e5eb233,Desjardins data breach (2019),2019,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+b83caf147b9a9b0b5d504374,Ticketfly (subsidiary of Eventbrite ),b4311ba74be3d4c510aea794,Ticketfly (subsidiary of Eventbrite ) data breach (2018),2018,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+b8a6ded230b0f225a37b03d7,Monster.com,177cd2275c046c74588ec811,Monster.com data breach (2007),2007,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+ba05777d20628855c6c151d8,Capcom,ff2f39acededf6dae867ed3b,Capcom data breach (2020),2020,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+baf91dc513c21501c1ee0cd0,Ubisoft,732f136e37e5090916e566ea,Ubisoft data breach (2013),2013,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+bafde9394bef9de8fa3b1974,Fast Retailing,150a81268f25414d346b5de3,Fast Retailing data breach (2019),2019,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+bb77a1d411841cd812538d72,Dubsmash,2ec09c5de4d2cd4466d513e2,Dubsmash data breach (2018),2018,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+bb98be371c7a6b0bee9766df,Militarysingles.com,9edc78b116ece183228e4204,Militarysingles.com data breach (2012),2012,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+bbfd9ffec2fcd8076cea5d23,Capital One,c0accf1bea3535c3793ae337,Capital One data breach (2019),2019,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+bc643faf870d7067bcecf298,Evide data breach,18778e66a067630a98d92db8,Evide data breach data breach (2023),2023,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+bc85d9fc38ff87149be120b1,Emory Healthcare,9eda80dbed5d8589c4de1d1c,Emory Healthcare data breach (2012),2012,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+be96a3b1a9411e0fd21386f3,Betsson Group,c100c88a545f225e2e83aa80,Betsson Group data breach (2020),2020,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+bf612d4806d2401eb15440a6,TD Ameritrade,856a6fb9f54a062fe4a6fd9b,TD Ameritrade data breach (2007),2007,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+bf85a89c83bda9ae1201123b,MediSecure,95ac4bee5f35aef409d26844,MediSecure data breach (2024),2024,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+bfb79559c75a26ba8ecf1aaf,Dai Nippon Printing,a17c3778f6a7b50ddabcd352,Dai Nippon Printing data breach (2007),2007,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+c04805a1a3f75d0409773bfa,Vastaamo,58c06c3c47e6504419253eed,Vastaamo data breach (2020),2020,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+c1403daacfa2d636fb98a793,Nippon Television,748d6ba7ce770d26040a7259,Nippon Television data breach (2016),2016,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+c3a0e2dd5c9b5d91c3401392,"Data Processors International (MasterCard, Visa, Discover Financial Services and American Express)",533117195ca2ce9ef52845c4,"Data Processors International (MasterCard, Visa, Discover Financial Services and American Express) data breach (2008)",2008,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+c3b04ef53ee141a4911fabab,Ameriprise Financial,164991fc601885e581cda5bb,Ameriprise Financial data breach (2005),2005,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+c532b165cb6fa5786aa8385e,Gmail,d309c15f5275bd30f7ca5712,Gmail data breach (2014),2014,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+c5d0d55c6f2396c152211fd0,Kido International,09bd15cf7b8e396edca0a891,Kido International data breach (2025),2025,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+c638e01bc5cfb62105df93d2,ShopBack,e540450c35b25ccdc70c3d22,ShopBack data breach (2020),2020,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+c66e81db2e8796f4f5934b2e,Taringa!,cdebd3025035dfbb662e491e,Taringa! data breach (2017),2017,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+c7cf32f480dee98b8c602213,British Airways,951e1036291d0627772442c2,British Airways data breach (2018),2018,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+c86a92ee6101fb5d0f641d84,MediaWorks New Zealand,49589ccb4f1bd5d008ea1174,MediaWorks New Zealand data breach (2023),2023,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+ca1cb1201d70d27ce0a0feb5,Natural Grocers,10ee0a320c15b2f683b93a5c,Natural Grocers data breach (2015),2015,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+ca641b04e54a04eb449091b7,Twitch,7708e8306107581b20d7b5a6,Twitch data breach (2015),2015,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+cabce3b97e5b38c9ac6afaa8,iiNet ( TPG Telecom ),8ee9d211aca4c1581c5ede85,iiNet ( TPG Telecom ) data breach (2025),2025,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+cb740c461e243f0c468ab64c,ChoicePoint,71f02dca7e1d9a23c80a022b,ChoicePoint data breach (2005),2005,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+cb986b923fbbac7b491b0e90,EyeWire,057ce67f3753243cca75a7fd,EyeWire data breach (2016),2016,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+cbedbd9758ee0177194c3d49,Odido,f3d75e37d60160f7503fc7a1,Odido data breach (2026),2026,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+cd117e3b9ca7a8baeef14bab,Newegg,e0c72e3b669fcd3b8486c4ed,Newegg data breach (2018),2018,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+ce165ce9064b9d59e74b1a44,Sony PlayStation Network,f1bb4f47242061045a967f18,Sony PlayStation Network data breach (2011),2011,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+cfbc70432486099de3b42839,Blank Media Games,f15a031d6d02bbf78dc409b1,Blank Media Games data breach (2018),2018,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+d0171da0d4fa9c322339e30c,Apollo,cce01cf3310b8965152724b9,Apollo data breach (2018),2018,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+d094ea9723e024b0b5800757,Living Social,26cb8116bb1d34d6fb962eec,Living Social data breach (2013),2013,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+d0cd8cd4b2f744fa40ae0562,Medical Informatics Engineering,8b80828c0c4d6fcf092b33c1,Medical Informatics Engineering data breach (2015),2015,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+d2b7bae69aad54bc4bbe0207,Air Canada,ed0cc3518867c8284951320e,Air Canada data breach (2018),2018,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+d3f8c1c8898ac2108ffac55b,Southern California Medical-Legal Consultants,574c9c57b5f7531426c96e50,Southern California Medical-Legal Consultants data breach (2011),2011,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+d48524171fec542826a482f6,Kaiser Permanente,5a03b66843ab7cfa8cb8a24c,Kaiser Permanente data breach (2024),2024,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+d4bcbe007eb280c956ab9e4f,Deloitte,b6f2563e0ea0e12492a04ff0,Deloitte data breach (2017),2017,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+d53566a7a34248163fb8335f,Ascension,784cfc78b815e80d49c460dd,Ascension data breach (2024),2024,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+d5d67ea3ffa8bfc4404d2fe6,PayPay,8575d49388e0c16f9c04ee29,PayPay data breach (2020),2020,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+d7b65261bc1cbb99380f8113,New York State Electric & Gas,57b2e64da0a3ba87b63a3714,New York State Electric & Gas data breach (2012),2012,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+d9b6774f1ce0487fbeceb06b,HauteLook,a47eaa9164b6ad8294f2f7e8,HauteLook data breach (2018),2018,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+db042170684272eef802a2ef,Ititan Hosting Solutions,24f0d29ec99862eba2a297c7,Ititan Hosting Solutions data breach (2024),2024,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+dbf1261c1fc0648fb3a7a82c,TalkTalk,a37ce61d20b7d48efd3c657d,TalkTalk data breach (2015),2015,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+dc04a7f61008bb89b7ed11a6,Experian - T-Mobile US,cf3683f0f896bfab5b1206ed,Experian - T-Mobile US data breach (2015),2015,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+dc4a16186dee3f5cc7454697,Virgin Media,b23ae2867dfc976f8aa6bbee,Virgin Media data breach (2020),2020,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+dc7f297548cc9ad3106a3117,"Chinese gaming websites (three: Duowan, 7K7K, 178.com)",4dc53c694b2189b5ce1ad270,"Chinese gaming websites (three: Duowan, 7K7K, 178.com) data breach (2011)",2011,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+dd56e150eeb6ea4d67bbd1f9,Myspace,61bf3eb1be04cf65f3ed411a,Myspace data breach (2016),2016,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+ddfbefe06e1e15ffe862bd85,"Ankle & Foot Center of Tampa Bay, Inc",a5d7244865c32f7971ef86be,"Ankle & Foot Center of Tampa Bay, Inc. data breach (2021)",2021,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+df5a5565c2a05f3eeb58282c,Australian Clinical Labs (Medlab Pathology),611e97fdc76160f725e25e39,Australian Clinical Labs (Medlab Pathology) data breach (2022),2022,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+e0a79c4c296ed96329624ecb,Snowflake,64174aafe2ad15a03d24d0ea,Snowflake data breach (2024),2024,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+e0be801673295ec075fc756b,Boeing,cf1ac69e3a7678a4d090addd,Boeing data breach (2006),2006,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+e2076e6024cf52438a93656e,Kroll Background America,27dd6653475e94e99616b74a,Kroll Background America data breach (2013),2013,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+e226216d6bbff3cf0f887acf,Morinaga Confectionery,53a8807b2be721cd1353e025,Morinaga Confectionery data breach (2022),2022,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+e2a6455e258926e13feb1395,Restaurant Depot,45b96e97bac2d380548d51ac,Restaurant Depot data breach (2011),2011,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+e3949e1d7118c67a11d2b96c,Medibank & AHM,37a221337259ef40680b7511,Medibank & AHM data breach (2022),2022,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+e42eed3ed891e12d6c728f8e,Bethesda Game Studios,add951b072fc68703aaca84c,Bethesda Game Studios data breach (2018),2018,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+e44bd7a58dd6e6f7f00e3bc8,Educational Credit Management Corporation,1c24179a8ccce485a64e190d,Educational Credit Management Corporation data breach (2010),2010,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+e48d6ed94a5a50c90d0ce7c3,Canvas,a56333a9d8df8e661675ab1d,Canvas data breach (2026),2026,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+e499ddb80407f73d103af1a3,Gap Inc,cade528486cef0887bf40652,Gap Inc. data breach (2007),2007,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+e6aa6811d436b1ad291d24a4,Westpac,384815830c783ab7da5da6ae,Westpac data breach (2019),2019,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+e6afe156357259d60a3da09c,Twilio,a61615156770cf7d10401eea,Twilio data breach (2022),2022,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+e6f92285500586ea109242ac,OGUsers,f80160f25a18f46d7942badf,OGUsers data breach (2022),2022,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+e7d781dc756af31aa2e729a9,Lyca Mobile,3ed013a9a22f66e07df376e5,Lyca Mobile data breach (2023),2023,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+e838bb5e86c6bd89fb5da7af,Game Freak,d26948a49f5d45afd620669a,Game Freak data breach (2024),2024,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+e9fefc9d4960badf0af9a013,Verifications.io (total leaks),9daf82dec88a92b621db011e,Verifications.io (total leaks) data breach (2019),2019,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+ea831b5ce5138eea6cc55019,Accendo Insurance Co,a709f8c8df86ae63f197f93b,Accendo Insurance Co. data breach (2020),2020,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+eb55dccbc352f8f834af0b46,Financial Business and Consumer Solutions (FBCS),e48e778776ad6e4f7c0a5852,Financial Business and Consumer Solutions (FBCS) data breach (2024),2024,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+ebbcfcb75d411a9dd0f5bf9d,Les Éditions Protégez-vous,98ea8711ecbed4f57dab3b7b,Les Éditions Protégez-vous data breach (2020),2020,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+ec09eac0aee8fb11368067be,Tesla,a624a5bb814b77c622194b8c,Tesla data breach (2023),2023,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+ec52b3ec48b226ede026ee40,Ancestry.com,0d61d1fff254485ac421677a,Ancestry.com data breach (2021),2021,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+ed99413aa746faa747cebe8e,Tianya Club,ef8abe02e16abe3cc356a36f,Tianya Club data breach (2011),2011,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+ede5f1c21b85524c7f98afd2,MongoDB,8738e6a8d256f31f738ca9e4,MongoDB data breach (2019),2019,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+ee1ff865a88eec9defb0b956,Yahoo! Voices,8b39306905467367181899f6,Yahoo! Voices data breach (2012),2012,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+eea9a52570afb16fc2ed7bf7,Clearview AI,911083a10b638069e5bd9c99,Clearview AI data breach (2020),2020,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+eec4eb51df1f386da79e97bc,goregrish.com,99fb76afb4a7b3e4eb5ce640,goregrish.com data breach (2021),2021,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+ef3b51f145a09be8019d2557,GS Caltex,8f63c60636a79affb041556b,GS Caltex data breach (2008),2008,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+ef3fa8f5c4f527b5466048ab,Tetrad,dd43e3eac1f2e67d22ab6364,Tetrad data breach (2020),2020,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+f0a6a851fcd9f2f3e89f6525,Uber,ae1364469cd958bc3d2649d5,Uber data breach (2014),2014,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+f15bdec21b010c7d762b2a42,Wattpad,6d1fc34eb18dc6547c62ed83,Wattpad data breach (2020),2020,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+f1977606e18524a5be5dfddf,Twitter,7895251b1e70099f0f858ed8,Twitter data breach (2013),2013,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+f24576d89d2946c0cf6ccea1,CyberServe,32f84a2171601546a1c5df13,CyberServe data breach (2021),2021,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+f27e35e5b622f3f943dcec1c,Steam,8919c57b14e950fbc4668d6f,Steam data breach (2011),2011,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+f2904a76f4d0119d86e36bdc,Yum! Brands,f5787dc807782e734efb38a3,Yum! Brands data breach (2023),2023,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+f5a4b1344a120ba0abc8081f,New York Taxis,d4f77458900ce0ae55ab56e9,New York Taxis data breach (2014),2014,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+f6c1ff05bb9ffeaa86d82050,"UCLA Medical Center, Santa Monica",9e59f3ed76d552f70842a227,"UCLA Medical Center, Santa Monica data breach (2015)",2015,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+f71c469b4f4fb8c567da6274,"Affinity Health Plan, Inc",d4d4cda19f76e768fe1fd2b7,"Affinity Health Plan, Inc. data breach (2013)",2013,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+f7c07451f681301e8fb3ea66,Epik,a2f616b5acd66509fc03f084,Epik data breach (2021),2021,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+f7d019faff4d6c885d3ce8ae,"NEC Networks, LLC",ec5a622160027b763b26df4b,"NEC Networks, LLC data breach (2021)",2021,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+fa714bc32763caad7625ee55,Rakuten,31023c12e40d69e6fb910c51,Rakuten data breach (2020),2020,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+fa9c7fb9c6d540919dbd4af3,Qantas,d16dd6310a3ae14715c0afa3,Qantas data breach (2025),2025,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+faa5d15de5d9f04b36a94161,Roblox,bd96c8cb992b1644d191fb56,Roblox data breach (2016),2016,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+faac95a1013689b5a049f5af,Evernote,7b881da184f593bffcac3622,Evernote data breach (2013),2013,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+fadc8710ad73c32e3b1dae82,Atraf,c248a7d1396415372251e7b0,Atraf data breach (2021),2021,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+fbba68815d11d1cc7eafbdb0,NTT Docomo,cef4920aea51dc40e39c7143,NTT Docomo data breach (2023),2023,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+fbf5a4ffced5a43205eb121f,Collection No. 1,4b5b5d0644bee5018633b611,Collection No. 1 data breach (2019),2019,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+fbf8ab6b7c31c1e6d18ff18f,Yahoo Japan,de0f3f95f58f73d3f9cf9402,Yahoo Japan data breach (2013),2013,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+fc05648226f322f3c1b35eaf,Patreon,971edca590b04b454460fdad,Patreon data breach (2015),2015,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+fded3078c4aabd605d6e4118,Roblox,bd96c8cb992b1644d191fb56,Roblox data breach (2023),2023,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+fdf7c580a7deb2660851c062,Australian Red Cross Blood Service,73229c21170e717d15028c93,Australian Red Cross Blood Service data breach (2016),2016,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00
+fe0980c77ae8376035a9870b,Neiman Marcus,c21dc669b257a696d1d3bd6c,Neiman Marcus data breach (2014),2014,Data breach (Wikipedia list),2026-12-19T20:52:35+00:00,2026-12-19T20:52:35+00:00
+feb04aa00f0364b11e61e262,21st Century Oncology,1c0851a214c68ee29422f6cb,21st Century Oncology data breach (2015),2015,Data breach (Wikipedia list),2026-12-19T20:52:34+00:00,2026-12-19T20:52:34+00:00

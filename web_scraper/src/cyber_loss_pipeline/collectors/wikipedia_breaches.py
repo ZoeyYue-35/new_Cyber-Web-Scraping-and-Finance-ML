@@ -32,6 +32,7 @@ sources.toml::
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from collections.abc import Iterator
@@ -103,6 +104,27 @@ class WikipediaBreachesCollector(Collector):
             include_government=bool(source.get("include_government", False)),
             min_year=source.get("min_year"),
         )
+
+    @classmethod
+    def probe_version(cls, source):
+        """Wikipedia revision id of the page (live), or a hash of a saved copy."""
+        data_url = source.get("data_url")
+        if data_url and ("://" not in data_url or data_url.startswith("file://")):
+            if data_url.startswith("file://"):
+                from urllib.parse import unquote, urlparse
+                path = Path(unquote(urlparse(data_url).path))
+            else:
+                path = Path(data_url)
+            if not path.is_absolute():
+                path = WEB_SCRAPER_ROOT / path
+            return "sha256:" + hashlib.sha256(path.read_bytes()).hexdigest()
+        if data_url and data_url != API_URL:
+            return None
+        request = Request(REVISION_URL, headers={"User-Agent": USER_AGENT})
+        payload = json.loads(fetch_bytes(request).decode("utf-8"))
+        pages = payload.get("query", {}).get("pages", [])
+        revisions = pages[0].get("revisions", []) if pages else []
+        return f"revid:{revisions[0]['revid']}" if revisions else None
 
     def __init__(self, data_url: str = API_URL, include_government: bool = False,
                  min_year: int | None = None) -> None:

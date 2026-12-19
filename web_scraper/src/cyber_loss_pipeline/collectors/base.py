@@ -64,6 +64,17 @@ class Collector(ABC):
         """Build the collector from its ``[[sources]]`` block in sources.toml."""
         raise NotImplementedError(f"{cls.__name__} does not implement from_config")
 
+    @classmethod
+    def probe_version(cls, source: Mapping[str, Any]) -> str | None:
+        """Cheap check of the source's current version, used by weekly runs.
+
+        Return a string that changes whenever the source has new content (a page
+        revision id, a file hash, a last-modified date), or None when the source
+        cannot tell. The weekly run skips all work when every enabled Stage A
+        source returns the same version as last time.
+        """
+        return None
+
     @abstractmethod
     def collect(self) -> Iterator[SourceRecord]:
         """Yield source records without writing to storage."""

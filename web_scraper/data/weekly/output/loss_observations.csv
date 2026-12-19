@@ -1,0 +1,1 @@
+observation_id,incident_id,source_id,amount,currency,reported_term,category,subcategory,observation_date,period_start,period_end,operator,amount_type,cumulative,current_snapshot,classification_confidence,model_ready,evidence_text,evidence_locator,regulation,review_status,observed_at

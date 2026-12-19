@@ -26,6 +26,14 @@ python -m cyber_loss_pipeline --mode weekly
 
 Delete `research/wikipedia/output/wikipedia.sqlite` first if you want a clean run.
 
+### Every week, on GitHub (accumulating)
+
+`.github/workflows/weekly-wikipedia.yml` runs the live version every Monday with
+`--state`: it stops early if the Wikipedia page has not been edited since last
+week, otherwise adds new or changed incidents to `data/weekly/cyber_loss.sqlite`
+(never deleting old ones), looks up SEC data only for those, and commits
+`data/weekly/` back to this branch. See `data/weekly/README.md`.
+
 ## Files
 
 | File | What it is |

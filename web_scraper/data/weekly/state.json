@@ -1,0 +1,36 @@
+{
+  "history": [
+    {
+      "changed_incidents": 389,
+      "note": "seed: offline run of the page saved 2026-12-18 (revision 1391151211); the first scheduled run re-checks the live page",
+      "run_at": "2026-12-19T20:52:34+00:00",
+      "sources": {
+        "firmographic_enrichment": {
+          "new": 93,
+          "skipped_reasons": [
+            "EasyJet (CIK 1470419): not in the offline cache",
+            "KDDI (CIK 1106215): not in the offline cache"
+          ],
+          "skipped_rows": 2,
+          "unchanged": 0,
+          "updated": 0
+        },
+        "wikipedia_breaches": {
+          "new": 389,
+          "skipped_rows": 0,
+          "unchanged": 0,
+          "updated": 0
+        }
+      },
+      "status": "ran"
+    },
+    {
+      "run_at": "2026-12-19T20:52:36+00:00",
+      "status": "no_change"
+    }
+  ],
+  "last_run_at": "2026-12-19T20:52:36+00:00",
+  "versions": {
+    "wikipedia_breaches": "sha256:7d56c4b702597ed26420e731ad36e01192a34880ea440d6b75c02a34896270d9"
+  }
+}
