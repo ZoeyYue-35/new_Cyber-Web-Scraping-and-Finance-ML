@@ -57,11 +57,17 @@ enabled = false
 
 [[sources]]
 key = "european_dpas"
-name = "European Data Protection Authorities"
-landing_url = "https://www.edpb.europa.eu/our-work-tools/our-documents_en"
+name = "European Data Protection Authorities (EDPB news: national DPA fines)"
+# Starting point #7 (Zoey). The EDPB decision register has no company names or
+# amounts, so the news list (national DPA press releases) is used instead.
+landing_url = "https://www.edpb.europa.eu/news_en"
 role = "regulatory_fines"
-implementation_status = "planned"
-enabled = false
+implementation_status = "implemented"
+enabled = true
+collector = "edpb_news"
+news_types = [2, 3]
+only_fines = true
+delay_seconds = 4
 
 [[sources]]
 key = "cisa"
