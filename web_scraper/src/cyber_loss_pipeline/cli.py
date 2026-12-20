@@ -43,7 +43,26 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=PROJECT_ROOT / "config" / "taxonomy_mapping.csv",
     )
+    parser.add_argument(
+        "--filters",
+        type=Path,
+        default=PROJECT_ROOT / "config" / "filters.toml",
+        help="Professor's scraper filters (revenue, USA, time window) for column Z",
+    )
     parser.add_argument("--output-dir", type=Path, default=DATA_DIR / "processed")
+    parser.add_argument(
+        "--state",
+        type=Path,
+        help=(
+            "weekly mode: JSON file with last run's source versions. When given, the run "
+            "stops early if no source changed, and only enriches new or changed incidents"
+        ),
+    )
+    parser.add_argument(
+        "--full",
+        action="store_true",
+        help="weekly mode with --state: ignore saved versions and enrich every incident",
+    )
     parser.add_argument(
         "--review-file",
         type=Path,
@@ -68,10 +87,13 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.mode == "weekly":
-        result = run_weekly(args.sources, args.db, args.taxonomy, args.output_dir)
+        result = run_weekly(
+            args.sources, args.db, args.taxonomy, args.output_dir, filters_path=args.filters,
+            state_path=args.state, full=args.full,
+        )
         _print(result)
         # Exports were still written; a non-zero code tells schedulers something failed.
-        return 1 if result["failed"] else 0
+        return 1 if result.get("failed") else 0
 
     if args.mode == "review-export":
         path, count = export_review_sheet(args.db, args.review_file)
@@ -84,7 +106,7 @@ def main(argv: list[str] | None = None) -> int:
         _print(import_review_decisions(args.db, args.input, args.taxonomy))
         return 0
 
-    paths = export_all(args.db, args.output_dir, args.taxonomy)
+    paths = export_all(args.db, args.output_dir, args.taxonomy, args.filters)
     _print({"exported": [str(path) for path in paths]})
     return 0
 

@@ -4,6 +4,7 @@ COMPANY_FEATURE_COLUMNS = (
     ("CIK", "company_cik"),
     ("Ticker", "ticker"),
     ("Location", "location"),
+    ("Registered Address", "registered_address"),
     ("Country", "country"),
     ("State / Province", "state_or_province"),
     ("Industry", "industry"),
@@ -19,6 +20,8 @@ COMPANY_FEATURE_COLUMNS = (
     ("Breached in Past 6 Months", "breached_past_6_months"),
     ("Cyber Incidents in Past 6 Months", "incidents_past_6_months"),
     ("Most Recent Incident Cause", "most_recent_incident_cause"),
+    ("Total Data Records Stored", "records_stored_total"),
+    ("Types of Records Stored", "records_stored_types"),
     ("PCI Records", "pci_records"),
     ("PHI Records", "phi_records"),
     ("PII Records", "pii_records"),
@@ -68,6 +71,16 @@ COMPANY_FEATURE_COLUMNS = (
 )
 
 COMPANY_FEATURE_KEYS = tuple(key for _, key in COMPANY_FEATURE_COLUMNS)
+
+# Kept with the company but not model inputs: they tell the enrichment steps
+# where to look (docs/standard_enrichment_flow.md).
+LOOKUP_FEATURE_KEYS = (
+    "wikipedia_title",  # the company's own article, linked from the starting point (C0 input)
+    "wikidata_id",      # the Wikidata item used for the tags (C0)
+    "company_type",     # public / private / nonprofit / government (C0)
+    "sec_cik",          # CIK recorded on Wikidata, used by the SEC step when the name does not match
+    "ein",              # IRS employer id, used by the Form 990 step
+)
 NUMERIC_FEATURE_KEYS = {
     "revenue",
     "revenue_fy_minus_1",
@@ -77,4 +90,5 @@ NUMERIC_FEATURE_KEYS = {
     "pci_records",
     "phi_records",
     "pii_records",
+    "records_stored_total",
 }

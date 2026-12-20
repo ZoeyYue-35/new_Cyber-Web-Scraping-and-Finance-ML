@@ -83,9 +83,9 @@ class PipelineTests(unittest.TestCase):
         workbook = load_workbook(output / "loss_observations.xlsx", data_only=True)
         worksheet = workbook["Loss Observations"]
         self.assertEqual(tuple(cell.value for cell in worksheet[1]), LOSS_OBSERVATION_COLUMNS)
-        self.assertEqual(worksheet.max_column, 21)
+        self.assertEqual(worksheet.max_column, len(LOSS_OBSERVATION_COLUMNS))
         self.assertEqual(worksheet["H2"].value, "Unallocated Cyber Loss")
-        self.assertEqual(worksheet["P2"].value, "No")
+        self.assertEqual(worksheet["Q2"].value, "No")
         self.assertEqual(workbook.sheetnames, ["Loss Observations"])
 
     def test_latest_cumulative_disclosure_is_current_even_when_imported_first(self):
@@ -163,7 +163,7 @@ class PipelineTests(unittest.TestCase):
         workbook = load_workbook(output / "loss_observations.xlsx", data_only=True)
         observations = workbook["Loss Observations"]
         self.assertEqual(workbook.sheetnames, ["Loss Observations"])
-        self.assertIsNone(observations["J2"].value)
+        self.assertIsNone(observations["K2"].value)
         with (output / "company_features.csv").open(newline="", encoding="utf-8") as handle:
             features = list(csv.DictReader(handle))
         self.assertEqual(len(features), 1)

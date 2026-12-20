@@ -1,0 +1,133 @@
+# Weekly scrape: every starting point in web_scraper/config/sources.d/, the standard
+# enrichment flow (Wikidata tags, SEC 10-K, Form 990, hand-checked notes), the filter and
+# the A-Z export. No manual step, and nothing here names a particular source: a starting
+# point merged into main is picked up by the next run.
+#
+# Code comes from main. Results go to a separate branch, weekly-data, so main holds only
+# code and its history is not filled with weekly data commits.
+#
+# Every Monday:
+#   1. Ask each starting point for its current version (page revision id, hash of the newest
+#      items, hash of an imported file). All the same as last week -> stop ("no_change").
+#      A newly added starting point has no saved version, so the run goes ahead.
+#   2. Otherwise read the lists. Incidents are added or updated in the database, never
+#      deleted. Enrichment runs only for incidents that are new or changed.
+#   3. Rebuild the outputs and commit them to the weekly-data branch (created on the first
+#      run), so results build up week after week (history in state.json there).
+#
+# One-time setup on GitHub (repository admin):
+#   * Settings > Secrets and variables > Actions: add SEC_USER_AGENT, for example
+#     "Your Name your.email@columbia.edu". Without it the SEC step is skipped.
+#   * Settings > Actions > General > Workflow permissions: "Read and write permissions",
+#     if the organization does not already allow the `permissions:` line below.
+#   GitHub runs scheduled workflows only from the default branch, so this starts once the
+#   file is merged there.
+#
+# Run it by hand: Actions > "Weekly scrape" > Run workflow. Tick "full" to re-enrich every
+# incident (for example after an enrichment step was added or changed). Run from any branch
+# other than main, it tests that branch's code: the results are attached to the run as a
+# download and nothing is committed.
+
+name: Weekly scrape
+
+on:
+  schedule:
+    - cron: "17 13 * * 1"   # Mondays 13:17 UTC (8:17 a.m. New York in winter)
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Re-enrich every incident (ignore last week's versions)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: weekly-scrape
+  cancel-in-progress: false
+
+env:
+  DATA_BRANCH: weekly-data
+  DATA_DIR: ${{ github.workspace }}/weekly-data   # a worktree of the data branch
+  PUBLISH: ${{ github.ref_name == github.event.repository.default_branch }}
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120      # the EDPB site throttles: a full read takes 20-30 minutes
+    defaults:
+      run:
+        working-directory: web_scraper
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: |
+          python -m pip install -e .
+          # A starting point whose scraper needs more packages lists them in its own
+          # research/<source>/requirements.txt, so it never edits pyproject.toml.
+          for file in research/*/requirements.txt; do
+            [ -f "$file" ] && python -m pip install -r "$file"
+          done
+
+      - name: Tests
+        run: python -m unittest discover -s tests
+
+      - name: Get last week's results
+        working-directory: .
+        run: |
+          if git fetch --depth=1 origin "$DATA_BRANCH" 2>/dev/null; then
+            git worktree add --detach "$DATA_DIR" FETCH_HEAD
+          else
+            echo "No $DATA_BRANCH branch yet: the first run builds everything."
+            git worktree add --detach "$DATA_DIR" HEAD
+            git -C "$DATA_DIR" checkout --orphan "$DATA_BRANCH"
+            git -C "$DATA_DIR" rm -rfq .
+            cp web_scraper/docs/weekly_data_branch.md "$DATA_DIR/README.md"
+          fi
+
+      - name: Scrape (stops early if no starting point changed)
+        id: scrape
+        continue-on-error: true
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+        run: |
+          set -o pipefail
+          python -m cyber_loss_pipeline --mode weekly \
+            --db "$DATA_DIR/cyber_loss.sqlite" \
+            --output-dir "$DATA_DIR/output" \
+            --state "$DATA_DIR/state.json" \
+            ${{ inputs.full && '--full' || '' }} | tee "$DATA_DIR/last_run.json"
+
+      - name: Save results to the weekly-data branch
+        if: always() && env.PUBLISH == 'true'
+        working-directory: ${{ env.DATA_DIR }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to commit."
+          else
+            git commit -qm "Weekly scrape $(date -u +%Y-%m-%d) (code: ${GITHUB_SHA::7})"
+            git push origin "HEAD:refs/heads/$DATA_BRANCH"
+          fi
+
+      - name: Attach results to the run (test runs from other branches)
+        if: always() && env.PUBLISH != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly-results-${{ github.run_id }}
+          path: ${{ env.DATA_DIR }}
+          if-no-files-found: warn
+
+      - name: Mark the run failed if a source failed
+        if: steps.scrape.outcome == 'failure'
+        run: |
+          echo "A source failed; see last_run.json in the results. Everything else was saved."
+          exit 1

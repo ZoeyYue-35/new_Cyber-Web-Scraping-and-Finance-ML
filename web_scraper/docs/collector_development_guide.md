@@ -1,11 +1,11 @@
 # Collector Development Guide
 
-This guide explains how to add a source collector to the Cyber Loss pipeline. It is intended as a practical handoff for a teammate implementing another source.
+This guide explains how to write a collector class (path B in `docs/adding_a_source.md`). If a scraper already exists and writes a CSV or JSONL file, path A in that document needs no class at all. Start there for the list of files a source owns and the pull-request flow.
 
 ## 1. Understand the data flow
 
 ```text
-web_scraper/config/sources.toml
+web_scraper/config/sources.d/<source>.toml
         │  source URLs, enabled flag, collector key
         ▼
 web_scraper/src/cyber_loss_pipeline/collectors/<source>.py
@@ -107,10 +107,10 @@ automatically.
      are already on the incident list. The pipeline runs these after Stage A and
      passes the company list in `context.incident_companies`.
 3. Implement `from_config(cls, source, context)`. `source` is the
-   `[[sources]]` block from `config/sources.toml`; `context.environment` holds
+   `[[sources]]` block from `config/sources.d/<source>.toml`; `context.environment` holds
    environment variables. Raise `SkipSource("reason")` when the source is enabled
    but not configured yet.
-4. Add a `[[sources]]` block to `config/sources.toml` with a unique `key`,
+4. Add `config/sources.d/<source>.toml` with a `[[sources]]` block: a unique `key`,
    `name`, `landing_url`, `enabled`, `collector = "<collector-key>"`, and any
    source-specific settings.
 
@@ -169,7 +169,8 @@ A source collector is ready to hand off when:
 
 - Its source access method matches the assignment (HTML vs. published CSV/API is explicitly understood).
 - It emits valid, source-backed `SourceRecord` objects with stable IDs.
-- The collector is registered with the right `stage` and configured in `sources.toml`.
+- The collector is registered with the right `stage` and configured in `config/sources.d/<source>.toml`.
+- The pull request touches only the files listed in `docs/adding_a_source.md`.
 - Unit tests cover parsing and failure cases without live network access.
 - A `weekly` run stores records in SQLite and produces the expected exports.
 - The teammate can explain which source fields are captured, which are missing, and why.

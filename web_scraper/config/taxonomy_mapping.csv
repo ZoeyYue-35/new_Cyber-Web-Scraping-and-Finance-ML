@@ -1,31 +1,103 @@
-source_term,target_category,target_subcategory,mapping_status,notes
-Business Interruption,Business Interruption,,canonical,Target category
-Contingent Business Interruption,Business Interruption,Contingent Business Interruption,canonical,Target subcategory
-Continuing Expenses,Business Interruption,Continuing Expenses,canonical,Target subcategory
-Net Income Loss,Business Interruption,Net Income Loss,canonical,Target subcategory
-Loss Net Income,Business Interruption,Net Income Loss,approved_alias,Existing model wording
-Incident Response,Incident Response,,canonical,Target category
-Crisis Management,Incident Response,Crisis Management,canonical,Target subcategory
-Forensics,Incident Response,Forensics,canonical,Target subcategory
-Forensic investigation costs,Incident Response,Forensics,approved_alias,Common disclosure wording
-Legal,Incident Response,Legal,canonical,Target subcategory
-Notification,Incident Response,Notification,canonical,Target subcategory
-Technical Response,Incident Response,Technical Response,canonical,Target subcategory
-Bricking,Bricking,,canonical,Target category
-Ruined Hardware,Bricking,Ruined Hardware,canonical,Target subcategory
-Privacy Liability,Privacy Liability,,canonical,Target category
-FTC,Privacy Liability,FTC,canonical,Target subcategory
-NYDFS Part 500,Privacy Liability,NYDFS Part 500,canonical,Target subcategory
-OCC,Privacy Liability,OCC,canonical,Target subcategory
-PCI DSS,PCI DSS,PCI DSS-related financial costs,canonical,Target category and subcategory
-PCI DSS-related financial costs,PCI DSS,PCI DSS-related financial costs,canonical,Target subcategory
-Malicious System Failure,Malicious System Failure,,canonical,Target category
-Intentional Crash,Malicious System Failure,Intentional Crash,canonical,Target subcategory
-Malicious Attack,Malicious System Failure,Intentional Crash,needs_review,Too broad to auto-classify without evidence of intentional system failure
-Ransomware,Ransomware,,canonical,Target category
-Digital Extortion,Ransomware,Digital Extortion,canonical,Target subcategory
-Ransom demand,Ransomware,Digital Extortion,needs_review,Demand is not proof of payment or incurred loss
-Ransom payment,Ransomware,Digital Extortion,needs_review,Requires source evidence that payment occurred
-Economic Loss,,,needs_review,Legacy aggregate is broader than the target taxonomy
-Litigation Costs,Incident Response,Legal,needs_review,May be defense cost settlement or damages and requires evidence review
-Regulatory fine,Privacy Liability,,needs_review,Regulator and incident relationship must be verified
+source_term,target_category,target_subcategory,mapping_status,notes,template_column,match_type
+Business Interruption,Business Interruption,,canonical,Target category,M,exact
+Contingent Business Interruption,Business Interruption,Contingent Business Interruption,canonical,Target subcategory,M,exact
+Continuing Expenses,Business Interruption,Continuing Expenses,canonical,Target subcategory,M,exact
+Net Income Loss,Business Interruption,Net Income Loss,canonical,Target subcategory,M,exact
+Loss Net Income,Business Interruption,Net Income Loss,approved_alias,Existing model wording,M,exact
+Incident Response,Incident Response,,canonical,Target category,O,exact
+Crisis Management,Incident Response,Crisis Management,canonical,Target subcategory (template: PR & communication),P,exact
+Forensics,Incident Response,Forensics,canonical,Target subcategory,O,exact
+Forensic investigation costs,Incident Response,Forensics,approved_alias,Common disclosure wording,O,exact
+Legal,Incident Response,Legal,canonical,Target subcategory,N,exact
+Notification,Incident Response,Notification,canonical,Target subcategory (template: Other Costs),T,exact
+Technical Response,Incident Response,Technical Response,canonical,Target subcategory,O,exact
+Credit Monitoring,Incident Response,Credit Monitoring,canonical,Template lists credit monitoring under Other Costs,T,exact
+Data Restoration,Incident Response,Data Restoration,canonical,Template lists data restoration under Other Costs,T,exact
+Bricking,Bricking,,canonical,Target category,Q,exact
+Ruined Hardware,Bricking,Ruined Hardware,canonical,Target subcategory,Q,exact
+Privacy Liability,Privacy Liability,,canonical,Target category (template: Fines & Penalties),R,exact
+FTC,Privacy Liability,FTC,canonical,Target subcategory,R,exact
+NYDFS Part 500,Privacy Liability,NYDFS Part 500,canonical,Target subcategory,R,exact
+OCC,Privacy Liability,OCC,canonical,Target subcategory,R,exact
+HIPAA,Privacy Liability,HIPAA,canonical,HHS OCR settlements and civil money penalties,R,exact
+PCI DSS,PCI DSS,PCI DSS-related financial costs,canonical,Target category and subcategory (card-brand assessments count as fines in the template),R,exact
+PCI DSS-related financial costs,PCI DSS,PCI DSS-related financial costs,canonical,Target subcategory,R,exact
+Malicious System Failure,Malicious System Failure,,canonical,Target category (template: lost income from downtime),M,exact
+Intentional Crash,Malicious System Failure,Intentional Crash,canonical,Target subcategory,M,exact
+Malicious Attack,Malicious System Failure,Intentional Crash,needs_review,Too broad to auto-classify without evidence of intentional system failure,,exact
+Ransomware,Ransomware,,canonical,Target category (template: Other Costs),T,exact
+Digital Extortion,Ransomware,Digital Extortion,canonical,Target subcategory,T,exact
+Ransom demand,Ransomware,Digital Extortion,needs_review,Demand is not proof of payment or incurred loss,,exact
+Ransom payment,Ransomware,Digital Extortion,needs_review,Requires source evidence that payment occurred,,exact
+Funds Transfer Fraud,Funds Transfer Fraud,,canonical,Coverage mapping: BEC / funds transfer fraud (template: Other Costs),T,exact
+Business Email Compromise,Funds Transfer Fraud,Business Email Compromise,canonical,Target subcategory,T,exact
+Economic Loss,,,needs_review,Legacy aggregate is broader than the target taxonomy,,exact
+Litigation Costs,Incident Response,Legal,approved_alias,Template column N covers defence costs and class-action settlements and judgments,N,exact
+Regulatory fine,Privacy Liability,,approved_alias,Counted only when the regulation is named (column S); otherwise sent to review,R,exact
+business interruption,Business Interruption,,approved_alias,Keyword,M,keyword
+lost revenue,Business Interruption,Net Income Loss,approved_alias,Keyword,M,keyword
+lost revenues,Business Interruption,Net Income Loss,approved_alias,Keyword,M,keyword
+lost income,Business Interruption,Net Income Loss,approved_alias,Keyword,M,keyword
+loss of income,Business Interruption,Net Income Loss,approved_alias,Keyword,M,keyword
+lost sales,Business Interruption,Net Income Loss,approved_alias,Keyword,M,keyword
+lost profits,Business Interruption,Net Income Loss,approved_alias,Keyword,M,keyword
+downtime,Business Interruption,,approved_alias,Keyword,M,keyword
+business disruption,Business Interruption,,approved_alias,Keyword,M,keyword
+operational disruption,Business Interruption,,approved_alias,Keyword,M,keyword
+system outage,Business Interruption,,approved_alias,Keyword,M,keyword
+attorney,Incident Response,Legal,approved_alias,Keyword,N,keyword
+attorneys,Incident Response,Legal,approved_alias,Keyword,N,keyword
+attorney's fees,Incident Response,Legal,approved_alias,Keyword,N,keyword
+legal,Incident Response,Legal,approved_alias,Keyword,N,keyword
+counsel,Incident Response,Legal,approved_alias,Keyword,N,keyword
+litigation,Incident Response,Legal,approved_alias,Keyword; template N includes settlements and judgments,N,keyword
+class action,Incident Response,Legal,approved_alias,Keyword,N,keyword
+class action settlement,Incident Response,Legal,approved_alias,Keyword,N,keyword
+judgment,Incident Response,Legal,approved_alias,Keyword,N,keyword
+defense costs,Incident Response,Legal,approved_alias,Keyword,N,keyword
+defence costs,Incident Response,Legal,approved_alias,Keyword,N,keyword
+settlement,,,needs_review,"Could be a class-action settlement (N) or a regulator settlement (R); decide from the source",,keyword
+forensic,Incident Response,Forensics,approved_alias,Keyword,O,keyword
+forensics,Incident Response,Forensics,approved_alias,Keyword,O,keyword
+forensic investigation,Incident Response,Forensics,approved_alias,Keyword,O,keyword
+forensic investigations,Incident Response,Forensics,approved_alias,Keyword,O,keyword
+incident response,Incident Response,,approved_alias,Keyword,O,keyword
+cybersecurity experts,Incident Response,Forensics,approved_alias,Keyword,O,keyword
+investigation,,,needs_review,Could be forensic investigation (O) or a regulatory investigation (N/R),,keyword
+public relations,Incident Response,Crisis Management,approved_alias,Keyword,P,keyword
+crisis communication,Incident Response,Crisis Management,approved_alias,Keyword,P,keyword
+crisis communications,Incident Response,Crisis Management,approved_alias,Keyword,P,keyword
+crisis management,Incident Response,Crisis Management,approved_alias,Keyword,P,keyword
+call center,Incident Response,Crisis Management,approved_alias,Keyword,P,keyword
+call centre,Incident Response,Crisis Management,approved_alias,Keyword,P,keyword
+customer communications,Incident Response,Crisis Management,approved_alias,Keyword,P,keyword
+hardware,Bricking,Ruined Hardware,approved_alias,Keyword,Q,keyword
+equipment replacement,Bricking,Ruined Hardware,approved_alias,Keyword,Q,keyword
+replacement of equipment,Bricking,Ruined Hardware,approved_alias,Keyword,Q,keyword
+fine,Privacy Liability,,approved_alias,Keyword; counted only when the regulation is named,R,keyword
+fines,Privacy Liability,,approved_alias,Keyword; counted only when the regulation is named,R,keyword
+penalty,Privacy Liability,,approved_alias,Keyword; counted only when the regulation is named,R,keyword
+penalties,Privacy Liability,,approved_alias,Keyword; counted only when the regulation is named,R,keyword
+civil money penalty,Privacy Liability,HIPAA,approved_alias,Keyword (HHS OCR wording),R,keyword
+resolution agreement,Privacy Liability,HIPAA,approved_alias,Keyword (HHS OCR wording),R,keyword
+card brand assessment,PCI DSS,PCI DSS-related financial costs,approved_alias,Keyword,R,keyword
+card-brand assessment,PCI DSS,PCI DSS-related financial costs,approved_alias,Keyword,R,keyword
+PCI,PCI DSS,PCI DSS-related financial costs,approved_alias,Keyword,R,keyword
+notification,Incident Response,Notification,approved_alias,Keyword,T,keyword
+notifications,Incident Response,Notification,approved_alias,Keyword,T,keyword
+mailing,Incident Response,Notification,approved_alias,Keyword,T,keyword
+credit monitoring,Incident Response,Credit Monitoring,approved_alias,Keyword,T,keyword
+identity protection,Incident Response,Credit Monitoring,approved_alias,Keyword,T,keyword
+identity monitoring,Incident Response,Credit Monitoring,approved_alias,Keyword,T,keyword
+data restoration,Incident Response,Data Restoration,approved_alias,Keyword,T,keyword
+data recovery,Incident Response,Data Restoration,approved_alias,Keyword,T,keyword
+system restoration,Incident Response,Data Restoration,approved_alias,Keyword,T,keyword
+ransom,,,needs_review,A ransom demand is not proof of payment; confirm payment before counting (T),,keyword
+ransomware,,,needs_review,"Too broad: may cover several cost types; split by hand",,keyword
+extortion,,,needs_review,Confirm the extortion amount was actually paid (T),,keyword
+wire fraud,Funds Transfer Fraud,,approved_alias,Keyword,T,keyword
+funds transfer fraud,Funds Transfer Fraud,,approved_alias,Keyword,T,keyword
+fraudulent transfer,Funds Transfer Fraud,,approved_alias,Keyword,T,keyword
+fraudulent wire,Funds Transfer Fraud,,approved_alias,Keyword,T,keyword
+invoice fraud,Funds Transfer Fraud,,approved_alias,Keyword,T,keyword
+business email compromise,Funds Transfer Fraud,Business Email Compromise,approved_alias,Keyword,T,keyword

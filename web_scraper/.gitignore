@@ -2,3 +2,10 @@ __pycache__/
 *.pyc
 .venv/
 *.egg-info/
+# Weekly results live on the weekly-data branch (docs/weekly_data_branch.md), not in main.
+data/weekly/
+# Local runs
+data/processed/*
+data/raw/*
+data/review/*
+!data/*/.gitkeep
