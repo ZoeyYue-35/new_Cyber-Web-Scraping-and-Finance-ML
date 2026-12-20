@@ -1,0 +1,18 @@
+# Starting point: fines announced by European data protection authorities, from the EDPB
+# news list (Professor's source #7). The EDPB decision register has no company names or
+# amounts, so the news list is used.
+# Everything this starting point adds lives in its own files:
+#   collectors/edpb_news.py, config/sec_aliases/edpb.csv, research/edpb/,
+#   tests/test_edpb_news.py. Method and results: research/edpb/README.md.
+
+[[sources]]
+key = "european_dpas"
+name = "European data protection authorities: fines in the EDPB news list"
+landing_url = "https://www.edpb.europa.eu/news_en"
+role = "starting_point"
+enabled = true
+collector = "edpb_news"
+news_types = [2, 3]        # 2 = National News, 3 = One-Stop-Shop News
+only_fines = true
+delay_seconds = 4          # the site throttles fast requests
+retries = 5
