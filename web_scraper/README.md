@@ -97,7 +97,7 @@ Details and the filter waterfall: `research/wikipedia/README.md`, `research/edpb
 | `src/cyber_loss_pipeline/template_export.py` | The A-Z workbook (Scrape Template, All Incidents, Walkthrough, Cost Mapping) |
 | `research/wikipedia/`, `research/edpb/` | Saved copies, caches, hand-checked notes, README with method and results |
 | `data/weekly/` | Accumulated weekly results (written by the GitHub Action) |
-| `docs/` | Enrichment rules, collector guide, model integration |
+| `docs/` | `standard_enrichment_flow.md` (rules of each step), `pipeline_reference.md` (other commands, template build, output files, JSONL format), `collector_development_guide.md` (adding a source), `model_integration.md` |
 | `tests/` | Unit and end-to-end tests on saved real data and API-shaped fixtures |
 
 ## Rules worth knowing
