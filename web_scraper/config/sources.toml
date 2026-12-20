@@ -1,0 +1,141 @@
+# Live source list: what `python -m cyber_loss_pipeline --mode weekly` runs, and what the
+# GitHub Action (.github/workflows/weekly-scrape.yml) runs every Monday.
+#
+# Order of work (docs/standard_enrichment_flow.md):
+#   Stage A  starting points: each gives a list of incidents (company, date, records, link)
+#   Stage C0 tag every company: type, country, SEC CIK, EIN                 (Wikidata)
+#   Stage C1 revenue, address, industry: public companies (SEC 10-K), nonprofits (Form 990),
+#            hand-checked findings (notes files)
+#   then the filter (column Z) and the A-Z export.
+# Adding a starting point only needs a new Stage A collector; C0 and C1 apply to it unchanged.
+#
+# Needs SEC_USER_AGENT="Your Name your.email@columbia.edu" in the environment (a GitHub
+# secret in the weekly run); without it the SEC step is skipped, not failed.
+# The Professor's other sources are listed at the end, disabled, with the reason.
+
+# ---------------------------------------------------------------- Stage A: starting points
+
+# Professor's source #9.
+[[sources]]
+key = "wikipedia_breaches"
+name = "Wikipedia: List of data breaches"
+landing_url = "https://en.wikipedia.org/wiki/List_of_data_breaches"
+role = "starting_point"
+enabled = true
+collector = "wikipedia_breaches"
+include_government = false
+
+# Professor's source #7. The EDPB decision register has no company names or amounts, so the
+# news list (national data protection authorities' press releases) is used.
+[[sources]]
+key = "european_dpas"
+name = "European data protection authorities: fines in the EDPB news list"
+landing_url = "https://www.edpb.europa.eu/news_en"
+role = "starting_point"
+enabled = true
+collector = "edpb_news"
+news_types = [2, 3]        # 2 = National News, 3 = One-Stop-Shop News
+only_fines = true
+delay_seconds = 4          # the site throttles fast requests
+retries = 5
+
+# ---------------------------------------------------------------- Stage C0: company tags
+
+[[sources]]
+key = "wikidata_company"
+name = "Wikidata: company type, country, SEC CIK, EIN"
+landing_url = "https://www.wikidata.org/"
+role = "company_tags"
+enabled = true
+collector = "wikidata_company"
+
+# ---------------------------------------------------------------- Stage C1: revenue, address
+
+# Professor's source #3 / #10 (SEC EDGAR).
+[[sources]]
+key = "firmographic_enrichment"
+name = "SEC EDGAR company facts: 10-K revenue, address, SIC industry"
+landing_url = "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+role = "company_metadata"
+enabled = true
+collector = "sec_company_facts"
+aliases_path = "config/sec_name_aliases.csv"
+
+[[sources]]
+key = "propublica_990"
+name = "IRS Form 990 via ProPublica Nonprofit Explorer: nonprofit revenue, address"
+landing_url = "https://projects.propublica.org/nonprofits/api"
+role = "company_metadata"
+enabled = true
+collector = "propublica_990"
+
+# Hand-checked findings that no automatic step can make (news figures, parent companies,
+# countries tagged by hand, the Quora fact sheet). One file per starting point.
+[[sources]]
+key = "research_firmographics"
+name = "Hand-checked findings: Wikipedia companies"
+role = "company_metadata"
+enabled = true
+collector = "research_notes_c1"
+path = "research/wikipedia/c1_firmographics.jsonl"
+
+# ---------------------------------------------------------------- Professor's other sources
+
+[[sources]]
+key = "hhs_ocr"
+name = "U.S. HHS OCR Breach Portal"
+landing_url = "https://ocrportal.hhs.gov/ocr/breach/breach_frontpage.jsf"
+role = "starting_point"
+implementation_status = "planned (another team member's starting point)"
+enabled = false
+
+[[sources]]
+key = "privacy_rights_clearinghouse"
+name = "Privacy Rights Clearinghouse"
+landing_url = "https://privacyrights.org/data-breaches"
+role = "starting_point"
+implementation_status = "licensed: academic access requested from the Professor"
+enabled = false
+
+[[sources]]
+key = "state_attorneys_general"
+name = "State Attorney General breach notices"
+landing_url = "https://www.oag.ca.gov/privacy/databreach/list"
+role = "starting_point"
+implementation_status = "planned (another team member's starting point)"
+enabled = false
+
+[[sources]]
+key = "sec_edgar"
+name = "SEC EDGAR 8-K Item 1.05 (cyber incident) filings"
+landing_url = "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+role = "losses"
+implementation_status = "implemented: needs a list of issuer CIKs"
+enabled = false
+collector = "sec_edgar"
+ciks = []
+lookback_days = 30
+
+[[sources]]
+key = "vcdb"
+name = "VERIS Community Database"
+landing_url = "https://github.com/vz-risk/VCDB"
+role = "company_metadata"
+implementation_status = "checked, not automated: revenue coded for 3 of 47 matched Wikipedia companies"
+enabled = false
+
+[[sources]]
+key = "ransomware_feeds"
+name = "Ransomware leak-site trackers (Ransomlooker / Ransomwatch)"
+landing_url = "https://github.com/joshhighet/ransomwatch"
+role = "starting_point"
+implementation_status = "not started: victim names and dates only, legal review needed"
+enabled = false
+
+[[sources]]
+key = "cisa"
+name = "US-CERT / CISA advisories"
+landing_url = "https://www.cisa.gov/news-events/cybersecurity-advisories"
+role = "context"
+implementation_status = "not useful for the template: no company-level data"
+enabled = false

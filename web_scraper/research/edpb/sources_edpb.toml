@@ -1,0 +1,27 @@
+# Starting point #7: European data protection authorities (EDPB news list), then SEC (C1).
+# Offline: uses the list saved on 2026-12-19 and the SEC cache saved for the Wikipedia run.
+#
+# Run from web_scraper/:
+#   python -m cyber_loss_pipeline --mode weekly --sources research/edpb/sources_edpb.toml \
+#       --db research/edpb/output/edpb.sqlite --output-dir research/edpb/output
+#
+# Live (today's EDPB list + live SEC data): use config/sources.toml and set
+# SEC_USER_AGENT="Your Name your.email@columbia.edu". The EDPB site throttles fast
+# requests, so a full live read takes 20-30 minutes.
+
+[[sources]]
+key = "edpb_news"
+name = "EDPB news: national DPA fines (saved 2026-12-19)"
+landing_url = "https://www.edpb.europa.eu/news_en"
+enabled = true
+collector = "edpb_news"
+data_url = "research/edpb/edpb_news_saved.html"
+
+[[sources]]
+key = "firmographic_enrichment"
+name = "SEC EDGAR company facts (cache saved 2026-12-18)"
+landing_url = "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
+enabled = true
+collector = "sec_company_facts"
+aliases_path = "config/sec_name_aliases.csv"
+cache_path = "research/wikipedia/sec_cache.json"
