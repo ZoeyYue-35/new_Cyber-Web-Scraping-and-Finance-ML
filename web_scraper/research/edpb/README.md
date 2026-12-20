@@ -39,27 +39,29 @@ python -m cyber_loss_pipeline --mode weekly --db data/weekly/cyber_loss.sqlite \
 
 | File | What it is |
 |---|---|
-| `edpb_news_saved.html` | 66 news cards read on 2026-12-19 (type, country, title, link, date), in the page's own markup |
+| `edpb_news_saved.html` | All 130 news cards (119 National, 11 One-Stop-Shop) read on 2026-12-19: type, country, title, link, date, in the page's own markup |
 | `sec_name_aliases.csv` | Fined name -> SEC parent: Meta, Google (Alphabet), MTCH (Match Group), Xandr (Microsoft), IQVIA, Uber |
 | `sources_edpb.toml` | The offline run's source list |
 | `output/incident_template.xlsx` | Result in the Professor's A-Z format |
 
-## Result of the run (2026-12-19)
+## Result of the run (2026-12-19): the full list
 
-* **66 cards read**: National News pages 1-3 and 8 (`page=0` to `2` and `7` in the address; 48 + 7) and all 11 One-Stop-Shop
-  News items. National News pages 4-7 (`page=3` to `6`; about 64 items, roughly May 2024 to
-  Nov 2025) answered only with the site's "Server inaccessibility" page all day,
-  in the browser too. The collector skips such a page and records it, and the
-  weekly run tries again next time.
-* **59 fine notices** kept (titles with "fine" / "sanction"); 3 skipped because the
-  title names nobody. **42 name a company or body**; 44 give an amount.
-* Fined bodies are almost all European: 12 authorities (IT, PL, FR, IE, NO, GR,
-  IS, SE, FI, NL, ES and one without a flag).
-* Filter (column Z): **0 Yes, 5 No, 54 Unknown.** The 5 No are EU fines against US
-  groups (Google/Alphabet, Meta, Uber twice, Xandr/Microsoft): revenue far above
-  $100M. Live SEC adds IQVIA and Match Group (not in the offline cache): also No.
-  The Unknown rows are European companies: the standard enrichment flow
-  (`docs/standard_enrichment_flow.md`, step 2) marks them "not USA".
+* **130 cards read: everything the list has.** All 119 National News items (March 2024
+  to December 2026) and all 11 One-Stop-Shop News items. In the afternoon, pages
+  `page=3` to `6` answered only with the site's "Server inaccessibility" page; they
+  opened in the evening and were added, so the saved copy is complete.
+* **98 fine notices** kept (titles with "fine" / "sanction"; 6 other news items
+  dropped); 26 more fine notices skipped because the title names nobody (for
+  example "administrative fine of 5 700 EUR for failure to implement ...").
+  **70 of the 98 name a company or public body**; 61 give an amount.
+* Fined bodies are almost all European: Italy 24, France 13, Poland 13, Greece 8,
+  Norway 6, Iceland 6, Finland 5, Sweden 5, Netherlands 3, Spain 2, Ireland 2,
+  Belgium 1, Slovenia 1, no flag 9.
+* Filter (column Z): **0 Yes, 6 No, 92 Unknown.** The 6 No are EU fines against US
+  groups found in SEC: Google/Alphabet (twice), Meta, Uber (twice), Xandr/Microsoft,
+  all far above $100M. Live SEC adds IQVIA, Match Group (MTCH) and Netflix: also No.
+  The Unknown rows are European companies and public bodies: the standard
+  enrichment flow (`docs/standard_enrichment_flow.md`, step 2) marks them "not USA".
 
 **Takeaway:** good for fines (columns R and S) and for EU actions against US
 companies, but it yields almost no US companies with $10M-$100M revenue.

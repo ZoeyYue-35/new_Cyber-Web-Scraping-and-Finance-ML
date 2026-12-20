@@ -100,8 +100,8 @@ _GENERIC_FIRST = {
 _NAME_STOP = re.compile(
     r"(?i:\s+(?:EUR|€|NOK|SEK|DKK|PLN|ISK|CZK|HUF|RON|BGN|CHF|GBP)\b)"
     r"|(?i:\s+(?:for|over|following|after|due to|in|because|regarding|concerning|with|and imposes|"
-    r"and orders|that|who|which|approximately|about|around|nearly|almost)\b)"
-    r"|\.\s+(?=[A-Z])|[,:;]"
+    r"and orders|that|who|which|when|where|by|approximately|about|around|nearly|almost)\b)"
+    r"|\s+and\s+(?=EUR|€|\d)|\s+\d|\.\s+(?=[A-Z])|[,:;]"
 )
 
 
@@ -293,14 +293,24 @@ def parse_cards(html: str) -> list[dict]:
 
 _AUTHORITY = r"(?:DPA|SA|CNIL|Authority|Commission|Garante|AEPD|Datatilsynet|IMY)"
 _FINE_OF = r"(?:of\s+[^A-Za-z]*(?:(?:million|billion)\s*)?(?:(?:€|EUR|euros?)[^A-Za-z]*)?)?"
+_I = re.IGNORECASE
 _WHO_PATTERNS = (
-    re.compile(r"\bfines\s+(.+)", re.IGNORECASE),
-    re.compile(_AUTHORITY + r"\s+(?:has\s+)?(?:fined|sanctions|sanctioned)\s+(.+)"),
-    re.compile(_AUTHORITY + r"\s+(?:has\s+)?impos(?:es|ed)\b[^.]{0,60}?\bfine\b[^.]{0,40}?\s(?:on|against)\s+(.+)"),
-    re.compile(r"\bfine\s+" + _FINE_OF + r"(?:against|on)\s+(.+)", re.IGNORECASE),
-    re.compile(r"\bfine\s+" + _FINE_OF + r"(?:for|to)\s+(?!failure|failing|not\b|breach|the\b|infring|violat|unlawful)(.+)", re.IGNORECASE),
-    re.compile(r"^(.+?)\s+receives\b.*\bfine\b", re.IGNORECASE),
-    re.compile(r"^(.+?)\s+(?:was\s+|is\s+|were\s+|has been\s+)?fined\b", re.IGNORECASE),
+    # "X DPA fines Meta EUR 805 million" (not "fines of ...", "fines in the amount of ...")
+    re.compile(r"\bfines\s+(?!of\b|in\b|for\b|on\b|against\b|totall?ing\b|amounting\b)(.+)", _I),
+    # "the CNIL fined EXTIA", "Supervisory Authority sanctions Aimag"
+    re.compile(_AUTHORITY + r"\s+(?:has\s+)?(?:fined|sanctions|sanctioned)\s+(.+)", _I),
+    # "SA imposes fines of 420 000 EUR on Autostrade", "imposes a fine on Clearview"
+    re.compile(_AUTHORITY + r"\s+(?:has\s+)?impos(?:es|ed)\b[^.]{0,60}?\bfines?\b[^.]{0,40}?\s(?:on|against)\s+(.+)", _I),
+    # "SA issues administrative fine to the University of Agder"
+    re.compile(r"\bissues?\b[^.]{0,30}?\bfines?\b[^.]{0,20}?\s(?:to|on|against)\s+(.+)", _I),
+    # "pharmacy company Yliopiston Apteekki issued administrative fine", "X receives ... fine"
+    re.compile(r"^(.+?)\s+(?:issued|receives|received|given)\b[^.]*\bfines?\b", _I),
+    # "administrative fine imposed on Posti", "fine of 2 700 EUR against Specer", "fines on a company"
+    re.compile(r"\bfines?\s+(?:imposed\s+)?" + _FINE_OF + r"(?:imposed\s+)?(?:against|on)\s+(.+)", _I),
+    # "fine of 17 880 EUR for Commander-in-Chief of the Polish Police" (a name, not a reason)
+    re.compile(r"\bfines?\s+" + _FINE_OF + r"(?:for|to)\s+(?!GDPR\b|The\b)((?:an?\s+)?[A-Z].+|an?\s.+)"),
+    # "Data breach: France Travail fined EUR 5 000 000"
+    re.compile(r"^(.+?)\s+(?:was\s+|is\s+|were\s+|has been\s+)?fined\b", _I),
 )
 
 
@@ -313,8 +323,10 @@ def company_from_title(title: str) -> tuple[str | None, bool]:
     False for descriptions such as "a company" or "courier company".
     """
     text = title
-    lead = re.match(r"^([^:]{3,70}):\s+(.+)$", text)
-    if lead:  # "Data breach: ...", "Polish SA: ..."
+    while True:  # "Data breach: ...", "French SA: Cookies placed without consent: SHEIN fined ..."
+        lead = re.match(r"^([^:]{3,70}):\s+(.+)$", text)
+        if not lead or not _FINE_WORD.search(lead.group(2)):
+            break
         text = lead.group(2)
     name = None
     for pattern in _WHO_PATTERNS:
@@ -324,7 +336,7 @@ def company_from_title(title: str) -> tuple[str | None, bool]:
             break
     if name is None:
         return None, False
-    name = re.sub(r"\s+a combined$", "", name.strip(" .'\"“”"))
+    name = re.sub(r"\s+(?:a combined|and)$", "", name.strip(" .'\"“”").replace("“", "").replace("”", ""))
     name = re.sub(r"^(?:the\s+)", "", name) if re.match(r"the\s+[A-Z]", name) else name
     if not name:
         return None, False
