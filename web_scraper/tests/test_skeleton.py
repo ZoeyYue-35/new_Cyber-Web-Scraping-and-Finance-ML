@@ -109,7 +109,10 @@ class SkeletonTests(unittest.TestCase):
 
     def test_existing_collectors_are_registered(self):
         names = registered_collectors()
-        self.assertIn("california_ag_csv", names)
+        self.assertIn("wikipedia_breaches", names)
+        self.assertIn("edpb_news", names)
+        self.assertIn("wikidata_company", names)
+        self.assertIn("propublica_990", names)
         self.assertIn("sec_edgar", names)
         self.assertIs(get_collector_class("sec_edgar"), SECCollector)
 

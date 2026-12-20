@@ -1,8 +1,8 @@
-"""Stage C collectors that read hand-checked research notes (the pilot step).
+"""Stage C collectors that read hand-checked research notes.
 
 Before writing an automatic scraper for revenue or loss amounts, we look up a
 few incidents by hand to learn where each template column can be found. Those
-findings are saved as JSON Lines files under ``research/pilot/`` and loaded by
+findings are saved as JSON Lines files under ``research/<starting point>/`` and loaded by
 these collectors, so they go through exactly the same path as an automatic
 scraper: attach to the Stage A incident, filters, cost mapping, A-Z export.
 
@@ -32,13 +32,13 @@ sources.toml::
     key = "research_firmographics"
     enabled = true
     collector = "research_notes_c1"
-    path = "research/pilot/c1_firmographics.jsonl"   # relative to web_scraper/
+    path = "research/wikipedia/c1_firmographics.jsonl"   # relative to web_scraper/
 
     [[sources]]
     key = "research_losses"
     enabled = true
     collector = "research_notes_c2"
-    path = "research/pilot/c2_losses.jsonl"
+    path = "research/<starting point>/c2_losses.jsonl"
     skip_filtered = true      # default: do not record losses for companies with Z = No
 """
 from __future__ import annotations

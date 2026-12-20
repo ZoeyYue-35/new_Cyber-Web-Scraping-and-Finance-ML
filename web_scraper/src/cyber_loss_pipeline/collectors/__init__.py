@@ -32,12 +32,10 @@ for _info in pkgutil.iter_modules(__path__):
     if _info.name not in _NOT_COLLECTORS and not _info.name.startswith("_"):
         import_module(f"{__name__}.{_info.name}")
 
-from .california_ag import CaliforniaAGCollector  # noqa: E402
 from .jsonl import JsonlCollector  # noqa: E402
 from .sec_edgar import SECCollector  # noqa: E402
 
 __all__ = [
-    "CaliforniaAGCollector",
     "Collector",
     "JsonlCollector",
     "RunContext",

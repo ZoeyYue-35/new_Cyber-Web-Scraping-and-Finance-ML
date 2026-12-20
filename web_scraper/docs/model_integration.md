@@ -74,7 +74,7 @@ source; email addresses and phone numbers are excluded. Missing values stay blan
 
 The SEC text scanner is a discovery aid, not a financial classifier. Its monetary
 matches are low-confidence, mapped to `Unallocated Cyber Loss`, and excluded from
-model-ready totals pending human review. California AG notices populate incident
+model-ready totals pending human review. Starting-point lists (Wikipedia, EDPB) populate incident
 candidates but do not imply any monetary loss. Broader X variables, cross-source
 incident resolution, currency/inflation normalization, and approved loss mapping
 remain research decisions rather than silent assumptions.

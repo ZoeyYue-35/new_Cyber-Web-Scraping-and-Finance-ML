@@ -1,4 +1,4 @@
-"""Pilot flow: Stage C research notes attach to the CA AG incident (no new
+"""Research notes (Stage C) attach to incidents from a starting point (no new
 incidents), features from several sources are merged, losses for an incident
 that is not on the list are skipped."""
 import json
@@ -12,18 +12,20 @@ from openpyxl import load_workbook
 from cyber_loss_pipeline.pipeline import run_weekly
 
 ROOT = Path(__file__).parents[1]
-CSV = (
-    '"Organization Name","Date(s) of Breach  (if known)","Reported Date"\r\n'
-    '"Mid Clinic, Inc.","03/07/2026","11/18/2026"\r\n'
-    '"Big Health","07/08/2024","12/26/2024"\r\n'
+PAGE = (
+    '<table class="wikitable"><tr><th>Entity</th><th>Year</th><th>Records</th>'
+    '<th>Organization type</th><th>Method</th><th>Sources</th></tr>'
+    '<tr><td>Mid Clinic, Inc.</td><td>2026</td><td>4,000</td><td>healthcare</td><td>hacked</td><td></td></tr>'
+    '<tr><td>Big Health</td><td>2024</td><td>90,000</td><td>healthcare</td><td>hacked</td><td></td></tr>'
+    '</table>'
 )
 
 
 class ResearchNotesTests(unittest.TestCase):
-    def test_pilot_flow(self):
+    def test_notes_attach_and_merge(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
-            (root / "ca.csv").write_text(CSV, encoding="utf-8")
+            (root / "list.html").write_text(PAGE, encoding="utf-8")
             c1 = [
                 {"company_name": "Mid Clinic, Inc.", "source_url": "https://example.invalid/990",
                  "company_features": {"revenue": 36000000, "as_of_date": "2026-01-31"}},
@@ -46,8 +48,8 @@ class ResearchNotesTests(unittest.TestCase):
                 (root / name).write_text("\n".join(json.dumps(row) for row in rows), encoding="utf-8")
             sources = root / "sources.toml"
             sources.write_text(
-                f'[[sources]]\nkey = "ca"\nenabled = true\ncollector = "california_ag_csv"\n'
-                f'landing_url = "https://example.invalid/list"\ndata_url = "{(root / "ca.csv").as_uri()}"\n\n'
+                f'[[sources]]\nkey = "list"\nenabled = true\ncollector = "wikipedia_breaches"\n'
+                f'data_url = "{(root / "list.html").as_uri()}"\n\n'
                 f'[[sources]]\nkey = "c2"\nenabled = true\ncollector = "research_notes_c2"\n'
                 f'path = "{root / "c2.jsonl"}"\nskip_filtered = false\n\n'
                 f'[[sources]]\nkey = "c1"\nenabled = true\ncollector = "research_notes_c1"\npath = "{root / "c1.jsonl"}"\n',

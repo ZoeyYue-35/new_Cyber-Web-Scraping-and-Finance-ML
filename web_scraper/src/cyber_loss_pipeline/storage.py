@@ -15,7 +15,7 @@ from .normalization import (
     normalize_iso_date,
     stable_identifier,
 )
-from .feature_schema import COMPANY_FEATURE_KEYS
+from .feature_schema import COMPANY_FEATURE_KEYS, LOOKUP_FEATURE_KEYS
 from .filters import FilterRules
 from .taxonomy import UNALLOCATED, Taxonomy, TaxonomyMatch
 
@@ -309,6 +309,7 @@ class Store:
         for row in rows:
             company = dict(row)
             company["incidents"] = incidents_by_company.get(company["company_key"], [])
+            company["features"] = dict(features.get(company["company_key"]) or {})
             result = rules.evaluate(features.get(company["company_key"]), check_date=False)
             company["filter_status"] = result.status
             company["filter_detail"] = result.detail
@@ -490,7 +491,7 @@ class Store:
         )
         model_features = {
             key: features[key]
-            for key in COMPANY_FEATURE_KEYS
+            for key in COMPANY_FEATURE_KEYS + LOOKUP_FEATURE_KEYS
             if key in features
         }
         if features.get("for_incident_id"):

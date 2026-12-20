@@ -1,25 +1,27 @@
-# Weekly results (starting point #9: Wikipedia + SEC)
+# Weekly results (all starting points)
 
-Written by the GitHub Action `.github/workflows/weekly-wikipedia.yml` every Monday.
-Results build up: incidents are added or updated, never deleted, even if a row
-later disappears from Wikipedia.
+Written by the GitHub Action `.github/workflows/weekly-scrape.yml` every Monday, with
+`config/sources.toml`: Wikipedia list of data breaches and EDPB fines, then the
+standard enrichment flow (Wikidata tags, SEC 10-K, Form 990, hand-checked notes),
+the filter and the A-Z export. Results build up: incidents are added or updated,
+never deleted, even if a row later disappears from its source.
 
 | File | What it is |
 |---|---|
-| `cyber_loss.sqlite` | The accumulated database: every incident seen so far, its sources, SEC company data, and one `update_history` row per record per run |
+| `cyber_loss.sqlite` | The accumulated database: every incident seen so far, its sources, company facts, and one `update_history` row per record per run |
 | `output/incident_template.xlsx` | The A-Z template, rebuilt from the whole database after each run that found changes |
-| `output/*.csv` | The same data as plain tables |
-| `state.json` | Last Wikipedia version seen (revision id) and one history line per week: ran / no_change, how many incidents were new or changed |
-| `last_run.json` | Full output of the most recent run |
+| `output/*.csv` | The same data as plain tables (incidents, sources, company features, loss observations, model input) |
+| `state.json` | Last version seen of each starting point and one history line per week: ran / no_change, how many incidents were new or changed |
+| `last_run.json` | Full output of the most recent run (written by the Action) |
 
 ## How a week runs
 
-1. Ask Wikipedia for the page's current revision id (a tiny request).
-2. Same id as in `state.json` -> stop. Nothing else is downloaded.
-3. Different -> read the list. Rows already in the database with the same
-   content count as "unchanged"; new or edited rows are saved.
-4. SEC lookups run only for the new or changed incidents.
-5. Rebuild the outputs, save the new revision id, commit this folder.
+1. Ask each starting point for its version: Wikipedia revision id, hash of the newest
+   EDPB titles. All the same as in `state.json` -> stop.
+2. Otherwise read the lists. Rows already stored with the same content are "unchanged";
+   new or edited rows are saved.
+3. Enrichment (C0, C1) runs only for the new or changed incidents.
+4. Rebuild the outputs, save the versions, commit this folder.
 
 ## Run it yourself
 
@@ -27,17 +29,9 @@ From `web_scraper/` (after `python -m pip install -e .`):
 
 ```bash
 export SEC_USER_AGENT="Your Name your.email@columbia.edu"
-python -m cyber_loss_pipeline --mode weekly \
-  --db data/weekly/cyber_loss.sqlite --output-dir data/weekly/output \
-  --state data/weekly/state.json            # add --full to re-enrich everything
+python -m cyber_loss_pipeline --mode weekly --db data/weekly/cyber_loss.sqlite \
+  --output-dir data/weekly/output --state data/weekly/state.json   # add --full to redo everything
 ```
 
-## Not in this run
-
-The free-source lookups for private and non-profit companies (Wikidata, IRS
-Form 990 via ProPublica, VCDB, manual news checks) are separate scripts in
-`research/wikipedia/free_source_lookup/`. So in this folder, column G (revenue)
-is filled for SEC companies only, and most private companies stay "Unknown".
-
-The seed (first history line) is the offline run of the page saved on
-2026-12-18; the first scheduled run re-checks the live page.
+The seed (first history lines) is the offline run of the copies saved on 2026-12-18/19
+(`research/wikipedia`, `research/edpb`); the first scheduled run re-reads the live pages.

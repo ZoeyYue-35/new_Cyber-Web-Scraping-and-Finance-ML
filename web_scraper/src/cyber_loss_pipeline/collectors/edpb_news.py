@@ -19,6 +19,12 @@ Note on dates: the title has the date of the decision or press release, not
 of the breach. Column W holds that date; the breach is usually 1-3 years
 earlier and is in the press release text.
 
+Country (column F): the fined body is taken to be registered in the
+authority's country (a GDPR fine is addressed to the local establishment),
+so European companies fail the US filter instead of staying "Unknown". Fines
+against EU subsidiaries of US groups are matched to the US parent through
+the SEC alias file, and the parent's US address and revenue are used.
+
 Not every item is a company: some fine "a company", "a private individual",
 "a municipality". Those are kept with ``named = false`` in ``raw`` so the
 enrichment steps can skip them. Most fined companies are European, so few
@@ -80,6 +86,23 @@ COUNTRY_NAMES = {
     "si": "Slovenian", "es": "Spanish", "se": "Swedish", "no": "Norwegian", "is": "Icelandic",
     "li": "Liechtenstein",
 }
+COUNTRY_OF_AUTHORITY = {
+    "at": "Austria", "be": "Belgium", "bg": "Bulgaria", "hr": "Croatia", "cy": "Cyprus",
+    "cz": "Czech Republic", "dk": "Denmark", "ee": "Estonia", "fi": "Finland", "fr": "France",
+    "de": "Germany", "gr": "Greece", "el": "Greece", "hu": "Hungary", "ie": "Ireland", "it": "Italy",
+    "lv": "Latvia", "lt": "Lithuania", "lu": "Luxembourg", "mt": "Malta", "nl": "Netherlands",
+    "pl": "Poland", "pt": "Portugal", "ro": "Romania", "sk": "Slovakia", "si": "Slovenia", "es": "Spain",
+    "se": "Sweden", "no": "Norway", "is": "Iceland", "li": "Liechtenstein",
+}
+# Sorts before every real date, so a dated source always overrides the tag.
+UNDATED_TAG = "0001-01-01"
+_ADJECTIVE_TO_COUNTRY = {adj: COUNTRY_OF_AUTHORITY[code] for code, adj in COUNTRY_NAMES.items()
+                         if code in COUNTRY_OF_AUTHORITY}
+_ADJECTIVE_TO_COUNTRY.update({"Greek": "Greece", "Czech": "Czech Republic"})
+_AUTHORITY_IN_TITLE = re.compile(
+    r"\b(" + "|".join(sorted(map(re.escape, _ADJECTIVE_TO_COUNTRY), key=len, reverse=True)) + r")\s+"
+    r"(?:Data Protection|DPA|SA\b|Supervisory|Authority|Commission)"
+)
 _FINE_WORD = re.compile(r"\bfin(?:e|es|ed|ing)\b|\bsanction(?:s|ed)?\b", re.IGNORECASE)
 _AMOUNT = re.compile(
     r"(EUR|€|NOK|SEK|DKK|PLN|ISK|CZK|HUF|RON|BGN|CHF|GBP)\s*"
@@ -238,6 +261,17 @@ class EdpbNewsCollector(Collector):
                     "classification_confidence": "high" if named else "medium",
                 }
             )
+        # Country rule: a GDPR fine is addressed to the body established in the
+        # authority's country, so that is its registered country. A fined EU
+        # subsidiary of a US group is matched to the parent by the SEC alias file;
+        # the SEC step then records the parent's US address and revenue, which
+        # takes precedence (newer, dated snapshot) over this undated tag.
+        features = {}
+        registered = COUNTRY_OF_AUTHORITY.get(country) or country_from_title(title)
+        if registered:
+            # Lowest-priority date: any dated source (the SEC filing of a US parent)
+            # overrides this country.
+            features = {"country": registered, "as_of_date": UNDATED_TAG}
         return SourceRecord.from_mapping(
             {
                 "source_name": "edpb_news",
@@ -249,6 +283,7 @@ class EdpbNewsCollector(Collector):
                 "published_date": date,
                 "incident_type": "GDPR fine (EDPB news)",
                 "losses": losses,
+                "company_features": features,
                 "raw": {
                     "title": title,
                     "news_type": item["type"],
@@ -266,6 +301,14 @@ class EdpbNewsCollector(Collector):
 
 
 # ---------------------------------------------------------------------- parsing
+def country_from_title(title: str) -> str | None:
+    """Authority's country when the card has no flag: "French SA fined KASPR" -> France."""
+    if re.search(r"\bCNIL\b", title):
+        return "France"
+    match = _AUTHORITY_IN_TITLE.search(title)
+    return _ADJECTIVE_TO_COUNTRY[match.group(1)] if match else None
+
+
 def parse_cards(html: str) -> list[dict]:
     """Items on one EDPB news list page: type, countries, title, link, date."""
     from bs4 import BeautifulSoup  # imported here so other collectors work without bs4

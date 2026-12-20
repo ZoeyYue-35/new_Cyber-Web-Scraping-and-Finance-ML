@@ -8,8 +8,10 @@ in their 10-K filings. One run labels them Yes / No right away, so Stage C2
 How it works, for every company on the incident list:
 1. Match the name to a CIK using SEC's company_tickers.json. Matching is
    strict: names are compared after removing punctuation and legal suffixes
-   (Inc, Corp, Holdings, ...); a name that matches no CIK, or more than one,
-   is left alone (it is probably private, foreign or a nonprofit).
+   (Inc, Corp, Holdings, ...). A hand-checked alias file comes first; when the
+   name matches no CIK (or more than one), the CIK recorded on the Wikidata
+   item of the company's own article (step C0, feature ``sec_cik``) is used.
+   Otherwise the company is left alone (probably private, foreign or a nonprofit).
 2. Read the company's submissions JSON: business address, state, SIC industry.
 3. Read the company's XBRL facts: annual revenue (10-K, full fiscal year) for
    the fiscal year that ends in the incident year, else the nearest earlier
@@ -26,7 +28,7 @@ a parent (Facebook -> Meta, Instagram -> Meta, TJ Maxx -> TJX).
 
 Offline use: ``cache_path`` may point to a JSON file shaped like
 {"tickers": <company_tickers.json>, "companies": {"<cik>": {"submissions": ..., "facts": ...}}}
-(the pilot run uses one saved from the browser). Live requests are made only
+(the offline research runs use one saved on 2026-12-18). Live requests are made only
 for companies missing from the cache.
 
 sources.toml::
@@ -37,7 +39,7 @@ sources.toml::
     enabled = true
     collector = "sec_company_facts"
     # cache_path = "research/wikipedia/sec_cache.json"
-    # aliases_path = "research/wikipedia/sec_name_aliases.csv"
+    # aliases_path = "config/sec_name_aliases.csv"
 """
 from __future__ import annotations
 
@@ -137,6 +139,11 @@ class SecCompanyFactsCollector(Collector):
             name = company["company_name"]
             key = normalize_for_match(name)
             ciks = {self.aliases[key]} if key in self.aliases else index.get(key, set())
+            match = "alias file" if key in self.aliases else "exact name"
+            wikidata_cik = (company.get("features") or {}).get("sec_cik")
+            if len(ciks) != 1 and wikidata_cik:
+                # The CIK on the Wikidata item of the company's own article (step C0).
+                ciks, match = {int(wikidata_cik)}, "Wikidata CIK"
             if len(ciks) != 1:
                 continue  # not a (uniquely named) SEC filer: private, foreign or nonprofit
             cik = next(iter(ciks))
@@ -169,7 +176,7 @@ class SecCompanyFactsCollector(Collector):
                         "raw": {
                             "cik": cik,
                             "matched_title": (submissions or {}).get("name"),
-                            "match": "alias file" if key in self.aliases else "exact name",
+                            "match": match,
                         },
                     }
                 )

@@ -71,6 +71,16 @@ COMPANY_FEATURE_COLUMNS = (
 )
 
 COMPANY_FEATURE_KEYS = tuple(key for _, key in COMPANY_FEATURE_COLUMNS)
+
+# Kept with the company but not model inputs: they tell the enrichment steps
+# where to look (docs/standard_enrichment_flow.md).
+LOOKUP_FEATURE_KEYS = (
+    "wikipedia_title",  # the company's own article, linked from the starting point (C0 input)
+    "wikidata_id",      # the Wikidata item used for the tags (C0)
+    "company_type",     # public / private / nonprofit / government (C0)
+    "sec_cik",          # CIK recorded on Wikidata, used by the SEC step when the name does not match
+    "ein",              # IRS employer id, used by the Form 990 step
+)
 NUMERIC_FEATURE_KEYS = {
     "revenue",
     "revenue_fy_minus_1",

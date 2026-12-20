@@ -1,14 +1,17 @@
-# Starting point #9: Wikipedia "List of data breaches", then SEC company facts (C1).
-# This file runs fully offline from the copies saved on 2026-12-18:
-#   - wikipedia_list_of_data_breaches_rev1391151211.html  (the page, revision 1391151211)
-#   - sec_cache.json  (SEC tickers + submissions/companyfacts for 44 matched companies)
+# Starting point #9: Wikipedia "List of data breaches", then the standard enrichment flow
+# (docs/standard_enrichment_flow.md). This file runs fully offline from copies saved on
+# 2026-12-18, so a reviewer gets the same result every time:
+#   - wikipedia_list_of_data_breaches_rev1391151211.html  the page (revision 1391151211)
+#   - wikidata_cache.json     C0: Wikidata items of the linked company articles
+#   - sec_cache.json          C1: SEC tickers, submissions and company facts
+#   - propublica_cache.json   C1: Form 990 filings (ProPublica)
+#   - c1_firmographics.jsonl  C1: hand-checked findings (news, parent companies, manual tags)
 #
 # Run from web_scraper/:
 #   python -m cyber_loss_pipeline --mode weekly --sources research/wikipedia/sources_wikipedia.toml \
 #       --db research/wikipedia/output/wikipedia.sqlite --output-dir research/wikipedia/output
 #
-# For a live run (today's Wikipedia page + live SEC data), use config/sources.toml instead
-# and set SEC_USER_AGENT="Your Name your.email@columbia.edu".
+# The live version of the same chain is config/sources.toml (run weekly by GitHub Actions).
 
 [[sources]]
 key = "wikipedia_breaches"
@@ -20,19 +23,33 @@ data_url = "research/wikipedia/wikipedia_list_of_data_breaches_rev1391151211.htm
 include_government = false
 
 [[sources]]
+key = "wikidata_company"
+name = "Wikidata company tags: type, country, CIK, EIN (saved 2026-12-18)"
+enabled = true
+collector = "wikidata_company"
+cache_path = "research/wikipedia/wikidata_cache.json"
+offline = true
+
+[[sources]]
 key = "firmographic_enrichment"
 name = "SEC EDGAR company facts (saved 2026-12-18)"
 landing_url = "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
 enabled = true
 collector = "sec_company_facts"
-aliases_path = "research/wikipedia/sec_name_aliases.csv"
+aliases_path = "config/sec_name_aliases.csv"
 cache_path = "research/wikipedia/sec_cache.json"
 
-# C1 from the free-source lookups (Form 990, Wikidata, VCDB, news, parent companies,
-# country tags) and the Quora fact sheet. See research/wikipedia/c1_firmographics.jsonl.
+[[sources]]
+key = "propublica_990"
+name = "IRS Form 990 via ProPublica (saved 2026-12-18)"
+enabled = true
+collector = "propublica_990"
+cache_path = "research/wikipedia/propublica_cache.json"
+offline = true
+
 [[sources]]
 key = "research_firmographics"
-name = "Free-source lookups (hand-checked notes)"
+name = "Hand-checked findings (news, parent companies, manual country tags, Quora fact sheet)"
 enabled = true
 collector = "research_notes_c1"
 path = "research/wikipedia/c1_firmographics.jsonl"

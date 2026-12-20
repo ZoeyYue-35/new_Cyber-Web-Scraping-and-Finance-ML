@@ -2,7 +2,6 @@ import unittest
 from datetime import date
 from unittest.mock import patch
 
-from cyber_loss_pipeline.collectors.california_ag import CaliforniaAGCollector
 from cyber_loss_pipeline.collectors.http import fetch_bytes
 from cyber_loss_pipeline.collectors.sec_edgar import (
     SECCollector,
@@ -13,29 +12,6 @@ from cyber_loss_pipeline.collectors.sec_edgar import (
 
 
 class CollectorTests(unittest.TestCase):
-    def test_california_ag_collector_parses_public_csv(self):
-        payload = (
-            '"Organization Name","Date(s) of Breach  (if known)","Reported Date"\n'
-            '"Example Corp","01/02/2025, 01/03/2025","02/01/2025"\n'
-            '"","", "02/01/2025"\n'
-        ).encode()
-        collector = CaliforniaAGCollector(
-            "https://example.invalid/data.csv",
-            "https://example.invalid/list",
-        )
-        with patch(
-            "cyber_loss_pipeline.collectors.california_ag.fetch_bytes",
-            return_value=payload,
-        ):
-            records = list(collector.collect())
-
-        self.assertEqual(len(records), 1)
-        self.assertEqual(records[0].company_name, "Example Corp")
-        self.assertEqual(records[0].incident_date, "2025-01-02")
-        self.assertEqual(records[0].published_date, "02/01/2025")
-        self.assertEqual(records[0].losses, ())
-        self.assertEqual(collector.skipped_rows, 1)
-
     def test_http_fetch_retries_a_transient_timeout(self):
         request = type("Request", (), {"full_url": "https://example.invalid"})()
         with (

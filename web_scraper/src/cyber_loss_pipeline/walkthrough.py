@@ -19,19 +19,19 @@ from .taxonomy import Taxonomy
 
 STAGES = (
     ("1", "A. Incident list",
-     "A collector downloads one source (here: the California AG breach list) and turns each row into a "
-     "record: company, breach date, report date, source link. Nothing is filtered: the list has no revenue.",
-     "collectors/california_ag.py; config/sources.toml",
+     "A collector reads one starting point (Wikipedia list of data breaches, EDPB news) and turns each row "
+     "into a record: company, date, records, source link. Nothing is filtered yet.",
+     "collectors/wikipedia_breaches.py, collectors/edpb_news.py; config/sources.toml",
      "All Incidents: columns A, W, Y"),
     ("2", "B. Store and de-duplicate",
-     "Each record is saved in the SQLite database. The same company with the same first breach date becomes "
-     "one incident (e.g. Dorsata filed the same breach twice: 1 row).",
+     "Each record is saved in the SQLite database. The same company with the same breach date from the "
+     "same source becomes one incident; rows are added or updated, never deleted.",
      "storage.py",
      "All Incidents: Incident ID"),
-    ("3", "C1. Company facts",
-     "For every company on the incident list: revenue, employees, address, NAICS; plus notice details "
-     "(people affected, data types, attack type). Facts from several sources are merged; each keeps its link.",
-     "collectors/research_notes.py (pilot: checked by hand); later automatic scrapers",
+    ("3", "C0 + C1. Company facts",
+     "C0 tags every company (type, country, CIK, EIN) from Wikidata; C1 adds revenue, address and NAICS "
+     "from SEC 10-Ks, IRS Form 990s and hand-checked notes. Facts are merged; each keeps its link.",
+     "collectors/wikidata_company.py, sec_company_facts.py, propublica_990.py, research_notes.py",
      "Columns B-L and X; source links in Y"),
     ("4", "Filter (label, never delete)",
      "Revenue $10M-$100M and a US address -> Yes. A clear failure -> No. Missing input -> Unknown. "
@@ -41,7 +41,7 @@ STAGES = (
     ("5", "C2. Loss amounts",
      "Only for companies not marked No. Each $ amount is stored once, with the source's own wording, "
      "the evidence sentence and where it was found.",
-     "collectors/research_notes.py (pilot); later scrapers (settlements, regulator fines, SEC filings)",
+     "fines from the EDPB news titles; collectors/research_notes.py (hand-checked); later scrapers",
      "loss_observations.xlsx"),
     ("6", "Cost mapping",
      "The wording decides the column, e.g. 'class action settlement' -> N (Legal), 'forensic investigation' "

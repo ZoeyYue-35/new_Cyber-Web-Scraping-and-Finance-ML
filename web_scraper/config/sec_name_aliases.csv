@@ -1,0 +1,33 @@
+wikipedia_entity,cik,sec_title,note,starting_point
+Target Corporation,27419,TARGET CORP,"Exact name was ambiguous (Target Group Inc. also normalizes to ""target"")",Wikipedia
+Capital One,927628,CAPITAL ONE FINANCIAL CORP,"SEC title adds ""Financial""",Wikipedia
+T-Mobile,1283699,"T-Mobile US, Inc.","SEC title adds ""US""",Wikipedia
+"T-Mobile , Deutsche Telekom",1283699,"T-Mobile US, Inc.",US subsidiary was the breached company,Wikipedia
+Uber,1543151,"Uber Technologies, Inc","SEC title adds ""Technologies""",Wikipedia
+Dell,1571996,Dell Technologies Inc.,"SEC title adds ""Technologies""",Wikipedia
+Marriott International,1048286,MARRIOTT INTERNATIONAL INC /MD/,"SEC title has the state tag ""/MD/""",Wikipedia
+Anthem Inc,1156039,"Elevance Health, Inc.",Anthem renamed itself Elevance Health in 2022 (same CIK),Wikipedia
+CVS,64803,CVS HEALTH Corp,"SEC title adds ""Health""",Wikipedia
+Facebook,1326801,"Meta Platforms, Inc.",Facebook renamed itself Meta in 2021 (same CIK),Wikipedia
+Instagram,1326801,"Meta Platforms, Inc.",Owned by Meta,Wikipedia
+WhatsApp,1326801,"Meta Platforms, Inc.",Owned by Meta,Wikipedia
+YouTube,1652044,Alphabet Inc.,Owned by Alphabet (Google),Wikipedia
+Gmail,1652044,Alphabet Inc.,Owned by Alphabet (Google),Wikipedia
+Google Plus,1652044,Alphabet Inc.,Owned by Alphabet (Google),Wikipedia
+Apple iCloud,320193,Apple Inc.,Apple service,Wikipedia
+UPS,1090727,UNITED PARCEL SERVICE INC,Abbreviation,Wikipedia
+JP Morgan Chase,19617,JPMORGAN CHASE & CO,Spacing differs,Wikipedia
+Hilton Hotels,1585689,Hilton Worldwide Holdings Inc.,SEC title is the holding company,Wikipedia
+Snapchat,1564408,Snap Inc,Snapchat is Snap Inc's app,Wikipedia
+Morgan Stanley Smith Barney,895421,MORGAN STANLEY,Morgan Stanley's wealth-management unit,Wikipedia
+Natural Grocers,1547459,"Natural Grocers by Vitamin Cottage, Inc.",SEC title is longer,Wikipedia
+Disney,1744489,Walt Disney Co,Current Disney filer (since 2019),Wikipedia
+Ticketmaster,1335258,"Live Nation Entertainment, Inc.",Owned by Live Nation since 2010,Wikipedia
+TK / TJ Maxx,109198,TJX COMPANIES INC /DE/,TJ Maxx is TJX's store chain,Wikipedia
+DSW Inc,1319947,Designer Brands Inc.,DSW renamed itself Designer Brands in 2019 (same CIK),Wikipedia
+First American Corporation,1472787,First American Financial Corp,The 2019 breach was First American Financial,Wikipedia
+Meta,1326801,"Meta Platforms, Inc.",Fined entity is usually Meta Platforms Ireland; judged on the US parent,EDPB
+Google,1652044,Alphabet Inc.,Fined entity is Google Ireland / Google LLC; parent Alphabet,EDPB
+MTCH,891103,"Match Group, Inc.","MTCH Technology Services (Tinder), Match Group subsidiary",EDPB
+Xandr,789019,MICROSOFT CORP,Owned by Microsoft since 2022,EDPB
+IQVIA,1478242,IQVIA Holdings Inc.,Fined entity is the Italian subsidiary,EDPB

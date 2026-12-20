@@ -23,5 +23,5 @@ name = "SEC EDGAR company facts (cache saved 2026-12-18)"
 landing_url = "https://www.sec.gov/search-filings/edgar-application-programming-interfaces"
 enabled = true
 collector = "sec_company_facts"
-aliases_path = "research/edpb/sec_name_aliases.csv"
+aliases_path = "config/sec_name_aliases.csv"
 cache_path = "research/wikipedia/sec_cache.json"

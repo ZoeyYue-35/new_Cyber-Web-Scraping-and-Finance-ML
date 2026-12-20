@@ -16,7 +16,7 @@ is known.
 Data access: the collector calls the MediaWiki parse API (no key needed) and
 reads the HTML of the two tables on the page ("Government" agencies and
 companies / other entities). ``data_url`` may also point to a saved copy of the
-page HTML or of the API JSON (used by the tests and the pilot run).
+page HTML or of the API JSON (used by the tests and the offline research run).
 
 sources.toml::
 
@@ -37,7 +37,7 @@ import json
 import re
 from collections.abc import Iterator
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 from urllib.request import Request
 
 from ..models import SourceRecord
@@ -159,14 +159,15 @@ class WikipediaBreachesCollector(Collector):
                                f"{len(cells)} cells, expected {len(header)}")
                     continue
                 notes = _cited_notes(cells[columns["sources"]])  # before the text strips the [n] markers
+                article = None if is_government else entity_article(cells[columns["entity"]])
                 values = [_cell_text(cell) for cell in cells]
                 if [value.lower() for value in values[: len(header) - 1]] == [h.lower() for h in header[:-1]]:
                     continue  # a repeated header row inside the table
-                record = self._record(values, notes, columns, references, is_government, row_number)
+                record = self._record(values, notes, columns, references, is_government, row_number, article)
                 if record is not None:
                     yield record
 
-    def _record(self, values, notes, columns, references, is_government, row_number):
+    def _record(self, values, notes, columns, references, is_government, row_number, article=None):
         if is_government:
             government = values[columns["government"]]
             agency = values[columns["agency"]]
@@ -186,7 +187,7 @@ class WikipediaBreachesCollector(Collector):
         method = values[columns["method"]]
         source_links = list(dict.fromkeys(references[ref] for ref in notes if ref in references))
         naics = org_type_to_naics(org_type)
-        features = {"industry": org_type or None}
+        features = {"industry": org_type or None, "wikipedia_title": article}
         if naics:
             features["naics_code"] = naics
         record_id = stable_identifier("wikipedia", entity, str(year), records_text, length=24)
@@ -235,6 +236,19 @@ class WikipediaBreachesCollector(Collector):
 
 
 # ------------------------------------------------------------------- helpers
+def entity_article(cell) -> str | None:
+    """Title of the English Wikipedia article the entity cell links to, if any.
+
+    Used by the Wikidata step (C0) to find the company's item. Red links,
+    citation markers and links to other wikis are ignored.
+    """
+    for link in cell.find_all("a", href=True):
+        href = link["href"]
+        if href.startswith("/wiki/") and ":" not in href[6:] and "redlink" not in href:
+            return unquote(href[6:].split("#", 1)[0]).replace("_", " ") or None
+    return None
+
+
 def parse_records(text: str | None) -> int | None:
     """'6,400,000' -> 6400000; '1.5 billion' -> 1500000000; 'unknown' / '235 GB' -> None."""
     if not text or _SIZE_UNIT.search(text):

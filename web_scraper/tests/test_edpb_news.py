@@ -12,6 +12,7 @@ from pathlib import Path
 from cyber_loss_pipeline.collectors.edpb_news import (
     EdpbNewsCollector,
     company_from_title,
+    country_from_title,
     parse_cards,
     parse_fine,
 )
@@ -97,6 +98,16 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(meta.losses[0].currency, "EUR")
         self.assertEqual(meta.losses[0].regulation, "GDPR (Italian DPA)")
         self.assertFalse(records[2].raw["raw"]["named"])
+        # Country rule: the fined body is registered in the authority's country.
+        self.assertEqual(meta.company_features["country"], "Italy")
+        self.assertEqual(records[1].company_features["country"], "Ireland")
+        self.assertEqual(records[2].company_features["country"], "Poland")
+
+    def test_country_from_title_when_no_flag(self):
+        self.assertEqual(country_from_title("Data scraping: French SA fined KASPR €240 000"), "France")
+        self.assertEqual(country_from_title("Irish Supervisory Authority fines TikTok €530 million"), "Ireland")
+        self.assertEqual(country_from_title("the CNIL fined EXTIA EUR 300 000"), "France")
+        self.assertIsNone(country_from_title("Company fined for failure to notify"))
 
     def test_live_paging_and_throttle(self):
         """Pages are read until an empty page; a 'Server inaccessibility' answer is retried."""

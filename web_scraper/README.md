@@ -1,271 +1,122 @@
-# Cyber Loss Intelligence Pipeline
+# Cyber loss web scraper
 
-This package collects public cyber-incident notices and SEC filings, preserves source
-versions and monetary evidence, and exports an auditable research workbook. The
-database is the source of truth; exports can be regenerated at any time.
+Builds Prof. Arora's incident-level dataset (the A-Z **Scrape Template** in
+`Cyber_Loss_Research_Industries.xlsx`) from public sources, labels every incident
+with the scraper filters (column Z), and keeps every number traceable to a link.
+It runs by itself every Monday on GitHub (`.github/workflows/weekly-scrape.yml`).
 
-## What the pipeline does
+Filters (Guide sheet, the only rules applied): annual revenue $10M-$100M for the
+incident year (or the nearest year available), and a registered address in the USA.
+There is no time-window rule. Rows are never deleted: a row that fails is labelled
+`No` with the reason, and a row with a missing input is `Unknown` with what is missing.
 
-- Starts from Wikipedia's "List of data breaches" (starting point #9): entity, year,
-  records exposed, organization type, attack method and a news link per incident.
-  Then looks up revenue, address and industry for the breach year in SEC company
-  facts (public companies). See `research/wikipedia/README.md` for the run and results.
-- Can also fetch the California Attorney General's public breach-list CSV (now off by
-  default: it only lists names and dates).
-- Fetches SEC submissions and Company Facts for explicitly configured CIKs, then
-  screens recent 8-K, 10-Q, and 10-K filings for cyber-related financial evidence.
-- Preserves raw source records and versions in SQLite, and avoids duplicate
-  observations when the same filings are collected again.
-- Keeps SEC text-extraction candidates in `Unallocated Cyber Loss` for review.
-  Heuristically extracted amounts are not model-ready.
-- Tracks cumulative observations as history and marks only the latest dated
-  observation per incident, target field, observed term, and amount type as current.
-- Exports the Professor's **Scrape Template** (`incident_template.xlsx`, one row per
-  incident, columns A-Z) with the scraper filters applied as a Yes / No / Unknown
-  label in column Z. See "Professor's template and filters" below.
-- Exports the 23-column `Loss Observations` workbook (one sheet) and a separate
-  `company_features.csv` for X variables from the supplied report: location, industry, multi-year
-  revenue, employees, breach history, exposed record counts, regulatory exposure,
-  insurance coverages, security assessments, and controls. SEC SIC, revenue, employee
-  count, CIK, ticker, and address are populated when available; other fields remain
-  blank until a source record actually reports them.
-- Leaves missing values blank. A missing disclosure is never treated as zero.
+## How the data flows
 
-The pipeline does not yet resolve one incident reported by multiple sources, scrape
-or redistribute sources whose access terms have not been reviewed, or infer a
-company's industry/revenue when SEC facts are unavailable. California AG records
-are incident candidates and do not by themselves provide monetary loss observations.
-The SEC collector is scoped to the CIKs configured below; it does not crawl every
-public company.
+```
+Stage A  starting points: one collector per source, each lists incidents
+         wikipedia_breaches.py   Wikipedia "List of data breaches" (Professor's #9)
+         edpb_news.py            fines in the EDPB news list (#7, European DPAs)
+            |  company, date, records, attack type, fine, link
+            v
+         SQLite database (storage.py): incidents and their sources; add or update, never delete
+            |
+Stage C  standard enrichment, the same for every starting point
+   C0    wikidata_company.py     type, country, SEC CIK, EIN of each company
+   C1    sec_company_facts.py    US public companies: 10-K revenue for the breach year, address, SIC
+         propublica_990.py       US nonprofits: Form 990 revenue, address
+         research_notes.py       hand-checked findings (JSON Lines, one file per starting point)
+            |
+         filters.py              column Z: Yes / No / Unknown + reason (config/filters.toml)
+         template_export.py      incident_template.xlsx (A-Z), plus CSVs for the model
+```
 
-## Setup
+Cheapest first: C0 settles companies registered outside the US before any revenue
+is looked up; the SEC step runs for every company (one ticker file, then two calls
+per match), so a US parent of an EU subsidiary is still found; Form 990 is tried only
+for nonprofits that are still `Unknown`. Adding a starting point means writing one Stage A collector; C0, C1,
+the filter and the export apply to it unchanged (see `docs/collector_development_guide.md`).
+The rules of each step, with their limits, are in `docs/standard_enrichment_flow.md`.
 
-Run these commands from the `web_scraper` directory:
+## Run it
+
+From this folder:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+python -m venv .venv && source .venv/bin/activate
 python -m pip install -e .
-python -m unittest discover -s tests -v
+python -m unittest discover -s tests          # 68 tests, no internet needed
+
+# Live: today's sources (SEC asks for a contact in the User-Agent)
+export SEC_USER_AGENT="Your Name your.email@columbia.edu"
+python -m cyber_loss_pipeline --mode weekly   # -> data/processed/incident_template.xlsx
+
+# Weekly and accumulating, as GitHub runs it: stops early when no source changed
+python -m cyber_loss_pipeline --mode weekly --db data/weekly/cyber_loss.sqlite \
+    --output-dir data/weekly/output --state data/weekly/state.json   # add --full to redo all
+
+# Offline, from copies saved on 2026-12-18/19 (same result every time)
+python -m cyber_loss_pipeline --mode weekly --sources research/wikipedia/sources_wikipedia.toml \
+    --db research/wikipedia/output/wikipedia.sqlite --output-dir research/wikipedia/output
+python -m cyber_loss_pipeline --mode weekly --sources research/edpb/sources_edpb.toml \
+    --db research/edpb/output/edpb.sqlite --output-dir research/edpb/output
 ```
 
-## Weekly live run
+Re-export after changing `config/filters.toml` or the cost mapping, without scraping:
+`python -m cyber_loss_pipeline --mode export`. A source that errors is reported under
+`failed`; the others still run and the command exits with code 1.
 
-```bash
-export SEC_USER_AGENT="Your Name your.email@columbia.edu"   # SEC asks for a contact
-python -m cyber_loss_pipeline --mode weekly                  # result: data/processed/incident_template.xlsx
-```
+## Weekly run on GitHub
 
-Without `SEC_USER_AGENT` the SEC steps are skipped (the run still finishes).
-To try it without internet, run the saved Wikipedia copy instead (see
-`research/wikipedia/README.md`).
+Every Monday the workflow (1) asks each starting point for its version (Wikipedia
+revision id, newest EDPB titles) and stops if nothing changed; (2) otherwise reads
+the lists and enriches only new or changed incidents; (3) commits `data/weekly/`
+(database, A-Z template, run history in `state.json`) back to the branch. One-time
+setup: add the secret `SEC_USER_AGENT`, and allow Actions on the repository.
 
-For the 8-K/10-K text screen (`sec_edgar`), set at least one SEC CIK in `config/sources.toml` to enable SEC collection:
+## Results so far (offline runs)
 
-```toml
-[[sources]]
-key = "sec_edgar"
-# ...
-enabled = true
-ciks = ["0000731766", "0000789570"]
-lookback_days = 30
-```
+| Starting point | Incidents | Yes | No | Unknown | Why Unknown |
+|---|---|---|---|---|---|
+| Wikipedia (rev. 1391151211) | 389 | 1 (Quora, 2018, ~$20M) | 270 | 118 | US private companies with no free revenue figure, or revenue only for a distant year |
+| EDPB news (all 130 items) | 98 fines | 0 | 98 | 0 | - |
 
-The sample CIKs are UnitedHealth Group and MGM Resorts from the reference workbook;
-replace them with the companies in your intended training population. SEC requires
-a descriptive User-Agent containing a real contact email:
+Details and the filter waterfall: `research/wikipedia/README.md`, `research/edpb/README.md`.
 
-```bash
-export SEC_USER_AGENT="Your Name your.real.email@example.edu"
-python -m cyber_loss_pipeline --mode weekly
-```
+## Files
 
-`weekly` runs enabled sources in two stages (incident-list collectors first, then
-enrichment collectors) and always regenerates exports under `data/processed`.
-A source that is enabled but not configured (for example, SEC without CIKs) is
-reported under `skipped`. A source that errors is reported under `failed`, the
-other sources still run, exports are still written, and the command exits with
-code 1 so a scheduler can flag the failure.
+| Path | What it is |
+|---|---|
+| `config/sources.toml` | Live sources in run order; the Professor's other sources listed disabled, with the reason |
+| `config/filters.toml` | Revenue range and country (the Guide's filters) |
+| `config/sec_name_aliases.csv` | Hand-checked name -> SEC CIK: renamed companies, brands, US parents of EU subsidiaries |
+| `config/taxonomy_mapping.csv` | Loss wording -> template cost column (M-T) |
+| `src/cyber_loss_pipeline/collectors/` | One file per source (see the flow above) |
+| `src/cyber_loss_pipeline/pipeline.py` | Runs Stage A, then C0 -> C1 -> C2 -> C3; weekly change check |
+| `src/cyber_loss_pipeline/storage.py` | SQLite schema, de-duplication, feature merge (newest dated value wins) |
+| `src/cyber_loss_pipeline/filters.py` | Column Z rules, incl. the year-gap rule |
+| `src/cyber_loss_pipeline/template_export.py` | The A-Z workbook (Scrape Template, All Incidents, Walkthrough, Cost Mapping) |
+| `research/wikipedia/`, `research/edpb/` | Saved copies, caches, hand-checked notes, README with method and results |
+| `data/weekly/` | Accumulated weekly results (written by the GitHub Action) |
+| `docs/` | Enrichment rules, collector guide, model integration |
+| `tests/` | Unit and end-to-end tests on saved real data and API-shaped fixtures |
 
-Commands can be run from any directory: default paths are anchored to the
-`web_scraper/` folder.
+## Rules worth knowing
 
-Schedule the command with the host's scheduler (for example, cron every Monday at
-03:00 UTC). Keep the database and output directory on persistent storage, and
-provide `SEC_USER_AGENT` in the scheduler environment:
+* **Revenue year.** Revenue is taken for the fiscal year of the incident, else the
+  nearest. If it is more than one year away, Z is set only when the answer cannot
+  flip (more than 10x the cap); otherwise `Unknown`.
+* **Subsidiaries** are judged on the owner's revenue at the time of the breach
+  (alias file or hand-checked notes; Wikidata parents are recorded as hints only).
+* **Estimates** (traffic-based or employee-band guesses) never set Z on their own.
+* **Missing is blank, never zero.** Amounts in another currency are kept but not
+  counted in USD columns until a conversion rule is agreed.
+* **Access.** Only free, public sources; no CAPTCHA or bot check is bypassed
+  (OpenCorporates is not used for that reason).
 
-```cron
-0 3 * * 1 cd /path/to/web_scraper && SEC_USER_AGENT="Your Name your.real.email@example.edu" /path/to/web_scraper/.venv/bin/python -m cyber_loss_pipeline --mode weekly
-```
+## Model outputs
 
-The 30-day SEC lookback intentionally overlaps weekly runs. Stable source IDs and
-content hashes make repeated runs idempotent while retaining revised disclosures.
-
-## Other commands
-
-Initialize an empty database:
-
-```bash
-python -m cyber_loss_pipeline --mode init
-```
-
-Import normalized, authorized JSONL records:
-
-```bash
-python -m cyber_loss_pipeline \
-  --mode backfill \
-  --input path/to/authorized_source_records.jsonl
-```
-
-Re-export without collecting:
-
-```bash
-python -m cyber_loss_pipeline --mode export
-```
-
-Human review of ambiguous observations:
-
-```bash
-# 1. Write open review items to data/review/review_queue_to_decide.csv
-python -m cyber_loss_pipeline --mode review-export
-# 2. Fill in decision (approve/reject), category, subcategory, reviewer, note
-# 3. Apply the decisions (the whole file is validated before anything changes)
-python -m cyber_loss_pipeline --mode review-import --input data/review/review_queue_to_decide.csv
-```
-
-An approved observation becomes model-ready only if it has an exact amount
-(operator `=`) and a category other than `Unallocated Cyber Loss`. Decisions are
-kept when sources are collected again and are logged in `review_decisions`.
-
-Default database: `data/processed/cyber_loss.sqlite`
-
-Default taxonomy: `config/taxonomy_mapping.csv`
-
-## Professor's template and filters
-
-The deliverable format comes from `Cyber_Loss_Research_Industries.xlsx`
-(Scrape Template, columns A-Z) and Prof. Arora's email of Nov 23, 2026.
-
-**Flow.** Collect everything raw, label, then summarise:
-
-1. Stage A collectors list incidents (company, dates, records affected, attack type,
-   exposed data types). Nothing is filtered here: these sites have no revenue.
-2. Stage C1 collectors (`enrichment_step = "C1"`) add revenue, employees, NAICS,
-   address. They always run before C2/C3.
-3. After C1 every company gets `filter_status` = Yes / No / Unknown from
-   `config/filters.toml` (revenue $10M-$100M, USA; time window not confirmed yet,
-   so blank). C2/C3 collectors should loop over `context.companies_to_enrich()`,
-   which drops only the clear "No" companies.
-4. Each $ amount is stored once in the ledger with the source's own wording.
-   `config/taxonomy_mapping.csv` maps the wording to a template cost column:
-   M business interruption, N legal, O forensic / incident response,
-   P PR & communication, Q hardware, R fines (regulation goes to S),
-   T other costs per the coverage cost mapping (description in U).
-   Exact terms are tried first, then keywords ("attorney" -> N). Wording that
-   spans two columns ("legal and forensic costs"), ambiguous words ("settlement",
-   "ransom"), and fines with no named regulation go to the review queue instead
-   of being guessed.
-5. `incident_template.xlsx` sums the counted amounts per incident and column;
-   V is an Excel formula over M-R and T. Amounts that were not counted are shown
-   in `Amounts Not Yet Counted ($)` with the reason, so nothing disappears.
-
-Sheets: `Scrape Template` (only Z = Yes), `All Incidents` (everything, with the
-filter reason), `Cost Mapping` (the wording table), `How to Read`.
-
-Changing `config/filters.toml` or the mapping only needs
-`python -m cyber_loss_pipeline --mode export`; no re-scraping.
-
-Collector fields for the template: `individuals_affected` (K), `attack_type` (X),
-`data_types_exposed` (L, normalised to PII / PCI / PHI), loss `regulation` (S), and
-company features `registered_address` (D), `state_or_province` (E), `country` (F),
-`revenue` (G), `employees` (H), `naics_code` (B, C), `records_stored_total` (I),
-`records_stored_types` or `pii_records` / `pci_records` / `phi_records` (J).
-
-## Output files
-
-- `incident_template.xlsx`: the Professor's Scrape Template (see above).
-- `loss_observations.xlsx`: a single `Loss Observations` sheet, one row per
-  monetary evidence observation and exactly 23 fields; includes the source URL,
-  evidence locator, raw observed term, amount bound, cumulative flag, snapshot
-  status, and review/model-readiness flags.
-- `company_features.csv`: fixed X-variable fields aligned to the supplied report,
-  one row per company. Public SEC features are populated where available;
-  self-reported and control fields stay blank unless a source explicitly supplies
-  them. Contact emails and phone numbers are not included as model features.
-- `incidents.csv`: incident candidates, including notices without a disclosed loss.
-- `incident_sources.csv`: source IDs, source URLs, content hashes, and fetch times.
-- `loss_observations.csv`: machine-readable copy of the full observation table.
-- `review_queue.csv`: ambiguous or low-confidence observations requiring review.
-- `model_input_wide.csv`: one incident per row, X firmographics plus approved
-  current Y loss totals. `needs_review`, bounds, and older cumulative snapshots are
-  excluded from model-ready totals.
-
-The fixed `Loss Observations` column order is:
-
-`Observation ID`, `Incident ID`, `Company`, `Event`, `Observation Date`,
-`Period Start`, `Period End`, `Target Field`, `Template Column`, `Observed Term`,
-`Amount`, `Currency`, `Operator`, `Amount Type`, `Cumulative?`, `Current Snapshot?`,
-`Model Ready?`, `Classification Confidence`, `Regulation`, `Evidence Summary`,
-`Source URL`, `Source Location`, `Retrieved At`.
-
-## JSONL input contract
-
-Each line is one source record. A source record can contain zero or more loss
-observations and optional company features:
-
-```json
-{
-  "source_name": "source_key",
-  "source_record_id": "stable-record-id",
-  "incident_key": "stable-incident-id",
-  "source_url": "https://example.org/record/stable-record-id",
-  "company_name": "Company name as reported",
-  "event": "Named incident",
-  "incident_date": "2025-01-15",
-  "published_date": "2025-02-01",
-  "company_features": {
-    "industry": "Industry as reported",
-    "revenue": "125000000",
-    "revenue_currency": "USD",
-    "revenue_period": "2024-12-31"
-  },
-  "losses": [
-    {
-      "amount": "125000.00",
-      "currency": "USD",
-      "reported_term": "Forensic investigation costs",
-      "operator": "=",
-      "amount_type": "Actual / incurred",
-      "cumulative": false,
-      "evidence_text": "Short source-backed evidence excerpt",
-      "evidence_locator": "page 4",
-      "review_status": "needs_review"
-    }
-  ]
-}
-```
-
-Use `null` or omit unknown values. Do not encode missing monetary amounts as zero.
-An observation with no confident taxonomy match is exported as `Unallocated Cyber
-Loss` and added to the review queue. Only confirmed or approved exact mappings with
-an exact amount can enter model-ready totals.
-
-The JSONL `company_features` object can supply any of the `company_features.csv` fields
-using their snake_case column keys. Unsupported keys are ignored rather than
-silently treated as model variables.
-
-## Source registry status
-
-Wikipedia (`wikipedia_breaches`), SEC company facts for the incident companies
-(`sec_company_facts`, needs `SEC_USER_AGENT`) and the SEC CIK-based collector are
-enabled; the California AG CSV is implemented but off. HHS OCR, Privacy Rights
-Clearinghouse, VCDB, ransomware feeds, European DPAs and CISA remain disabled because their schemas, access terms, redistribution permissions,
-or tested adapters are not yet cleared. An enabled source without a collector is an
-error rather than silently falling back to an empty result.
-
-## Relationship to the existing model
-
-The legacy prediction code reads aggregate files such as `economic_loss.csv`,
-`response_costs.csv`, `litigated_cases.csv`, and `fines_penalties.csv`. This pipeline
-does not overwrite those files. See [model integration](docs/model_integration.md)
-for the separation and remaining decisions.
+Besides the template the export writes `loss_observations.xlsx` (one row per $ amount
+with its evidence), `company_features.csv`, `incidents.csv`, `incident_sources.csv`,
+`review_queue.csv` and `model_input_wide.csv`. See `docs/model_integration.md`;
+the existing model's aggregate CSVs are not overwritten. Ambiguous loss wording goes
+to `--mode review-export` / `--mode review-import` instead of being guessed.

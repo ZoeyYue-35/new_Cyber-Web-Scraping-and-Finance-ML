@@ -2,16 +2,89 @@
   "history": [
     {
       "changed_incidents": 389,
-      "note": "seed: offline run of the page saved 2026-12-18 (revision 1391151211); the first scheduled run re-checks the live page",
-      "run_at": "2026-12-19T20:52:34+00:00",
+      "note": "seed: offline run of the copies saved on 2026-12-18/19 (research/wikipedia, research/edpb); the first scheduled run re-reads the live pages",
+      "run_at": "2026-12-20T20:58:06+00:00",
       "sources": {
         "firmographic_enrichment": {
-          "new": 93,
+          "new": 95,
           "skipped_reasons": [
+            "Amazon Japan G.K (CIK 1018724): not in the offline cache",
+            "Ancestry.com (CIK 1575319): not in the offline cache",
+            "Barnes & Noble (CIK 890491): not in the offline cache",
+            "CheckFree Corporation (CIK 798354): not in the offline cache",
+            "Domino's Pizza (France) (CIK 1286681): not in the offline cache",
             "EasyJet (CIK 1470419): not in the offline cache",
-            "KDDI (CIK 1106215): not in the offline cache"
+            "Elance (CIK 1627475): not in the offline cache",
+            "Health Net (CIK 916085): not in the offline cache",
+            "Health Net \u2014 IBM (CIK 916085): not in the offline cache",
+            "Heartland Payment Systems (CIK 1144354): not in the offline cache",
+            "Hewlett Packard (CIK 47217): not in the offline cache",
+            "Iberdrola (CIK 1360587): not in the offline cache",
+            "KDDI (CIK 1106215): not in the offline cache",
+            "Kadokawa Corporation (CIK 1608083): not in the offline cache",
+            "Living Social (CIK 1439606): not in the offline cache",
+            "Mobile TeleSystems (MTS) (CIK 840302): not in the offline cache",
+            "MyHeritage (CIK 1563538): not in the offline cache",
+            "NTT Docomo (CIK 1166141): not in the offline cache",
+            "RBS Worldpay (CIK 1533932): not in the offline cache",
+            "Rakuten (CIK 1294591): not in the offline cache",
+            "RockYou! (CIK 1439538): not in the offline cache",
+            "Roku (CIK 1428439): not in the offline cache",
+            "Scribd (CIK 1375506): not in the offline cache",
+            "Sega (CIK 899116): not in the offline cache",
+            "SolarWinds (CIK 1428669): not in the offline cache",
+            "Supervalu (CIK 95521): not in the offline cache",
+            "TD Ameritrade (CIK 277841): not in the offline cache",
+            "Trello (CIK 1614028): not in the offline cache",
+            "Zappos (CIK 1170350): not in the offline cache",
+            "Zynga (CIK 1439404): not in the offline cache"
           ],
-          "skipped_rows": 2,
+          "skipped_rows": 30,
+          "unchanged": 0,
+          "updated": 0
+        },
+        "propublica_990": {
+          "new": 4,
+          "skipped_reasons": [
+            "Excellus BlueCross BlueShield: EIN 135656874 not found",
+            "International Committee of the Red Cross: EIN 986001029 not found",
+            "Memorial Healthcare System: EIN 741152597 not found"
+          ],
+          "skipped_rows": 3,
+          "unchanged": 0,
+          "updated": 0
+        },
+        "research_firmographics": {
+          "new": 234,
+          "skipped_rows": 0,
+          "unchanged": 0,
+          "updated": 0
+        },
+        "wikidata_company": {
+          "new": 270,
+          "skipped_reasons": [
+            "23andMe: '23andMe data leak' is an event or a person, not the company",
+            "Ashley Madison: 'Ashley Madison data breach' is an event or a person, not the company",
+            "British Airways: no Wikidata item for article '2018 British Airways cyberattack'",
+            "Canvas: '2026 Canvas data breach' is an event or a person, not the company",
+            "Collection No. 1: 'Collection No. 1' is an event or a person, not the company",
+            "EasyJet: 'EasyJet hack' is an event or a person, not the company",
+            "Epik: '2021 Epik data breach' is an event or a person, not the company",
+            "Evide data breach: 'Evide data breach' is an event or a person, not the company",
+            "Exactis: 'Exactis' is an event or a person, not the company",
+            "Facebook Marketplace: 'Facebook Marketplace' is an event or a person, not the company",
+            "Microsoft Exchange servers: '2021 Microsoft Exchange Server data breach' is an event or a person, not the company",
+            "Optus: '2022 Optus data breach' is an event or a person, not the company",
+            "Pandora Papers: 'Pandora Papers' is an event or a person, not the company",
+            "Paradise Papers: 'Paradise Papers' is an event or a person, not the company",
+            "Restaurant Depot: 'Restaurant Depot' is an event or a person, not the company",
+            "Sony Pictures: no Wikidata item for article 'Sony Pictures'",
+            "Sony PlayStation Network: 'PlayStation Network outage' is an event or a person, not the company",
+            "Vastaamo: 'Vastaamo' is an event or a person, not the company",
+            "Yahoo: no Wikidata item for article '2013 Yahoo! data breach'",
+            "Yahoo! Voices: '2012 Yahoo! Voices hack' is an event or a person, not the company"
+          ],
+          "skipped_rows": 20,
           "unchanged": 0,
           "updated": 0
         },
@@ -25,12 +98,60 @@
       "status": "ran"
     },
     {
-      "run_at": "2026-12-19T20:52:36+00:00",
-      "status": "no_change"
+      "changed_incidents": 98,
+      "note": "seed: offline run of the copies saved on 2026-12-18/19 (research/wikipedia, research/edpb); the first scheduled run re-reads the live pages",
+      "run_at": "2026-12-20T20:58:08+00:00",
+      "sources": {
+        "edpb_news": {
+          "new": 98,
+          "skipped_reasons": [
+            "no company in title: Polish SA: administrative fine of 4 935 \u20ac for bailiff for failure to notify a personal data breach without undue delay",
+            "no company in title: Polish SA: administrative fine of EUR 4 500 for gastronomic entrepreneur for access hindering and failure to provide with the necessary information",
+            "no company in title: Polish SA: administrative fine of EUR 7 800 for non-public health care centre in Pyskowice for failing to carry out appropriate risk analysis",
+            "no company in title: Irish SA Imposes \u20ac125,000 Administrative fine following Inquiry into City of Dublin Education and Training Board (CDETB)",
+            "no company in title: The Norwegian SA issues one administrative fine and five reprimands for unlawful sharing of personal information through tracking pixels",
+            "no company in title: German Federal SA: Administrative fines in the amount of \u20ac15 000 000 and \u20ac30 000 000 as well as a reprimand imposed on Vodafone",
+            "no company in title: Polish SA: administrative fine of 132 000 \u20ac for improper positioning of the DPO and failure to include profiling in documentation",
+            "no company in title: Polish SA: lack of procedures to protect personal data processed by the press - administrative fine of 13 500 \u20ac",
+            "no company in title: Polish SA: administrative fines for GDPR infringements in the organisation of an election by postal vote in 2020 \u2013 23 757 \u20ac for Minister of Digital Affairs and 6 444 174 \u20ac for the Polish Post",
+            "no company in title: Polish SA: administrative fine of 262 500 \u20ac for hidden video surveillance in neonatology department and failure to implement appropriate security measures",
+            "no company in title: Polish SA: administrative fine of 5 700 \u20ac for failure to implement appropriate technical and organisational measures to ensure security",
+            "no company in title: Polish SA: administrative fine of 5 625 \u20ac for failure to implement appropriate technical and organisational measures to ensure security",
+            "no company in title: Polish SA: administrative fine of 6 800 \u20ac for failure to notify a personal data breach to the supervisory authority",
+            "no company in title: Polish SA: administrative fine of 81 000 \u20ac for failure to implement appropriate technical and organisational measures to ensure security",
+            "no company in title: Polish SA: administrative fine of 5 814 \u20ac for failure to designate a Data Protection Officer and failure to publish their contact details and to notify the supervisory authority",
+            "no company in title: Polish SA: administrative fine of 928 498,06 \u20ac for failure to inform data breach victims",
+            "no company in title: Polish SA: administrative fine of 19 800 \u20ac for failure to notify a personal data breach to the supervisory authority",
+            "no company in title: Polish SA: administrative fine of 210 \u20ac for failure to notify personal data breach to supervisory authority",
+            "no company in title: Polish SA: administrative fine of 54 600 \u20ac for failure to implement appropriate technical and organisational measures to ensure a level of security",
+            "no company in title: Polish SA: administrative fine of 2 500 \u20ac for the way of collecting the data",
+            "no company in title: Hamburg SA conducts sector-wide investigation on credit collection services. 900 000 euro fine for violating deletion obligations",
+            "no company in title: Hellenic SA: imposition of a fine and order to comply following a leak of expats\u2019 personal data file",
+            "no company in title: Finnish SA: Administrative fine of \u20ac 856,000 for failing to define storage period of customer data",
+            "no company in title: Polish SA: administrative fine of \u20ac 24.000 for failure to notify a personal data breach",
+            "no company in title: Polish SA: administrative fine for failure to notify a personal data breach",
+            "no company in title: Czech SA imposed fine of 13.9 million EUR for infringement of Art. 6 and Art. 13 of GDPR"
+          ],
+          "skipped_rows": 26,
+          "unchanged": 0,
+          "updated": 0
+        },
+        "firmographic_enrichment": {
+          "new": 6,
+          "skipped_reasons": [
+            "IQVIA (CIK 1478242): not in the offline cache",
+            "MTCH (CIK 891103): not in the offline cache",
+            "Netflix (CIK 1065280): not in the offline cache",
+            "ORANGE (CIK 1038143): not in the offline cache"
+          ],
+          "skipped_rows": 4,
+          "unchanged": 0,
+          "updated": 0
+        }
+      },
+      "status": "ran"
     }
   ],
-  "last_run_at": "2026-12-19T20:52:36+00:00",
-  "versions": {
-    "wikipedia_breaches": "sha256:7d56c4b702597ed26420e731ad36e01192a34880ea440d6b75c02a34896270d9"
-  }
+  "last_run_at": "2026-12-20T20:58:08+00:00",
+  "versions": {}
 }
