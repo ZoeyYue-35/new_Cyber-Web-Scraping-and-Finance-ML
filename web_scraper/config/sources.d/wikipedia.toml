@@ -1,0 +1,23 @@
+# Starting point: Wikipedia "List of data breaches" (Professor's source #9).
+# Everything this starting point adds lives in its own files:
+#   collectors/wikipedia_breaches.py, config/sec_aliases/wikipedia.csv, research/wikipedia/,
+#   tests/test_wikipedia_sec.py. Method and results: research/wikipedia/README.md.
+
+[[sources]]
+key = "wikipedia_breaches"
+name = "Wikipedia: List of data breaches"
+landing_url = "https://en.wikipedia.org/wiki/List_of_data_breaches"
+role = "starting_point"
+enabled = true
+collector = "wikipedia_breaches"
+include_government = false
+
+# Hand-checked findings for these companies that no automatic step can make (news figures,
+# parent companies, countries tagged by hand, the Quora fact sheet). Runs in step C1.
+[[sources]]
+key = "wikipedia_notes"
+name = "Hand-checked findings: Wikipedia companies"
+role = "company_metadata"
+enabled = true
+collector = "research_notes_c1"
+path = "research/wikipedia/c1_firmographics.jsonl"
