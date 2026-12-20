@@ -27,3 +27,12 @@ enabled = true
 collector = "sec_company_facts"
 aliases_path = "research/wikipedia/sec_name_aliases.csv"
 cache_path = "research/wikipedia/sec_cache.json"
+
+# C1 from the free-source lookups (Form 990, Wikidata, VCDB, news, parent companies,
+# country tags) and the Quora fact sheet. See research/wikipedia/c1_firmographics.jsonl.
+[[sources]]
+key = "research_firmographics"
+name = "Free-source lookups (hand-checked notes)"
+enabled = true
+collector = "research_notes_c1"
+path = "research/wikipedia/c1_firmographics.jsonl"
